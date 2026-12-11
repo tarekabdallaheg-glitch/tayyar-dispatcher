@@ -2574,6 +2574,20 @@ function statusChip(o) {
   const label = o.status === 'delivered' ? 'مكتمل ✓' : s.ar;
   return `<span class="chip${pulse}" style="background:${soft.bg}; color:${soft.tx}; border:1px solid ${soft.bd}">${label}</span>`;
 }
+/* OPEN-DAY BOARD (fix 2026-12-11): day close must clear the board.
+   The live layer loads 2 days of orders (history/archive search), but
+   the working board shows ONLY the open day: orders created since the
+   last manual close, plus any still-active order carried over the
+   close (never hide live work), plus an order delivered after the
+   close. Closed-day completed/cancelled orders stay in DB + archive,
+   they just leave the board. */
+function boardOrderVisible(o) {
+  const ds = dayStartMs();
+  if ((o.created_at || 0) >= ds) return true;
+  if (['new', 'offered', 'accepted', 'picked', 'on_the_way'].includes(o.status)) return true;
+  if ((o.delivered_at || 0) >= ds) return true;
+  return false;
+}
 function render(state) {
   // stats
   const active = state.orders.filter(o => ACTIVE_STATUSES.includes(o.status)).length;
@@ -2621,7 +2635,8 @@ function render(state) {
   const q = filterState.q.trim();
   const riderNameOf = o => { const r = Tayyar.riderById(o.assigned_rider_id) || Tayyar.riderById(o.offered_rider_id); return r ? r.name : ''; };
   const sorted = [...state.orders]
-    .filter(o => (!filterState.status || o.status === filterState.status)
+    .filter(o => boardOrderVisible(o)
+      && (!filterState.status || o.status === filterState.status)
       && (!filterState.zone || o.zone_name === filterState.zone)
       && (!filterState.rider || o.assigned_rider_id === filterState.rider || o.offered_rider_id === filterState.rider)
       && (!q || (o.external_code || '').includes(q) || (o.customer_phone || '').includes(q) || riderNameOf(o).includes(q)))
@@ -2792,8 +2807,9 @@ function renderMgr(state) {
     <div class="stat"><b>${online} / ${present}</b><span>مناديب نشطين / حاضرين</span></div>
     <div class="stat"><b>${fmtDur(avgTotalToday(state))}</b><span>متوسط زمن التوصيل النهاردة (الهدف ${state.settings.target_minutes} د)</span></div>`;
 
-  // complete orders table
-  const rows = [...state.orders].sort((a, b) => b.created_at - a.created_at).map(o => {
+  // complete orders table — open-day window only (same board rule:
+  // closed-day orders live in the archive below, not on today's board)
+  const rows = [...state.orders].filter(boardOrderVisible).sort((a, b) => b.created_at - a.created_at).map(o => {
     const rider = o.assigned_rider_id ? Tayyar.riderById(o.assigned_rider_id) : (o.offered_rider_id ? Tayyar.riderById(o.offered_rider_id) : null);
     return `<tr>
       <td><b>${esc(o.external_code || 'يدوي')}</b></td>
