@@ -33,20 +33,84 @@
   .stat{background:var(--card); border:1px solid var(--line); border-top:5px solid var(--red); border-radius:12px; padding:10px 16px; min-width:130px; flex:1;}
   .stat b{font-size:26px; display:block;}
   .stat span{color:#666; font-size:13px;}
-  main{display:grid; grid-template-columns: 1.25fr .95fr; gap:14px; padding:14px 18px 24px; align-items:start;}
+  main{display:block; padding:14px 18px 24px;}
+  main>section:last-child{display:grid; grid-template-columns:1.2fr .8fr; gap:14px; align-items:start;}
+  @media (max-width:1100px){ main>section:last-child{grid-template-columns:1fr;} }
   @media (max-width: 900px){ main{grid-template-columns:1fr;} }
   .panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px;}
   .panel h2{margin:0 0 10px; font-size:19px; color:var(--red-dark); border-bottom:3px solid var(--yellow); padding-bottom:6px;}
-  .order{border:1px solid var(--line); border-right:8px solid var(--grey); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:#FFFDF7;}
-  .order .row1{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .order .code{font-weight:800; font-size:16px;}
-  .order .total{margin-inline-start:auto; font-weight:800; font-size:18px; color:var(--red-dark);}
-  .chip{color:#fff; font-weight:700; font-size:12.5px; border-radius:14px; padding:3px 11px;}
-  .chip.cash{background:#fff; color:#8D6E00; border:2px solid var(--yellow);}
-  .pulse{animation:pulse 1s infinite;}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,140,0,.55)}70%{box-shadow:0 0 0 9px rgba(251,140,0,0)}100%{box-shadow:0 0 0 0 rgba(251,140,0,0)}}
-  .order .meta{color:#444; font-size:14px; margin-top:5px; line-height:1.55;}
-  .order .actions{display:flex; gap:7px; margin-top:9px; flex-wrap:wrap; align-items:center;}
+  /* order card v3 (Tarek 2026-12-11 «ليه مش مستطيل بعرض شاشه الكمبيوتر،
+     اسهل»): one wide row per order, full screen width, horizontal zones */
+  .order{border:1px solid var(--line); border-right:5px solid var(--grey); border-radius:10px; padding:5px 10px; margin-bottom:5px; background:#fff; box-shadow:0 1px 4px rgba(25,25,25,.06);}
+  /* columns spread across full width (Tarek 2026-12-11 «أفرز تفاصيل
+     العمود بطول العمود»): code/status | amount | customer | address |
+     time | rider | dots — one/two lines max per row */
+  .oc-grid{display:grid; grid-template-columns:158px 158px 205px minmax(140px,1fr) 86px 172px 44px; gap:10px; align-items:center;}
+  .oc-grid>div{min-width:0;}
+  @media (max-width:1250px){ .oc-grid{grid-template-columns:140px 140px 180px minmax(110px,1fr) 76px 150px 44px; gap:8px;} }
+  @media (max-width:850px){ .oc-grid{grid-template-columns:1fr 44px;} }
+  .oc-code{font-weight:900; font-size:23px; line-height:1.05; color:var(--ink); display:inline-block; vertical-align:middle;}
+  .oc-src{background:var(--ink); color:var(--yellow); font-weight:800; font-size:12px; border-radius:12px; padding:2px 9px;}
+  .oc-head{display:inline-flex; align-items:center; gap:6px; margin-inline-start:7px; vertical-align:middle;}
+  .oc-total{font-weight:900; font-size:19px; color:#9C4A42; line-height:1.15; white-space:nowrap;}
+  .oc-long{display:none; color:#c4c4c4; font-size:10px; direction:ltr; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px;}
+  .chip{font-weight:800; font-size:13px; border-radius:12px; padding:2px 10px; white-space:nowrap; display:inline-block; vertical-align:middle;}
+  .oc-chips{display:inline-flex; gap:5px; flex-wrap:wrap; margin-inline-start:8px; vertical-align:middle;}
+  .oc-chips .chip{font-size:11.5px; padding:2px 8px;}
+  .oc-name{font-weight:800; font-size:15.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block;}
+  .oc-phone{color:#555; font-size:13px; direction:ltr; unicode-bidi:embed; white-space:nowrap; display:block; line-height:1.25;}
+  .oc-addr{color:#333; font-size:14px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .oc-alerts{font-size:12px; line-height:1.35; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .oc-time{display:flex; gap:6px;}
+  .oc-time .cell{flex:1; background:#FAF7EE; border:1px solid var(--line); border-radius:8px; padding:3px 2px; text-align:center; white-space:nowrap;}
+  .oc-time .cell b{display:inline; font-size:16px; line-height:1.2;}
+  .oc-time .cell span{color:#777; font-size:11px; font-weight:700; margin-inline-start:4px;}
+  .oc-time .cell.late{background:#FDECEA; border-color:#F3B7B3;}
+  .oc-time .cell.late b{color:#C62828;}
+  .oc-zone{font-weight:800; font-size:19px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .oc-mins{font-weight:900; font-size:19px; text-align:center; white-space:nowrap; line-height:1.15;}
+  .oc-clock{font-size:11.5px; color:#777; font-weight:700; text-align:center; white-space:nowrap; line-height:1.2;}
+  .oc-mins.late{color:#B85450;}
+  /* source badge + short zone + time colouring (Tarek 2026-12-11) */
+  .oc-srcb{font-weight:800; font-size:11.5px; border-radius:12px; padding:2px 8px; white-space:nowrap; display:inline-block; vertical-align:middle; border:1px solid;}
+  .oc-srcb.talabat{background:#FCE9DC; color:#9A5522; border-color:#EBC3A6;}
+  .oc-srcb.tryorder{background:#E3EDF7; color:#3D5A78; border-color:#B9CDE3;}
+  .oc-srcb.manual{background:#ECECE4; color:#5A5A4E; border-color:#CFCFC0;}
+  .oc-zonechip{font-weight:800; font-size:12px; background:#F1EAD8; color:#6B5A2E; border:1px solid #DECF9F; border-radius:10px; padding:1px 8px; white-space:nowrap; display:inline-block; vertical-align:middle; margin-inline-end:5px;}
+  .oc-timebox{border-radius:9px; padding:2px 4px;}
+  .oc-timebox.warn{background:#FBF0D3; border:1px solid #E7CF8F;}
+  .oc-timebox.warn .oc-mins{color:#96690F;}
+  .oc-timebox.warn .oc-clock{color:#96690F;}
+  .oc-timebox.late{background:#F9E3E0; border:1px solid #E3B3AC;}
+  .oc-timebox.late .oc-mins{color:#B03A32;}
+  .oc-timebox.late .oc-clock{color:#B03A32;}
+  .oc-rider{margin-top:0; font-size:14px; background:#FAF6EA; border:1px solid #E8DCC0; border-radius:8px; padding:3px 8px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .oc-actions{display:grid; grid-template-columns:1fr 1fr; gap:6px; align-items:center;}
+  .oc-call{background:var(--delivered); color:#fff; padding:8px 6px; font-size:14.5px; border-radius:9px; width:100%; white-space:nowrap;}
+  .oc-actions .btn-yellow{width:100%; padding:8px 6px; font-size:14px; white-space:nowrap;}
+  .oc-actions select{width:100%; font-size:14px; padding:7px;}
+  .oc-fee{display:flex; align-items:center; gap:6px; font-size:12.5px; color:#666; white-space:nowrap;}
+  .oc-fee input{flex:1; min-width:0; padding:6px;}
+  .oc-dots{width:40px; height:38px; border-radius:10px; background:#fff; border:1.5px solid #bbb; color:#333; font-size:24px; font-weight:900; line-height:1; padding:0;}
+  .oc-dots:hover{background:#FAF6EA; border-color:#C99A96;}
+  .oc-menu{position:fixed; z-index:9999; background:#fff; border:1.5px solid var(--line); border-radius:12px; box-shadow:0 10px 32px rgba(0,0,0,.28); padding:6px; min-width:250px; max-height:calc(100vh - 16px); overflow-y:auto;}
+  .oc-menu button{display:block; width:100%; text-align:right; background:#fff; color:var(--ink); font-size:15.5px; font-weight:700; padding:10px 12px; border-radius:8px; white-space:nowrap;}
+  .oc-menu button:hover{background:#FFF3D6;}
+  .oc-menu .oc-menu-sep{border-top:1.5px solid var(--line); margin:5px 2px;}
+  .oc-menu .oc-menu-done{background:#E8F5E9; color:#1B5E20; font-size:17px; font-weight:900;}
+  .oc-menu .oc-menu-done:hover{background:#C8E6C9;}
+  .oc-menu .oc-menu-cancel{color:#C62828;}
+  .oc-menu .oc-menu-ctl{display:flex; gap:6px; align-items:center; padding:6px 4px;}
+  .oc-menu .oc-menu-ctl select{flex:1; min-width:0; font-size:14.5px; padding:8px;}
+  .oc-menu .oc-menu-ctl input{width:90px; font-size:14.5px; padding:8px;}
+  .oc-menu .oc-menu-ctl span{font-size:13.5px; color:#666; white-space:nowrap;}
+  .oc-menu .oc-menu-assign{background:var(--yellow); color:#000; font-weight:900; width:auto; padding:9px 14px;}
+  .oc-menu .oc-menu-call{background:var(--delivered); color:#fff; font-weight:900; text-align:center;}
+  .oc-modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:10000; display:flex; align-items:center; justify-content:center;}
+  .oc-modal{background:#fff; border-radius:14px; padding:18px 20px; width:min(560px,92vw); max-height:88vh; overflow-y:auto; font-size:15.5px; line-height:1.7;}
+  .oc-modal h3{margin:0 0 8px; font-size:21px; color:var(--red-dark);}
+  .oc-modal .row2{display:flex; justify-content:space-between; border-bottom:1px dashed var(--line); padding:3px 0;}
+  .oc-modal .close{width:100%; margin-top:12px; padding:11px; font-size:16px; background:var(--ink); color:var(--yellow);}
   button{cursor:pointer; border:none; border-radius:9px; font-weight:700;}
   .btn-red{background:var(--red); color:#fff; padding:9px 15px; font-size:14.5px;}
   .btn-yellow{background:var(--yellow); color:#000; padding:9px 15px; font-size:14.5px;}
@@ -56,19 +120,18 @@
   label.fld{display:flex; flex-direction:column; gap:4px; font-size:13px; color:#555; flex:1; min-width:130px;}
   .form-grid{display:flex; gap:9px; flex-wrap:wrap;}
   #map{height:440px; border-radius:12px; border:1px solid var(--line);}
-  /* DESKTOP app (branch PC monitor): fill the big screen — on very wide
-     monitors the live-orders list itself goes two-column */
-  @media (min-width: 1750px){
-    #orders{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-    #orders .order{margin-bottom:0;}
-    #map{height:520px;}
-  }
+  @media (min-width:1750px){ #map{height:520px;} }
   .rider-row{display:flex; align-items:center; gap:9px; padding:8px 6px; border-bottom:1px dashed var(--line); font-size:15px;}
   .dot{width:13px; height:13px; border-radius:50%; background:var(--grey); flex:none;}
   .dot.on{background:var(--delivered); box-shadow:0 0 0 3px rgba(67,160,71,.25);}
   .rider-row .nm{font-weight:700;}
   .rider-row .ph{color:#777; font-size:13px;}
   .rider-row .cnt{margin-inline-start:auto; font-size:13px; background:#FFF3D6; border-radius:10px; padding:2px 9px;}
+  .pin-box{margin:12px 0; padding:13px; border:2px solid #F9A825; border-radius:12px; background:#FFF8E1; font-size:16px; line-height:1.7;}
+  .pin-box.ok{border-color:#43A047;}
+  .pin-box input{width:150px; padding:11px; font-size:19px; font-weight:900; text-align:center; letter-spacing:2px;}
+  .pin-box a.pin-wa{display:inline-block; background:#25D366; color:#06360F; font-weight:900; text-decoration:none; padding:11px 18px; border-radius:10px; font-size:16px;}
+  .pin-code{font-size:24px; font-weight:900; letter-spacing:3px;}
   table{width:100%; border-collapse:collapse; font-size:14.5px;}
   th, td{padding:7px 6px; border-bottom:1px solid var(--line); text-align:right;}
   th{color:var(--red-dark);}
@@ -174,11 +237,12 @@
     <div class="panel">
       <h2>الأوردرات الحية</h2>
       <div class="form-grid" style="margin-bottom:11px">
-        <label class="fld">🔍 بحث بالكود أو رقم التليفون<input type="text" id="q_search" placeholder="مثال: 8821 أو 0100..." oninput="filterState.q=this.value; render(Tayyar.state)"></label>
+        <label class="fld">🔍 بحث<input type="text" id="q_search" placeholder="كود / تليفون / مندوب" oninput="filterState.q=this.value; render(Tayyar.state)"></label>
         <label class="fld">الحالة<select id="q_status" onchange="filterState.status=this.value; render(Tayyar.state)">
-          <option value="">كل الحالات</option><option value="new">جديد</option><option value="offered">معروض</option><option value="accepted">مقبول</option><option value="picked">استلم</option><option value="on_the_way">في الطريق</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option>
+          <option value="">كل الحالات</option><option value="new">جديد</option><option value="offered">معروض</option><option value="accepted">مقبول</option><option value="picked">استلم</option><option value="on_the_way">في الطريق</option><option value="delivered">مكتمل ✓</option><option value="cancelled">ملغي</option>
         </select></label>
         <label class="fld">المنطقة<select id="q_zone" onchange="filterState.zone=this.value; render(Tayyar.state)"><option value="">كل المناطق</option></select></label>
+        <label class="fld">المندوب<select id="q_rider" onchange="filterState.rider=this.value; render(Tayyar.state)"><option value="">كل المناديب</option></select></label>
       </div>
       <div id="orders"></div>
     </div>
@@ -193,6 +257,9 @@
     <div class="panel">
       <h2>المناديب</h2>
       <div id="riders"></div>
+      <!-- PIN-reset box lives OUTSIDE #riders: render() rebuilds that div
+           every second and would eat the typed PIN (same as manager). -->
+      <div id="dispPinBox"></div>
       <form id="riderForm" style="margin-top:11px">
         <div class="form-grid">
           <label class="fld">اسم مندوب جديد<input type="text" id="r_name" required></label>
@@ -1249,6 +1316,7 @@ Tayyar.load();
     return {
       id: localId('order', o.id), _uuid: o.id,
       source: o.source || 'manual', external_code: o.external_code || '',
+      store_id: o.store_id || null, source_order_type: o.source_order_type || null,
       customer_name: o.customer_name || '', customer_phone: o.customer_phone || '',
       address_text: o.address_text || '', zone_name: o.zone_name || null,
       notes: o.notes || '', urgent: !!o.urgent, items: o.items || [],
@@ -1283,7 +1351,8 @@ Tayyar.load();
   function orderToDb(o) {
     return {
       source: o.source || 'manual', external_code: o.external_code || null,
-      store_id: o.source === 'talabat' ? '743016' : null,
+      store_id: o.source === 'talabat' ? '743016' : (o.source === 'tryorder' ? 'tryorder' : (o.store_id || null)),
+      source_order_type: o.source === 'tryorder' ? 'delivery' : (o.source_order_type || null),
       customer_name: o.customer_name || '', customer_phone: o.customer_phone || '',
       address_text: o.address_text || '', zone_name: o.zone_name || null,
       notes: o.notes || '', urgent: !!o.urgent, items: o.items || [],
@@ -1361,6 +1430,11 @@ Tayyar.load();
     try { fs = S.feed_status ? JSON.parse(S.feed_status) : null; } catch (e) {}
     settings.feed_status = fs;
     settings.feed_state = fs && fs.state ? fs.state : (fs && fs.ok ? 'OK' : 'NO_FEED');
+    var tfs = null;
+    try { tfs = S.tryorder_feed_status ? JSON.parse(S.tryorder_feed_status) : null; } catch (e) {}
+    settings.tryorder_feed_status = tfs;
+    settings.tryorder_feed_state = tfs && tfs.state ? tfs.state : 'NO_FEED';
+    settings.tryorder_feed_ok = !!(tfs && tfs.state === 'OK' && tfs.epoch && (Date.now() / 1000 - tfs.epoch) < 120);
     settings.feed_ok = !!(fs && fs.state === 'OK' && fs.epoch && (Date.now() / 1000 - fs.epoch) < 120);
     /* item 28: clock-skew-proof freshness — when the settings row's
        server-side updated_at exists, "the stamp changed within the
@@ -1446,7 +1520,7 @@ Tayyar.load();
      hydration or drop the app into demo mode). */
   var ordersColsOk = true;
   var RIDER_COLS = 'id,name,phone,pin,app_version,is_active,is_online,on_shift,shift_started_at,online_since,last_lat,last_lng,gps_accuracy,last_seen_at,last_offer_at,force_logout_at,cash_settled_at,cash_settled_amount,shift_ended_at';
-  var ORDER_COLS = 'id,source,external_code,customer_name,customer_phone,address_text,zone_name,notes,urgent,items,total,is_cash,cash_to_collect,cash_collected,fee_manual,status,assigned_rider_id,offered_rider_id,rejected_ids,offer_expires_at,created_at,offered_at,accepted_at,picked_at,delivered_at,cust_lat,cust_lng,calls,overrides,manual_log,manually_closed,closed_at,problem_reports,cancel_reason,delivered_lat,delivered_lng,door_wait_since,returned_at';
+  var ORDER_COLS = 'id,source,external_code,store_id,source_order_type,customer_name,customer_phone,address_text,zone_name,notes,urgent,items,total,is_cash,cash_to_collect,cash_collected,fee_manual,status,assigned_rider_id,offered_rider_id,rejected_ids,offer_expires_at,created_at,offered_at,accepted_at,picked_at,delivered_at,cust_lat,cust_lng,calls,overrides,manual_log,manually_closed,closed_at,problem_reports,cancel_reason,delivered_lat,delivered_lng,door_wait_since,returned_at';
   function fetchOrders(since) {
     var cols = ordersColsOk ? ORDER_COLS : '*';
     return api('GET', 'riders_app_orders?select=' + cols + '&created_at=gte.' + encodeURIComponent(since) + '&order=created_at.desc&limit=500')
@@ -2338,6 +2412,86 @@ function dispatcherManual(orderId) {
   }
   Tayyar.manualAdvance(orderId, opts);
 }
+/* order ⋯ menu (Tarek 2026-12-11): one dots button at the end of the
+   row opens ALL order options; last item «✅ مكتمل» closes the order
+   for good via the existing manual-advance mechanism (stages +
+   activity log in the dispatcher's name), with a confirm first. */
+let __ocMenuFor = null;
+function closeOrderMenu() { const m = document.getElementById('ocMenu'); if (m) m.remove(); __ocMenuFor = null; }
+document.addEventListener('click', e => { if (!e.target.closest('#ocMenu') && !e.target.closest('.oc-dots')) closeOrderMenu(); });
+function toggleOrderMenu(ev, orderId) {
+  ev.stopPropagation();
+  if (__ocMenuFor === orderId && document.getElementById('ocMenu')) { closeOrderMenu(); return; }
+  closeOrderMenu();
+  const o = Tayyar.orderById(orderId); if (!o) return;
+  const canCancel = !['delivered', 'cancelled'].includes(o.status);
+  const mid = ['accepted', 'picked', 'on_the_way'].includes(o.status);
+  const item = (label, fn, cls) => `<button class="${cls || ''}" onclick="closeOrderMenu(); ${fn}">${label}</button>`;
+  const riderOptions = Tayyar.state.riders.filter(r => r.is_active)
+    .map(r => `<option value="${r.id}" ${o.assigned_rider_id === r.id ? 'selected' : ''}>${esc(r.name)}${r.is_online ? ' 🟢' : ' ⚪'}</option>`).join('');
+  const items = [
+    canCancel && Tayyar.manualNext(o) ? item('✅ تغيير حالة لمكتمل يدوي', `dispatcherComplete('${o.id}')`, 'oc-menu-done') + '<div class="oc-menu-sep"></div>' : '',
+    item('🧾 التفاصيل', `openOrderDetails('${o.id}')`),
+    `<div class="oc-menu-ctl"><select id="menuAssign_${o.id}">${riderOptions}</select><button class="oc-menu-assign" onclick="closeOrderMenu(); Tayyar.assignManual('${o.id}', document.getElementById('menuAssign_${o.id}').value)">${(ACTIVE_STATUSES.includes(o.status) && o.assigned_rider_id) ? '🔁 نقل' : 'رمي'}</button></div>`,
+    `<div class="oc-menu-ctl"><span>أجر:</span><input type="number" min="0" step="0.5" placeholder="يدوي" value="${o.fee_manual ?? ''}" onchange="Tayyar.setFee('${o.id}', this.value)"></div>`,
+    '<div class="oc-menu-sep"></div>',
+    item('📄 السجل', `openOrderRecord('${o.id}')`),
+    o.status === 'on_the_way' ? item('↩ إرجاع', `returnOrderFlow('${o.id}')`) : '',
+    canCancel ? item('إلغاء', `if(confirm('إلغاء الأوردر؟')) Tayyar.cancelOrder('${o.id}')`, 'oc-menu-cancel') : ''
+  ].filter(Boolean).join('');
+  const menu = document.createElement('div');
+  menu.id = 'ocMenu'; menu.className = 'oc-menu'; menu.innerHTML = items;
+  document.body.appendChild(menu);
+  const r = ev.currentTarget.getBoundingClientRect();
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8)) + 'px';
+  menu.style.top = (r.bottom + 6 + mh <= window.innerHeight ? r.bottom + 6 : Math.max(8, r.top - mh - 6)) + 'px';
+  __ocMenuFor = orderId;
+}
+function openOrderDetails(orderId) {
+  const o = Tayyar.orderById(orderId); if (!o) return;
+  const r = o.assigned_rider_id ? Tayyar.riderById(o.assigned_rider_id) : null;
+  const fmtT = ts => ts ? new Date(ts).toLocaleString('ar-EG') : '—';
+  const items = (o.items || []).map(it => `<div class="row2"><span>${esc(it.name)}</span><b>× ${it.qty || 1}</b></div>`).join('') || '<div>—</div>';
+  const stages = [['اتعمل', o.created_at], ['اتعرض', o.offered_at], ['اتقبل', o.accepted_at], ['استلام', o.picked_at], ['اتسلم', o.delivered_at]]
+    .map(([k, v]) => `<div class="row2"><span>${k}</span><span>${fmtT(v)}</span></div>`).join('');
+  const log = [
+    ...(o.manual_log || []).map(v => '🕹 ' + (MANUAL_STEP_AR[v.step] || v.step) + ' — ' + esc(v.reason) + ' · ' + fmtT(v.at)),
+    ...(o.overrides || []).map(v => '📍 تجاوز ' + (OVERRIDE_STEP_AR[v.step] || v.step) + ' — ' + esc(v.reason) + ' · ' + fmtT(v.at)),
+    ...(o.calls || []).map(c => '📞 اتصال · ' + fmtT(c.at))
+  ].join('<br>') || '—';
+  const bg = document.createElement('div'); bg.className = 'oc-modal-bg';
+  bg.innerHTML = `<div class="oc-modal">
+    <h3>${esc(o.external_code || 'يدوي')} · ${STATUS[o.status].ar}</h3>
+    <div>👤 ${esc(o.customer_name)} · <span dir="ltr">${esc(o.customer_phone)}</span></div>
+    <div>📍 ${esc(o.address_text)}${o.zone_name ? ' · ' + esc(o.zone_name) : ''}</div>
+    ${o.notes ? '<div>📝 ' + esc(o.notes) + '</div>' : ''}
+    <div>🛵 ${r ? esc(r.name) : 'بدون مندوب'}</div>
+    <h3 style="font-size:17px; margin-top:12px">الأصناف</h3>${items}
+    <div class="row2"><span>الإجمالي</span><b>${money(o.total)}</b></div>
+    <div class="row2"><span>الدفع</span><span>${o.is_cash ? 'كاش ' + money(cashOf(o)) : 'أونلاين'}</span></div>
+    <div class="row2"><span>أجر المندوب</span><span>${money(o.fee_manual)}</span></div>
+    <h3 style="font-size:17px; margin-top:12px">المراحل</h3>${stages}
+    <h3 style="font-size:17px; margin-top:12px">السجل</h3><div>${log}</div>
+    <button class="close" onclick="this.closest('.oc-modal-bg').remove()">قفل</button>
+  </div>`;
+  bg.addEventListener('click', e => { if (e.target === bg) bg.remove(); });
+  document.body.appendChild(bg);
+}
+function dispatcherComplete(orderId) {
+  const o = Tayyar.orderById(orderId); if (!o) return;
+  if (['delivered', 'cancelled'].includes(o.status) || !Tayyar.manualNext(o)) return;
+  /* Tarek 2026-12-11 «ومكتمل تقفل الاوردر يدوي فورا»: no confirm,
+     no cash prompt — cash defaults to the amount to collect. */
+  const cashCollected = o.is_cash ? Number(o.cash_to_collect || 0) : null;
+  let guard = 0;
+  while (Tayyar.manualNext(Tayyar.orderById(orderId)) && guard++ < 8) {
+    const next = Tayyar.manualNext(Tayyar.orderById(orderId));
+    const opts = { reason: '✅ مكتمل — إغلاق نهائي من الديسباتشر' };
+    if ((next === 'delivered' || next === 'closed') && cashCollected != null) opts.cashCollected = cashCollected;
+    if (!Tayyar.manualAdvance(orderId, opts)) break;
+  }
+}
 /* publish a new rider-app version — open rider apps react live */
 function pushAppVersion() {
   const v = document.getElementById('verInput').value.trim(); if (!v) return;
@@ -2347,10 +2501,26 @@ function pushAppVersion() {
 }
 
 /* ---------- render ---------- */
+/* soft status palette (Tarek 2026-12-11 «الألوان قوية زيادة»):
+   pastel chip + dark text, each status still its own hue; dispatcher
+   only — shared STATUS colors stay for rider/manager apps. */
+const SOFT_STATUS = {
+  new:        { bg: '#F7E8C3', tx: '#7A5A12', bd: '#D9B45B' },
+  offered:    { bg: '#F6DFC8', tx: '#8A5518', bd: '#D89A5B' },
+  accepted:   { bg: '#DCE9F5', tx: '#2F5D85', bd: '#8FB3D9' },
+  picked:     { bg: '#D8ECE8', tx: '#27665C', bd: '#7FB8AD' },
+  on_the_way: { bg: '#E8DEF2', tx: '#5E4480', bd: '#B39DDB' },
+  delivered:  { bg: '#DEEBDD', tx: '#3C6B3F', bd: '#93BE96' },
+  rejected:   { bg: '#F2DEDC', tx: '#8A4A46', bd: '#C99A96' },
+  cancelled:  { bg: '#F2DEDC', tx: '#8A4A46', bd: '#C99A96' },
+  returned:   { bg: '#EAE0D8', tx: '#6D5546', bd: '#B49B88' },
+};
+function softOf(o) { return SOFT_STATUS[o.status] || { bg: '#ECECEC', tx: '#555', bd: '#BBB' }; }
 function statusChip(o) {
-  const s = STATUS[o.status];
+  const s = STATUS[o.status], soft = softOf(o);
   const pulse = o.status === 'offered' ? ' pulse' : '';
-  return `<span class="chip${pulse}" style="background:${s.color}">${s.ar}</span>`;
+  const label = o.status === 'delivered' ? 'مكتمل ✓' : s.ar;
+  return `<span class="chip${pulse}" style="background:${soft.bg}; color:${soft.tx}; border:1px solid ${soft.bd}">${label}</span>`;
 }
 function render(state) {
   // stats
@@ -2388,12 +2558,22 @@ function render(state) {
     const zones = [...new Set(state.orders.map(o => o.zone_name).filter(Boolean))];
     zoneSel.innerHTML = '<option value="">كل المناطق</option>' + zones.map(z => `<option value="${esc(z)}" ${z === filterState.zone ? 'selected' : ''}>${esc(z)}</option>`).join('');
   }
+  const riderSel = document.getElementById('q_rider');
+  if (riderSel) {
+    const sig = state.riders.map(r => r.id + ':' + r.name).join('|');
+    if (riderSel.dataset.sig !== sig) {
+      riderSel.dataset.sig = sig;
+      riderSel.innerHTML = '<option value="">كل المناديب</option>' + state.riders.map(r => `<option value="${r.id}" ${r.id === filterState.rider ? 'selected' : ''}>${esc(r.name)}</option>`).join('');
+    }
+  }
   const q = filterState.q.trim();
+  const riderNameOf = o => { const r = Tayyar.riderById(o.assigned_rider_id) || Tayyar.riderById(o.offered_rider_id); return r ? r.name : ''; };
   const sorted = [...state.orders]
     .filter(o => (!filterState.status || o.status === filterState.status)
       && (!filterState.zone || o.zone_name === filterState.zone)
-      && (!q || (o.external_code || '').includes(q) || (o.customer_phone || '').includes(q)))
-    .sort((a, b) => (ACTIVE_STATUSES.includes(a.status) ? 0 : 1) - (ACTIVE_STATUSES.includes(b.status) ? 0 : 1) || b.created_at - a.created_at);
+      && (!filterState.rider || o.assigned_rider_id === filterState.rider || o.offered_rider_id === filterState.rider)
+      && (!q || (o.external_code || '').includes(q) || (o.customer_phone || '').includes(q) || riderNameOf(o).includes(q)))
+    .sort((a, b) => b.created_at - a.created_at); // دايمًا الجديد فوق: تنازلي من الجديد للقديم
   document.getElementById('orders').innerHTML = sorted.length ? sorted.map(o => {
     const assigned = o.assigned_rider_id ? Tayyar.riderById(o.assigned_rider_id) : null;
     const offered = o.offered_rider_id ? Tayyar.riderById(o.offered_rider_id) : null;
@@ -2401,51 +2581,56 @@ function render(state) {
       .map(r => `<option value="${r.id}" ${o.assigned_rider_id === r.id ? 'selected' : ''}>${esc(r.name)}${r.is_online ? ' 🟢' : ' ⚪'}</option>`).join('');
     const canCancel = !['delivered', 'cancelled'].includes(o.status);
     const cooling = isCooling(o, state);
-    return `<div class="order" data-oid="${o.id}" style="border-right-color:${cooling ? '#FB8C00' : STATUS[o.status].color}; ${cooling ? 'background:#FFF3E0;' : ''}">
-      <div class="row1">
-        <span class="code">${esc(o.external_code || 'يدوي')} ${o.source === 'talabat' ? '· طلبات' : '· يدوي'}</span>
-        ${statusChip(o)}
-        ${o.urgent ? '<span class="chip" style="background:#D81B60">🔥 مستعجل</span>' : ''}
-        ${o.manually_closed ? '<span class="chip" style="background:#6A1B9A">🕹 أُغلق يدويًا</span>' : ''}
-        ${cooling ? '<span class="chip" style="background:#FB8C00">🌡 الأكل بيبرد</span>' : ''}
-        ${o.is_cash ? `<span class="chip cash">💵 كاش: حصّل ${money(cashOf(o))}</span>` : '<span class="chip" style="background:#90A4AE">مدفوع أونلاين</span>'}
-        ${orderShortage(o) > 0 ? `<span class="chip" style="background:#C62828">⚠ ناقص ${money(orderShortage(o))} عند التسليم</span>` : ''}
-        <span class="total">${money(o.total)}</span>
+    const rawCode = (o.external_code || '').trim();
+    const shortCode = !rawCode ? 'يدوي' : '#' + (rawCode.includes('-') ? rawCode.split('-').pop() : (rawCode.length > 8 ? rawCode.slice(-4) : rawCode));
+    const durs = durationsOf(o);
+    const late = isLate(o, state);
+    const srcKey = o.source === 'talabat' || o.store_id === '743016' ? 'talabat' : (o.source === 'tryorder' || o.store_id === 'tryorder' ? 'tryorder' : 'manual');
+    const srcLabel = srcKey === 'talabat' ? 'طلبات' : (srcKey === 'tryorder' ? 'اوردر' : 'يدوي');
+    const addrRaw = (o.address_text || '').trim();
+    let zoneShort = (o.zone_name || '').trim();
+    if (!zoneShort && addrRaw) { const seg = addrRaw.split(/[،,·\-]/)[0].trim(); if (seg && seg.length <= 24 && !/^\d/.test(seg)) zoneShort = seg; }
+    let addrShown = addrRaw;
+    if (zoneShort && addrShown.startsWith(zoneShort)) addrShown = addrShown.slice(zoneShort.length).replace(/^[\s،,·\-]+/, '');
+    const minsTotal = Math.floor(durs.total / 60000);
+    const timeCls = (o.status === 'cancelled' || o.status === 'delivered' || o.status === 'returned') ? '' : (minsTotal >= 45 ? 'late' : (minsTotal >= 30 ? 'warn' : ''));
+    // تنبيهات حالية بس (طارق 2026-12-11): سجل الأحداث/الإغلاق اليدوي
+    // مكانه التفاصيل والسجل، مش تحت الصف. مكتمل/مسلّم = صف نضيف.
+    const isActiveOrder = ['new', 'offered', 'accepted', 'picked', 'on_the_way'].includes(o.status);
+    const missing = [];
+    if (!o.customer_phone) missing.push('تليفون');
+    if (!o.address_text) missing.push('عنوان');
+    if (o.cust_lat == null || o.cust_lng == null) missing.push('موقع');
+    const lastProblem = (o.problem_reports && o.problem_reports.length) ? o.problem_reports[o.problem_reports.length - 1] : null;
+    const alerts = !isActiveOrder ? '' : [...new Set([
+      cooling ? '🌡 <b style="color:#8A5518">أكل بيبرد</b>' : '',
+      o.door_wait_since ? '🚪 <b style="color:' + (Date.now() - o.door_wait_since > 5 * 60000 ? '#C62828' : '#B26A00') + '">المندوب عند الباب من ' + timeAgo(o.door_wait_since) + '</b>' : '',
+      lastProblem ? '🛠 <b style="color:#C62828">بلاغ مشكلة: ' + esc(lastProblem.kind || 'مشكلة') + (lastProblem.note ? ' — ' + esc(lastProblem.note) : '') + '</b>' : '',
+      missing.length ? '⚠ <b style="color:#B26A00">بيانات ناقصة: ' + missing.join('، ') + '</b>' : '',
+      (assigned && !assigned.is_online) ? '⚠ <b style="color:#C62828">المندوب غير متصل</b>' : '',
+      (window.TayyarNoAnswer && TayyarNoAnswer[o.customer_phone] >= 2 && !o.assigned_rider_id) ? '🚫 <b style="color:#C62828">عميل لا يرد عادةً</b>' : ''
+    ].filter(Boolean))].join(' · ');
+    return `<div class="order" data-oid="${o.id}" style="border-right-color:${cooling ? '#D89A5B' : softOf(o).bd}; ${cooling ? 'background:#FBF6EC;' : ''}">
+      <div class="oc-grid">
+        <div>
+          <span class="oc-code" title="${esc(rawCode)}">${esc(shortCode)}</span>
+          <span class="oc-head">${statusChip(o)}<span class="oc-srcb ${srcKey}">${srcLabel}</span>${o.urgent ? '<span class="chip" style="background:#F6DCE6; color:#8A3A5C; border:1px solid #D8A7BC">🔥</span>' : ''}${cooling ? '<span class="chip" style="background:#F6E3CC; color:#8A5518; border:1px solid #D89A5B">🌡</span>' : ''}</span>
+        </div>
+        <div class="oc-total">${money(o.total)} <span class="chip" style="background:${o.is_cash ? '#E2EFE0' : '#E6E0F2'}; color:${o.is_cash ? '#3C6B3F' : '#54457A'}; border:1px solid ${o.is_cash ? '#A9CBA6' : '#BDB0DC'}; font-size:12px; vertical-align:middle">${o.is_cash ? '💵 كاش' : '💳 كريدت'}</span></div>
+        <div>
+          <span class="oc-name">${esc(o.customer_name)}</span>
+          <span class="oc-phone">${esc(o.customer_phone)}</span>
+        </div>
+        <div class="oc-addr" title="${esc((zoneShort ? zoneShort + ' · ' : '') + addrRaw)}">${zoneShort ? '<span class="oc-zonechip">' + esc(zoneShort) + '</span>' : ''}${esc(addrShown)}</div>
+        <div class="oc-timebox ${timeCls}">
+          <div class="oc-mins">${o.status === 'cancelled' ? '—' : fmtDur(durs.total)}</div>
+          <div class="oc-clock">${new Date(o.created_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</div>
+        </div>
+        <div class="oc-rider">🛵 ${assigned ? '<b>' + esc(assigned.name) + '</b>' : (offered ? '<b>' + esc(offered.name) + '</b> ⏳' : (o.assigned_rider_id || o.offered_rider_id ? '<b>محذوف</b>' : '—'))}</div>
+        <div><button class="oc-dots" title="اختيارات الأوردر" aria-label="اختيارات الأوردر" onclick="toggleOrderMenu(event, '${o.id}')">⋯</button></div>
       </div>
-      <div class="meta">
-        👤 ${esc(o.customer_name)} · 📞 ${esc(o.customer_phone)} · 🕐 ${timeAgo(o.created_at)}<br>
-        📍 ${esc(o.address_text)}${o.zone_name ? ' · <b>' + esc(o.zone_name) + '</b>' : ''}
-        ${(window.TayyarNoAnswer && TayyarNoAnswer[o.customer_phone] >= 2) ? '<br>🚫 <b style="color:#C62828">عميل لا يرد عادةً (' + TayyarNoAnswer[o.customer_phone] + ' مرات سابقة) — اتصل قبل التوزيع</b>' : ''}
-        ${assigned ? '<br>🛵 المندوب: <b>' + esc(assigned.name) + '</b>' : (offered ? '<br>📣 معروض الآن على: <b>' + esc(offered.name) + '</b>' : (o.assigned_rider_id ? '<br>🛵 المندوب: <b>مندوب محذوف</b>' : (o.offered_rider_id ? '<br>📣 معروض الآن على: <b>مندوب محذوف</b>' : '')))}
-        ${o.status === 'new' ? '<br>⚠ <b style="color:#B26A00">في الانتظار — لا يوجد مندوب متاح حاليًا، هيتوزع تلقائيًا أول ما مندوب يتصل</b>' : ''}
-        ${assigned && !assigned.is_online && ACTIVE_STATUSES.includes(o.status) ? '<br>⚠ <b style="color:#C62828">المندوب غير متصل أثناء رحلة جارية — كلّمه تليفونيًا أو عيّن مندوب تاني يدويًا من تحت</b>' : ''}
-        ${o.status !== 'cancelled' ? '<br>' + timingLine(o, state) : ''}
-        ${(o.overrides && o.overrides.length) ? o.overrides.map(v => '<br>⚠ <b style="color:#B26A00">تجاوز موقع (' + (OVERRIDE_STEP_AR[v.step] || v.step) + ') — السبب: ' + esc(v.reason) + ' · ' + timeAgo(v.at) + '</b>').join('') : ''}
-        ${(o.manual_log && o.manual_log.length) ? o.manual_log.map(v => '<br>🕹 <b style="color:#6A1B9A">تحكم يدوي (' + (MANUAL_STEP_AR[v.step] || v.step) + ') — السبب: ' + esc(v.reason) + ' · ' + timeAgo(v.at) + (v.cash_collected != null ? ' · كاش محصّل فعليًا: ' + money(v.cash_collected) : '') + '</b>').join('') : ''}
-        ${o.notes ? '<br>📝 ملاحظات التوصيل: <b>' + esc(o.notes) + '</b>' : ''}
-        ${(o.calls && o.calls.length) ? '<br>📞 محاولات اتصال بالعميل: ' + o.calls.length + ' (آخرها ' + timeAgo(o.calls[o.calls.length - 1].at) + ')' : ''}
-        ${o.door_wait_since ? '<br>🚪 <b style="color:' + (Date.now() - o.door_wait_since > 5 * 60000 ? '#C62828' : '#B26A00') + '">المندوب واقف عند باب العميل من ' + timeAgo(o.door_wait_since) + (Date.now() - o.door_wait_since > 5 * 60000 ? ' — اتصل بالعميل' : '') + '</b>' : ''}
-        ${(o.problem_reports && o.problem_reports.length) ? o.problem_reports.map(p => '<br>🛠 <b style="color:#C62828">بلاغ مشكلة من المندوب (' + esc(p.kind || 'مشكلة') + '): ' + esc(p.note || '') + ' · ' + timeAgo(p.at) + '</b>').join('') : ''}
-        ${o.status === 'returned' ? '<br>↩ <b style="color:#795548">الأوردر رجع للفرع' + (o.returned_at ? ' — ' + timeAgo(o.returned_at) : '') + '</b>' : ''}
-      </div>
-      <div class="actions">
-        <span style="font-size:13px; color:#666">أجر المندوب:</span>
-        <input class="fee-input" type="number" min="0" step="0.5" placeholder="يدوي" value="${o.fee_manual ?? ''}" onchange="Tayyar.setFee('${o.id}', this.value)">
-        <span style="font-size:13px; color:#666">تعيين يدوي:</span>
-        <select id="assign_${o.id}">${riderOptions}</select>
-        <button class="btn-yellow" onclick="Tayyar.assignManual('${o.id}', document.getElementById('assign_${o.id}').value)">${(ACTIVE_STATUSES.includes(o.status) && o.assigned_rider_id) ? '🔁 نقل لمندوب تاني' : 'رمي للمندوب'}</button>
-        ${canCancel ? `<button class="btn-ghost" onclick="Tayyar.setUrgent('${o.id}', ${!o.urgent})">${o.urgent ? 'إلغاء المستعجل' : '🔥 مستعجل'}</button>` : ''}
-        ${canCancel ? `<button class="btn-ghost" onclick="callCustomer('${o.id}')">📞 اتصال بالعميل${(o.calls && o.calls.length) ? ' (' + o.calls.length + ')' : ''}</button>` : ''}
-        ${canCancel ? `<button class="btn-ghost" onclick="TayyarMarkNoAnswer('${o.id}')">🚫 العميل لا يرد${o.no_answer_count ? ' (' + o.no_answer_count + ')' : ''}</button>` : ''}
-        ${['accepted', 'picked', 'on_the_way'].includes(o.status) ? `<button class="btn-ghost" onclick="waHeadsUp('${o.id}')">💬 تنبيه العميل واتساب</button>` : ''}
-        ${['accepted', 'picked', 'on_the_way'].includes(o.status) ? `<button class="btn-ghost" onclick="dispatcherOverride('${o.id}')">📍 تجاوز الموقع</button>` : ''}
-        ${Tayyar.manualNext(o) ? `<button class="btn-ghost" onclick="dispatcherManual('${o.id}')">🕹 تحكم يدوي كامل</button>` : ''}
-        ${['delivered', 'cancelled'].includes(o.status) ? `<button class="btn-ghost" onclick="openOrderRecord('${o.id}')">📄 سجل الأوردر</button>` : ''}
-        ${canCancel ? `<button class="btn-ghost" onclick="toggleAddrEdit('${o.id}')">✏️ تعديل العنوان</button>` : ''}
-        ${o.status === 'on_the_way' ? `<button class="btn-ghost" onclick="returnOrderFlow('${o.id}')">↩ إرجاع للفرع</button>` : ''}
-        ${canCancel ? `<button class="btn-ghost" onclick="if(confirm('إلغاء الأوردر؟')) Tayyar.cancelOrder('${o.id}')">إلغاء</button>` : ''}
-      </div>
-      <div id="addrEdit_${o.id}" style="display:none; margin-top:9px; background:#FFF8E1; border:1.5px dashed #B8860B; border-radius:10px; padding:10px">
+      ${alerts ? `<div class="oc-alerts">${alerts}</div>` : ''}
+      <div id="addrEdit_${o.id}" style="display:none; margin-top:11px; background:#FFF8E1; border:1.5px dashed #B8860B; border-radius:10px; padding:10px">
         <div class="form-grid">
           <label class="fld">العنوان<input type="text" id="ae_addr_${o.id}" value="${esc(o.address_text || '')}"></label>
           <label class="fld">موبايل العميل<input type="tel" id="ae_phone_${o.id}" value="${esc(o.customer_phone || '')}"></label>
@@ -2471,6 +2656,8 @@ function render(state) {
       <label style="font-size:13px; display:flex; gap:4px; align-items:center">
         <input type="checkbox" ${r.is_active ? 'checked' : ''} onchange="Tayyar.setRiderActive('${r.id}', this.checked)" style="width:18px;height:18px"> مفعّل
       </label>
+      <button class="btn-ghost" title="تعديل اسم/موبايل المندوب" onclick="dispEditRider('${r.id}')">✏️ تعديل</button>
+      <button class="btn-ghost" title="نسي كود الدخول؟ اعمل له كود جديد" onclick="dispPinForm('${r.id}')">🔑 تصفير الكود</button>
       <button class="btn-ghost" title="موبايل ضاع؟ اخرجه من حسابه فورًا ويطلع أوفلاين وبره الشيفت" onclick="if(confirm('تسجيل خروج قسري للمندوب ${esc(r.name)}؟ هيخرج من التطبيق فورًا (حالة موبايل ضايع).')) Tayyar.forceLogout('${r.id}')">📵 خروج قسري</button>
       ${Tayyar.openingDebt(r.id) > 0 ? `<span class="ph" style="color:#C62828; font-weight:700">دين افتتاحي: ${money(Tayyar.openingDebt(r.id))}</span>` : ''}
       ${(Tayyar.cashHeld(r.id) + Tayyar.openingDebt(r.id)) > 0 ? `<button class="btn-ghost" onclick="settleForRider('${r.id}')">🧾 تسوية نيابة</button>` : ''}
@@ -2561,7 +2748,7 @@ function renderMgr(state) {
       <td>${esc(o.customer_name)}<br><span style="color:#888; font-size:12.5px">${esc(o.customer_phone)}</span></td>
       <td>${esc(o.zone_name || '—')}</td>
       <td>${money(o.total)}</td>
-      <td>${o.is_cash ? '💵 كاش ' + money(o.cash_to_collect) : 'مدفوع أونلاين'}</td>
+      <td>${o.is_cash ? '💵 كاش ' + money(o.cash_to_collect) : 'أونلاين'}</td>
       <td>${statusChip(o)}${(o.overrides && o.overrides.length) ? ' <span title="اتعمل تجاوز موقع على الأوردر ده">⚠</span>' : ''}${(o.manual_log && o.manual_log.length) ? ' <span title="اتحرك بتحكم يدوي كامل من الديسباتشر">🕹</span>' : ''}<br><span style="color:#888; font-size:12.5px">${timingLine(o, state).replace('⏱ ', '')}</span></td>
       <td>${rider ? esc(rider.name) : ((o.assigned_rider_id || o.offered_rider_id) ? 'مندوب محذوف' : '—')}</td>
       <td>اتعمل ${fmtTime(o.created_at)}<br>قبول ${fmtTime(o.accepted_at)} · استلام ${fmtTime(o.picked_at)} · تسليم ${fmtTime(o.delivered_at)}</td>
@@ -2705,7 +2892,7 @@ let soundMuted = localStorage.getItem('tayyar_mute') === '1';
 function toggleMute() { soundMuted = !soundMuted; localStorage.setItem('tayyar_mute', soundMuted ? '1' : '0'); render(Tayyar.state); }
 
 /* ---------- order actions: calls, WhatsApp heads-up, evidence record ---------- */
-const filterState = { q: '', status: '', zone: '' };
+const filterState = { q: '', status: '', zone: '', rider: '' };
 function isCooling(o, state) { return !o.picked_at && ['new', 'offered', 'accepted'].includes(o.status) && (Date.now() - o.created_at) > state.settings.cooling_minutes * 60000; }
 function callCustomer(orderId) { const o = Tayyar.orderById(orderId); if (!o) return; Tayyar.logCall(orderId, 'dispatcher'); window.location.href = 'tel:' + o.customer_phone; }
 function waHeadsUp(orderId) {
@@ -2739,6 +2926,63 @@ function applyLocalRiderRemoval(riderId, nullRefs) {
     if (o.offered_rider_id === riderId) o.offered_rider_id = null;
     if (Array.isArray(o.rejected_ids)) o.rejected_ids = o.rejected_ids.filter(x => x !== riderId);
   });
+}
+/* ---- rider admin parity with fleet manager (item 5, 2026-12-11):
+   edit name/phone + PIN reset from the dispatcher too, same engine
+   paths (editRider refuses duplicate phones and logs rider_edit;
+   pin reset logs pin_reset; live layer PATCHes name/phone/pin). ---- */
+function dispEditRider(riderId) {
+  const r = Tayyar.riderById(riderId); if (!r) return;
+  const name = prompt('اسم المندوب:', r.name);
+  if (name == null) return;
+  const phone = prompt('رقم الموبايل (لازم يكون فريد — حساب واحد لكل رقم):', r.phone);
+  if (phone == null) return;
+  const res = Tayyar.editRider(riderId, { name: name.trim(), phone: phone.trim() }, 'dispatcher');
+  if (!res.ok && res.reason === 'dup_phone') { alert('⛔ الرقم ده مسجل لمندوب تاني — كل حساب مربوط برقم فريد'); return; }
+  if (!res.ok) { alert('⛔ ما اتعدلش'); return; }
+  if (res.changed) alert('✅ اتعدل بيانات المندوب');
+}
+let _dispPinRider = null;
+function dispPinForm(riderId) {
+  const r = Tayyar.riderById(riderId); if (!r) return;
+  _dispPinRider = riderId;
+  const box = document.getElementById('dispPinBox'); if (!box) return;
+  const suggestion = String(Math.floor(1000 + Math.random() * 9000));
+  box.innerHTML = `
+    <div class="pin-box">
+      🔑 كود دخول جديد لـ <b>${esc(r.name)}</b> (${esc(r.phone)})<br>
+      <span style="color:#666; font-size:14.5px">اقتراح جاهز — عدّله لو عايز. الكود الجديد بيبدّل القديم فورًا، وجلسة المندوب الحالية في التطبيق مش هتتأثر (الكود للدخول بس).</span><br>
+      <input type="tel" id="dispPinInput" inputmode="numeric" autocomplete="off" maxlength="6" value="${suggestion}">
+      <button class="btn-yellow" onclick="dispResetPin('${r.id}')">💾 حفظ الكود</button>
+      <button class="btn-ghost" onclick="dispPinBoxClear()">إلغاء</button>
+    </div>`;
+  const inp = document.getElementById('dispPinInput');
+  if (inp) { inp.focus(); inp.select(); }
+}
+function dispPinBoxClear() {
+  _dispPinRider = null;
+  const box = document.getElementById('dispPinBox');
+  if (box) box.innerHTML = '';
+}
+function dispResetPin(riderId) {
+  const inp = document.getElementById('dispPinInput');
+  const newPin = inp ? inp.value.trim() : '';
+  if (!/^\d{4,6}$/.test(newPin)) { alert('⚠️ الكود لازم يكون من ٤ لـ ٦ أرقام'); return; }
+  const r = Tayyar.riderById(riderId); if (!r) return;
+  r.pin = newPin;
+  if (!Array.isArray(Tayyar.state.activity)) Tayyar.state.activity = [];
+  Tayyar.state.activity.unshift({ type: 'pin_reset', rider_id: riderId, by: 'dispatcher', at: Date.now() });
+  Tayyar.save();
+  let intl = String(r.phone || '').replace(/\D/g, '');
+  if (intl.startsWith('0')) intl = '20' + intl.slice(1);
+  const waText = '🔑 كود الدخول الجديد بتاعك في تطبيق طيار كانساس: ' + newPin + '\nادخل بيه مع رقم موبايلك. الكود القديم اتلغى.';
+  const box = document.getElementById('dispPinBox');
+  if (box) box.innerHTML = `
+    <div class="pin-box ok">
+      ✅ كود <b>${esc(r.name)}</b> الجديد بقى <span class="pin-code">${esc(newPin)}</span><br>
+      ${intl ? `<a class="pin-wa" href="https://wa.me/${intl}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">📤 إرسال الكود الجديد واتساب</a>` : ''}
+      <button class="btn-ghost" onclick="dispPinBoxClear()">تم</button>
+    </div>`;
 }
 async function hardDeleteFlow(riderId, by) {
   const r = Tayyar.riderById(riderId); if (!r) return;
@@ -2892,7 +3136,7 @@ function openOrderRecord(orderId) {
   <p class="big"><b>الكود:</b> ${esc(o.external_code || 'يدوي')} · <b>الحالة:</b> ${STATUS[o.status].ar}${o.urgent ? ' · <b>🔥 مستعجل</b>' : ''}<br>
   <b>العميل:</b> ${esc(o.customer_name)} · ${esc(o.customer_phone)}<br>
   <b>العنوان:</b> ${esc(o.address_text)} (${esc(o.zone_name || '')})${o.notes ? '<br><b>ملاحظات التوصيل:</b> ' + esc(o.notes) : ''}<br>
-  <b>المندوب:</b> ${r ? esc(r.name) : (o.assigned_rider_id ? 'مندوب محذوف' : '—')} · <b>الإجمالي:</b> ${money(o.total)} · <b>الدفع:</b> ${o.is_cash ? 'كاش ' + money(cashOf(o)) + (o.cash_collected != null ? ' (محصّل فعليًا — المستحق ' + money(o.cash_to_collect) + ')' : '') : 'مدفوع أونلاين'} · <b>أجر المندوب:</b> ${money(o.fee_manual)}</p>
+  <b>المندوب:</b> ${r ? esc(r.name) : (o.assigned_rider_id ? 'مندوب محذوف' : '—')} · <b>الإجمالي:</b> ${money(o.total)} · <b>الدفع:</b> ${o.is_cash ? 'كاش ' + money(cashOf(o)) + (o.cash_collected != null ? ' (محصّل فعليًا — المستحق ' + money(o.cash_to_collect) + ')' : '') : 'أونلاين'} · <b>أجر المندوب:</b> ${money(o.fee_manual)}</p>
   <h3>أزمنة المراحل</h3><table>${stageRows}</table>
   <p><b>وقت الانتظار في الفرع:</b> ${fmtDur(d.wait)} · <b>وقت الطريق:</b> ${fmtDur(d.road)} · <b>الزمن الكلي:</b> ${fmtDur(d.total)}${isLate(o, Tayyar.state) ? ' · <b style="color:#C62828">🔴 متأخر</b>' : ''}</p>
   ${gpsLine}
@@ -3333,6 +3577,20 @@ Tayyar.startEngine();
           /* dismissed for this episode -> fall through to lower warnings */
         }
       }
+      /* Reconciliation alert (dispatcher only): feed heartbeat note
+         carries reconcile_alert=N when the Order-History sweep ingested
+         a missed active order or found a missed completed one. */
+      if (PAGE === 'dispatcher' && st.settings && st.settings.feed_status) {
+        var rnote = String(st.settings.feed_status.note || '');
+        var rm = rnote.match(/reconcile_alert=(\d+)/);
+        if (rm && parseInt(rm[1], 10) > 0) {
+          var rk = 'reconcile@' + rnote;
+          if (!dismissed[rk]) {
+            return { key: rk, level: 'crit', blink: true, act: 'dismiss', btnLabel: 'فهمت',
+              html: '⚠️ مراجعة الهيستوري لقطت أوردرات كانت هتفوت (' + rm[1] + ') — راجع اللوحة وسجل النشاط دلوقتي' };
+          }
+        }
+      }
       if (pendingSettle && !dismissed[pendingSettle.key]) {
         return { key: pendingSettle.key, level: 'warn', blink: false, act: 'dismiss', btnLabel: 'فهمت',
           html: pendingSettle.text };
@@ -3385,6 +3643,10 @@ Tayyar.startEngine();
       }
       portalMain.textContent = portalKind === 'HUMAN_CHECK'
         ? '⚠️ البوابة واقفة على فحص بشري — الأوردرات مش بتدخل — حد يعدّي الفحص (اضغط مطولًا) من جهاز الفرع'
+        : portalKind === 'TO_SESSION'
+        ? '⚠️ مغذّي اوردر واقف — جلسة اوردر انتهت — أوردرات اوردر مش بتدخل — حد يسجّل دخول مراقب اوردر من جهاز الفرع'
+        : portalKind === 'TO_GATE'
+        ? '⚠️ مغذّي اوردر واقف — بوابة الموقع/الصفحة مش بتتقرأ — أوردرات اوردر مش بتدخل — حد يبص على مراقب اوردر من جهاز الفرع'
         : '⚠️ البوابة واقفة — جلسة طلبات انتهت — الأوردرات مش بتدخل — حد يسجّل دخول الواتشر من جديد من جهاز الفرع';
       var sub = '⏱ واقفة ' + fmtElapsed(portalSince);
       if (Date.now() < portalSnoozeUntil) sub += ' — الصوت متكتم مؤقتًا وهيرجع لو لسه واقفة';
@@ -3420,14 +3682,21 @@ Tayyar.startEngine();
     function updatePortalBlock(st, atBaseline) {
       if (PAGE !== 'dispatcher') return; // dispatcher ONLY (locked spec)
       var s = st.settings || {};
-      var blocked = mode(st) === 'live' && s.feed_ok === false && s.feed_state !== 'LOADING' &&
-        (s.feed_state === 'HUMAN_CHECK' || s.feed_state === 'SESSION_EXPIRED');
-      if (blocked) {
-        if (!portalKind) startPortal(s.feed_state, st, atBaseline);
-        else if (portalKind !== s.feed_state) { portalKind = s.feed_state; renderPortalBlock(); portalPlay(); }
+      /* Talabat block has priority; TryOrder block uses the same giant
+         banner/siren tier (dispatcher-only) when Talabat is healthy. */
+      var kind = null;
+      if (mode(st) === 'live' && s.feed_ok === false && s.feed_state !== 'LOADING' &&
+          (s.feed_state === 'HUMAN_CHECK' || s.feed_state === 'SESSION_EXPIRED'))
+        kind = s.feed_state;
+      else if (mode(st) === 'live' && s.tryorder_feed_ok === false &&
+               (s.tryorder_feed_state === 'SESSION_EXPIRED' || s.tryorder_feed_state === 'GATE_BLOCKED'))
+        kind = s.tryorder_feed_state === 'SESSION_EXPIRED' ? 'TO_SESSION' : 'TO_GATE';
+      if (kind) {
+        if (!portalKind) startPortal(kind, st, atBaseline);
+        else if (portalKind !== kind) { portalKind = kind; renderPortalBlock(); portalPlay(); }
         else renderPortalBlock();
       } else if (portalKind) {
-        stopPortal(s.feed_ok === true);
+        stopPortal(s.feed_ok === true || s.tryorder_feed_ok === true);
       }
     }
 
