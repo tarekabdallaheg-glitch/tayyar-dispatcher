@@ -1041,7 +1041,7 @@ const Tayyar = {
      live layer turns into a riders_app_settlements row. */
   settleRider(riderId, received, by) {
     const r = this.riderById(riderId); if (!r) return null;
-    const st = this.settlement(riderId);
+    const st = r.on_shift ? this.shiftSummary(riderId) : this.settlement(riderId);
     const debt = this.openingDebt(riderId);
     const expected = Math.round((this.cashHeld(riderId) + debt) * 100) / 100;
     const got = (received == null || received === '') ? expected : Math.max(0, Number(received) || 0);
@@ -1062,14 +1062,15 @@ const Tayyar = {
     const r = this.riderById(riderId); if (!r) return { ok: false, reason: 'no_rider' };
     const active = this.activeOrdersOf(riderId);
     if (active.length) return { ok: false, reason: 'active_orders', count: active.length };
-    const st = this.settlement(riderId);
+    const st = this.shiftSummary(riderId);
     const held = this.cashHeld(riderId) + this.openingDebt(riderId);
     const wantsSettle = settle === true || (settle && typeof settle === 'object');
     if (held > 0 && !wantsSettle) return { ok: false, reason: 'settlement_required', summary: { delivered: st.delivered, fees: st.fees, cash: held } };
-    if (held > 0 && wantsSettle) {
-      this.settleRider(riderId, (settle && typeof settle === 'object') ? settle.received : null, 'rider-shift-end');
-    }
-    r.on_shift = false; r.is_online = false; r.shift_ended_at = now(); r.last_seen_at = now();
+    /* Always record the settlement at shift end (even with no cash):
+       it advances the watermark and closes the shift's accounts. */
+    this.settleRider(riderId, (settle && typeof settle === 'object') ? settle.received : null, 'rider-shift-end');
+    r.on_shift = false; r.is_online = false; r.shift_ended_at = now();
+    r.shift_started_at = null; r.last_seen_at = now();
     this.save(); return { ok: true };
   },
   /* Settlement ADJUSTMENT (gap fix: disputes had no correction path) —
@@ -1145,6 +1146,21 @@ const Tayyar = {
     r.is_online = online && r.is_active;
     if (r.is_online && !r.online_since) r.online_since = now(); // session start (مدة الاتصال)
     r.last_seen_at = now(); this.save();
+  },
+  /* Current-shift counters (2026-12-11 fix): only orders delivered
+     inside the shift window count, so a new shift the same day starts
+     at zero. Cash = cash still held (after last settlement). */
+  shiftSummary(riderId) {
+    const r = this.riderById(riderId);
+    const from = (r && r.on_shift) ? r.shift_started_at : null;
+    const mine = from == null ? [] : this.state.orders.filter(o =>
+      o.assigned_rider_id === riderId && o.status === 'delivered' && (o.delivered_at || 0) >= from);
+    return {
+      delivered: mine.length,
+      fees: mine.reduce((s, o) => s + Number(o.fee_manual || 0), 0),
+      cash: this.cashHeld(riderId),
+      orders: mine.slice().sort((a, b) => (a.delivered_at || 0) - (b.delivered_at || 0)),
+    };
   },
   settlement(riderId) {
     const start = dayStartMs(); // open-day window, NOT calendar midnight
@@ -1794,7 +1810,16 @@ Tayyar.load();
           shiftSide.push(function () { return api('POST', 'riders_app_shifts', { rider_id: uuid, started_at: iso(r.shift_started_at) }); });
         }
         if (!r.shift_started_at && old.shift_started_at) {
-          shiftSide.push(function () { return api('PATCH', 'riders_app_shifts?rider_id=eq.' + uuid + '&ended_at=is.null', { ended_at: new Date().toISOString() }); });
+          var lastSettle = (Tayyar.state.activity || []).filter(function (e) {
+            return e.type === 'settlement' && e.rider_id === r.id;
+          })[0];
+          var closeBody = { ended_at: iso(r.shift_ended_at) || new Date().toISOString() };
+          if (lastSettle) {
+            closeBody.delivered_count = lastSettle.delivered || 0;
+            closeBody.fees_total = lastSettle.fees || 0;
+            closeBody.cash_handed = lastSettle.received != null ? lastSettle.received : (lastSettle.cash || 0);
+          }
+          shiftSide.push(function () { return api('PATCH', 'riders_app_shifts?rider_id=eq.' + uuid + '&ended_at=is.null', closeBody); });
         }
       }
       job(function () {
@@ -2309,7 +2334,34 @@ Tayyar.load();
       });
   }
 
-  window.TayyarLive = { refresh: refresh, hardDeleteRider: hardDeleteRider, assignOrderManager: assignOrderManager, searchOrders: searchOrders };
+  /* Rider day report (calendar inside the report): shifts overlapping
+     the local day + orders delivered that day, fetched on demand. */
+  function riderDayReport(riderUuid, dayStartMs) {
+    var from = new Date(dayStartMs).toISOString();
+    var to = new Date(dayStartMs + 86400e3).toISOString();
+    var wide = new Date(dayStartMs - 86400e3).toISOString();
+    return Promise.all([
+      api('GET', 'riders_app_shifts?select=*&rider_id=eq.' + riderUuid +
+        '&started_at=gte.' + encodeURIComponent(wide) + '&started_at=lt.' + encodeURIComponent(to) +
+        '&order=started_at.asc&limit=50').catch(function () { return []; }),
+      api('GET', 'riders_app_orders?select=' + (ordersColsOk ? ORDER_COLS : '*') +
+        '&assigned_rider_id=eq.' + riderUuid + '&status=eq.delivered' +
+        '&delivered_at=gte.' + encodeURIComponent(from) + '&delivered_at=lt.' + encodeURIComponent(to) +
+        '&order=delivered_at.asc&limit=500')
+    ]).then(function (res) {
+      var shifts = (res[0] || []).map(function (s) {
+        return { started_at: ms(s.started_at), ended_at: ms(s.ended_at),
+          delivered_count: s.delivered_count, fees_total: s.fees_total != null ? Number(s.fees_total) : null,
+          cash_handed: s.cash_handed != null ? Number(s.cash_handed) : null };
+      }).filter(function (s) {
+        return s.started_at != null && s.started_at < dayStartMs + 86400e3 &&
+          (s.ended_at == null || s.ended_at > dayStartMs);
+      });
+      return { shifts: shifts, orders: (res[1] || []).map(orderFromDb) };
+    });
+  }
+
+  window.TayyarLive = { refresh: refresh, hardDeleteRider: hardDeleteRider, assignOrderManager: assignOrderManager, searchOrders: searchOrders, riderDayReport: riderDayReport };
 })();
 </script>
 <script>
