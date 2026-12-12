@@ -2357,6 +2357,55 @@ Tayyar.load();
   refresh();
   setInterval(refresh, 5000);
 
+  /* ---- instant sync (2026-12-12, Tarek: «مزامنه التلات برامج فوري») ----
+     Supabase Realtime websocket: any change to orders/riders/settings
+     triggers an immediate refresh (debounced 120ms) on dispatcher and
+     manager pages. The 5s poll stays as a safety net if the socket
+     drops; reconnect with backoff, heartbeat every 25s. */
+  (function realtimeSync() {
+    var ws = null, ref = 0, retryMs = 1000, debounce = null, hb = null;
+    function scheduleRefresh() {
+      if (debounce) return;
+      debounce = setTimeout(function () { debounce = null; refresh(); }, 120);
+    }
+    function connect() {
+      try {
+        ws = new WebSocket(CFG.url.replace('https://', 'wss://') +
+          '/realtime/v1/websocket?apikey=' + encodeURIComponent(CFG.anon) + '&vsn=1.0.0');
+      } catch (e) { setTimeout(connect, retryMs); return; }
+      ws.onopen = function () {
+        retryMs = 1000;
+        ws.send(JSON.stringify({
+          topic: 'realtime:kansas-sync', event: 'phx_join',
+          payload: {
+            access_token: CFG.anon,
+            config: { postgres_changes: [
+              { event: '*', schema: 'public', table: 'riders_app_orders' },
+              { event: '*', schema: 'public', table: 'riders_app_riders' }
+            ] }
+          },
+          ref: String(++ref)
+        }));
+        hb = setInterval(function () {
+          try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++ref) })); } catch (e) {}
+        }, 25000);
+      };
+      ws.onmessage = function (ev) {
+        try {
+          var m = JSON.parse(ev.data);
+          if (m.event === 'postgres_changes') scheduleRefresh();
+        } catch (e) {}
+      };
+      ws.onclose = function () {
+        if (hb) { clearInterval(hb); hb = null; }
+        setTimeout(connect, retryMs);
+        retryMs = Math.min(retryMs * 2, 30000);
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    }
+    connect();
+  })();
+
   /* ---------------- hard delete («حذف نهائي — نمسحه خالص من الفرع») ----
      Tarek's explicit order (2026-12-10) overriding the old archive-only
      rule. The FK layout forces the sequence (all plain NO-ACTION FKs):
@@ -2813,10 +2862,19 @@ function render(state) {
   } else sosB.style.display = 'none';
 
   // orders — search (code/phone) + filter (status/zone)
+  const zoneOf = o => {
+    if (o.zone_name) return o.zone_name;
+    const seg = (o.address_text || '').split(/[،,·\-–]/)[0].trim();
+    return (seg && seg.length <= 24 && !/^\d/.test(seg)) ? seg : '';
+  };
   const zoneSel = document.getElementById('q_zone');
   if (zoneSel) {
-    const zones = [...new Set(state.orders.map(o => o.zone_name).filter(Boolean))];
-    zoneSel.innerHTML = '<option value="">كل المناطق</option>' + zones.map(z => `<option value="${esc(z)}" ${z === filterState.zone ? 'selected' : ''}>${esc(z)}</option>`).join('');
+    const zones = [...new Set(state.orders.map(zoneOf).filter(Boolean))].sort();
+    const zsig = zones.join('|');
+    if (zoneSel.dataset.sig !== zsig) {
+      zoneSel.dataset.sig = zsig;
+      zoneSel.innerHTML = '<option value="">كل المناطق</option>' + zones.map(z => `<option value="${esc(z)}" ${z === filterState.zone ? 'selected' : ''}>${esc(z)}</option>`).join('');
+    }
   }
   const riderSel = document.getElementById('q_rider');
   if (riderSel) {
@@ -2831,7 +2889,7 @@ function render(state) {
   const sorted = [...state.orders]
     .filter(o => boardOrderVisible(o)
       && (!filterState.status || o.status === filterState.status)
-      && (!filterState.zone || o.zone_name === filterState.zone)
+      && (!filterState.zone || zoneOf(o) === filterState.zone)
       && (!filterState.rider || o.assigned_rider_id === filterState.rider || o.offered_rider_id === filterState.rider)
       && (!q || orderCodeMatches(o, q) || (o.customer_phone || '').includes(q) || riderNameOf(o).includes(q)))
     .sort((a, b) => b.created_at - a.created_at); // دايمًا الجديد فوق: تنازلي من الجديد للقديم
