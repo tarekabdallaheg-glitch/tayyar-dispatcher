@@ -277,7 +277,7 @@
       <div class="form-grid" style="margin-bottom:11px">
         <label class="fld">🔍 بحث<input type="text" id="q_search" placeholder="كود / تليفون / مندوب" oninput="filterState.q=this.value; render(Tayyar.state)"></label>
         <label class="fld">الحالة<select id="q_status" onchange="filterState.status=this.value; render(Tayyar.state)">
-          <option value="">كل الحالات</option><option value="new">جديد</option><option value="offered">معروض</option><option value="accepted">مقبول</option><option value="picked">استلم</option><option value="on_the_way">في الطريق</option><option value="delivered">مكتمل ✓</option><option value="cancelled">ملغي</option>
+          <option value="">كل الحالات</option><option value="new">جديد</option><option value="offered">معروض</option><option value="accepted">مقبول</option><option value="picked">استلم</option><option value="on_the_way">في الطريق</option><option value="delivered">مكتمل ✓</option><option value="cancelled">ملغي</option><option value="returned">مرتجع</option>
         </select></label>
         <label class="fld">المنطقة<select id="q_zone" onchange="filterState.zone=this.value; render(Tayyar.state)"><option value="">كل المناطق</option></select></label>
         <label class="fld">المندوب<select id="q_rider" onchange="filterState.rider=this.value; render(Tayyar.state)"><option value="">كل المناديب</option></select></label>
@@ -2864,7 +2864,8 @@ function render(state) {
   // orders — search (code/phone) + filter (status/zone)
   const zoneOf = o => {
     if (o.zone_name) return o.zone_name;
-    const seg = (o.address_text || '').split(/[،,·\-–]/)[0].trim();
+    const parts = (o.address_text || '').split(/[،,·\-–]/).map(x => x.trim()).filter(Boolean);
+    const seg = (parts[0] === 'المقطم' && parts[1] && parts[1].length <= 24) ? parts[1] : (parts[0] || '');
     return (seg && seg.length <= 24 && !/^\d/.test(seg)) ? seg : '';
   };
   const zoneSel = document.getElementById('q_zone');
