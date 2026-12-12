@@ -282,6 +282,29 @@
         <label class="fld">المنطقة<select id="q_zone" onchange="filterState.zone=this.value; render(Tayyar.state)"><option value="">كل المناطق</option></select></label>
         <label class="fld">المندوب<select id="q_rider" onchange="filterState.rider=this.value; render(Tayyar.state)"><option value="">كل المناديب</option></select></label>
       </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="btn-ghost" id="splitBtn" onclick="toggleSplitView()">🧩 طلبات واوردر قدام بعض</button>
+        <button class="btn-ghost" onclick="window.open('https://partner-app.talabat.com','_blank')">فتح بوابة طلبات</button>
+        <button class="btn-ghost" onclick="window.open('https://kansaschicken.cp2.tryorder.net','_blank')">فتح لوحة اوردر</button>
+        <button class="btn-ghost" id="drawerBtn" onclick="togglePortalsDrawer()">🗄 البوابات جوه الديسبتشر</button>
+      </div>
+      <div id="portalsDrawer" style="display:none;margin-bottom:12px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:380px">
+            <h3 style="margin:4px 0 8px">🔵 لوحة اوردر</h3>
+            <iframe id="tryorderFrame" title="اوردر" style="width:100%;height:640px;border:1.5px solid #ddd;border-radius:12px;background:#fff"></iframe>
+            <div style="font-size:12.5px;color:#666;margin-top:4px">سجّل دخول مرة واحدة هنا وهيفضل مسجل على الجهاز ده.</div>
+          </div>
+          <div style="flex:1;min-width:380px">
+            <h3 style="margin:4px 0 8px">🟠 طلبات TMP</h3>
+            <div style="border:1.5px solid #ddd;border-radius:12px;background:#fff;padding:14px;height:640px;overflow:auto">
+              <p style="margin-top:0">بوابة طلبات نفسها مانعة إنها تتعرض جوه أي برنامج تاني، فمش هتفتح هنا مهما حاولنا.</p>
+              <p>أوردرات طلبات واصلة عندك أصلًا في اللوحة دي لحظيًا بتفاصيلها، ولو محتاج البوابة نفسها دوس الزرار ده وهي هتفتح في نافذة لوحدها وانت مسجل دخول:</p>
+              <button class="btn-yellow" onclick="window.open('https://partner-app.talabat.com','_blank')">فتح بوابة طلبات</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div id="orders"></div>
     </div>
   </section>
@@ -2894,7 +2917,7 @@ function render(state) {
       && (!filterState.rider || o.assigned_rider_id === filterState.rider || o.offered_rider_id === filterState.rider)
       && (!q || orderCodeMatches(o, q) || (o.customer_phone || '').includes(q) || riderNameOf(o).includes(q)))
     .sort((a, b) => b.created_at - a.created_at); // دايمًا الجديد فوق: تنازلي من الجديد للقديم
-  document.getElementById('orders').innerHTML = sorted.length ? sorted.map(o => {
+  const rowHtml = o => {
     const assigned = o.assigned_rider_id ? Tayyar.riderById(o.assigned_rider_id) : null;
     const offered = o.offered_rider_id ? Tayyar.riderById(o.offered_rider_id) : null;
     const riderOptions = state.riders.filter(r => r.is_active)
@@ -2963,7 +2986,8 @@ function render(state) {
         </div>
       </div>
     </div>`;
-  }).join('') : '<div class="empty">لا توجد أوردرات</div>';
+  };
+  renderOrdersBoard(sorted, rowHtml);
 
   // riders
   document.getElementById('riders').innerHTML = state.riders.map(r => {
@@ -3248,6 +3272,38 @@ function renderSilentLog() {
 
 /* ---------- order actions: calls, WhatsApp heads-up, evidence record ---------- */
 const filterState = { q: '', status: '', zone: '', rider: '' };
+let splitView = localStorage.getItem('tayyar_split_view') === '1';
+function togglePortalsDrawer() {
+  const d = document.getElementById('portalsDrawer');
+  const open = d.style.display === 'none';
+  d.style.display = open ? '' : 'none';
+  const f = document.getElementById('tryorderFrame');
+  if (open && f && !f.src) f.src = 'https://kansaschicken.cp2.tryorder.net';
+  const b = document.getElementById('drawerBtn');
+  if (b) b.textContent = open ? '🗄 اقفل البوابات' : '🗄 البوابات جوه الديسبتشر';
+}
+function toggleSplitView() {
+  splitView = !splitView;
+  localStorage.setItem('tayyar_split_view', splitView ? '1' : '0');
+  render(Tayyar.state);
+}
+function renderOrdersBoard(sorted, rowHtml) {
+  const btn = document.getElementById('splitBtn');
+  if (btn) btn.textContent = splitView ? '📋 عرض الكل في قائمة واحدة' : '🧩 طلبات واوردر قدام بعض';
+  const el = document.getElementById('orders');
+  if (!splitView) {
+    el.innerHTML = sorted.length ? sorted.map(rowHtml).join('') : '<div class="empty">لا توجد أوردرات</div>';
+    return;
+  }
+  const tal = sorted.filter(o => o.source === 'talabat');
+  const tryo = sorted.filter(o => o.source === 'tryorder');
+  const other = sorted.filter(o => o.source !== 'talabat' && o.source !== 'tryorder');
+  const col = (title, list) => `<div style="flex:1;min-width:340px"><h3 style="margin:4px 0 10px">${title} (${list.length})</h3>` +
+    (list.length ? list.map(rowHtml).join('') : '<div class="empty">لا توجد أوردرات</div>') + '</div>';
+  el.innerHTML = '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">' +
+    col('🟠 طلبات TMP', tal) + col('🔵 اوردر', tryo) +
+    (other.length ? col('يدوي / أخرى', other) : '') + '</div>';
+}
 function isCooling(o, state) { return ['new', 'offered', 'accepted'].includes(o.status) && (Date.now() - o.created_at) > state.settings.cooling_minutes * 60000; } // picked_at not consulted: a stale stamp after undo must not hide cooling
 function callCustomer(orderId) { const o = Tayyar.orderById(orderId); if (!o) return; Tayyar.logCall(orderId, 'dispatcher'); window.location.href = 'tel:' + o.customer_phone; }
 function waHeadsUp(orderId) {
