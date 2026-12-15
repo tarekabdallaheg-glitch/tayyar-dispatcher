@@ -11,7 +11,7 @@ body.light{--bg:#eef2f6;--panel:#ffffff;--panel2:#f4f7fa;--card:#ffffff;--line:#
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
 body{margin:0;background:var(--bg);color:var(--ink)}
 button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;background:var(--panel2);color:var(--ink)}
-button:hover{filter:brightness(1.15)}
+button{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:active{transform:translateY(1px) scale(.98)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 input,select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
 #app{display:flex;min-height:100vh}
 #strip{width:92px;flex:0 0 92px;background:var(--panel);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:10px 8px;gap:8px;position:sticky;top:0;height:100vh}
@@ -25,37 +25,41 @@ h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mut);font-size:13.5px;margin-b
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .panel h2{margin:0 0 12px;font-size:18px}
 #activeBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;margin-inline-end:5px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;margin-inline-end:5px;animation:pulseDot 1.4s ease-in-out infinite}
 .riderchip{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-weight:700}
 #summary{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
 @media(max-width:1000px){#summary{grid-template-columns:repeat(3,1fr)}}
-.sum{border-radius:16px;padding:14px;color:#fff;cursor:pointer;border:3px solid transparent}
+.sum{border-radius:14px;padding:10px 16px;color:#fff;cursor:pointer;border:3px solid transparent;display:flex;align-items:center;gap:12px;min-height:58px;transition:transform .18s ease,box-shadow .18s ease}.sum:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .sum.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
-.sum b{font-size:30px;display:block}.sum span{font-size:14px;font-weight:700}
+.sum b{font-size:30px;display:inline;line-height:1}.sum span{font-size:14px;font-weight:700}
 .s-new{background:#c07f00}.s-assigned{background:#1d6fb8}.s-way{background:#7d3fb0}.s-late{background:#c62828}.s-cancelled{background:#546e7a}.s-done{background:#1e7d46}
 #filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #filters button.on{background:var(--acc);color:#191919}
-#cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
-@media(max-width:1100px){#cols{grid-template-columns:1fr}}
+#cols{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
 .col h3{margin:0 0 10px;font-size:17px}
-#flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.card.late{border:2px solid var(--red)}
+#flat{display:grid;grid-template-columns:1fr;gap:10px}
+.card{background:linear-gradient(135deg,var(--card),var(--panel2));border:1px solid var(--line);border-inline-start:7px solid var(--acc);border-radius:14px;padding:13px 18px;margin-bottom:10px;display:grid;grid-template-columns:minmax(280px,1.55fr) minmax(190px,.75fr) auto;column-gap:20px;align-items:center;position:relative;overflow:hidden;animation:cardIn .35s ease both;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.30);border-color:var(--acc)}
+.card.st-new{border-inline-start-color:#ffb300}.card.st-assigned{border-inline-start-color:#2f8fe8}.card.st-way{border-inline-start-color:#9b59d0}.card.st-done{border-inline-start-color:#2eaf5f}.card.st-cancelled{border-inline-start-color:#78909c;opacity:.82}
+.card.is-new-order{animation:flashNew 1s ease-in-out 4}
+.card .top{grid-column:1/-1}.card .addr{grid-column:1}.card .zone{grid-column:1}.card .money{grid-column:2;grid-row:2}.card .riderline{grid-column:2;grid-row:3}.card .acts{grid-column:3;grid-row:2/4;justify-content:flex-end}.card .assignbox,.card .details,.card .statebox,.card #mapWrap{grid-column:1/-1}
+@media(max-width:900px){.card{grid-template-columns:1fr}.card .addr,.card .zone,.card .money,.card .riderline,.card .acts{grid-column:1;grid-row:auto}.card .acts{justify-content:flex-start}}
+.card.late{border-color:var(--red);border-inline-start:7px solid var(--red);animation:pulseLate 1.15s ease-in-out infinite}
 .card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .code{font-size:20px;font-weight:900}
 .chan{color:#fff;border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:800}
 .elapsed{margin-inline-start:auto;color:var(--mut);font-weight:700}.elapsed.late{color:var(--red)}
-.addr{margin:10px 0 4px;font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:48px}
+.addr{margin:7px 0 2px;font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
 .zone{color:var(--mut);font-size:13px}
-.money{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:18px;font-weight:900}
+.money{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:19px;font-weight:900;white-space:nowrap}
 .pay{border-radius:14px;padding:3px 12px;font-size:13px;color:#fff}.pay.cash{background:var(--green)}.pay.credit{background:var(--blue)}
 .riderline{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}
 .moto{background:transparent;padding:2px 6px;display:inline-flex;align-items:center}
 .moto svg{width:46px;height:28px;animation:ride 1.1s ease-in-out infinite alternate}
 @keyframes ride{from{transform:translateX(0) rotate(-1.5deg)}to{transform:translateX(-5px) rotate(1.5deg)}}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .acts .primary{background:var(--acc);color:#191919}.acts .go{background:var(--green);color:#fff}
-.assignbox,.details,.statebox{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.assignbox,.details,.statebox{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;animation:fadeSlide .25s ease both}
 .assignbox button{margin:3px}.details{font-size:14px;line-height:1.8}
 #mapWrap{margin-top:12px}#map{height:340px;border-radius:14px;z-index:0}
 .maplabel{background:#16222f;color:#fff;border-radius:12px;padding:4px 12px;font-weight:800;white-space:nowrap;border:2px solid var(--acc)}
@@ -64,13 +68,24 @@ th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
 th{color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{font-size:24px;display:block}.kpi span{color:var(--mut);font-size:13px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:12px;min-height:56px;transition:transform .18s ease}.kpi:hover{transform:translateY(-2px)}.kpi b{font-size:24px;display:inline;line-height:1}.kpi span{color:var(--mut);font-size:13px}
 .bar-row{display:grid;grid-template-columns:170px 1fr 210px;gap:12px;align-items:center;margin:10px 0}
 .bar{height:20px;background:var(--panel2);border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--acc))}
 .note{color:var(--mut);font-size:13.5px;line-height:1.8}
-#toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:#191919;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:13px 22px;font-weight:800;display:none;z-index:999;max-width:92vw;text-align:center}
+#toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:#191919;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:13px 22px;font-weight:800;display:none;z-index:999;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}#toast.show{animation:toastIn .3s cubic-bezier(.2,1.4,.4,1) both}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .empty{color:var(--mut);padding:22px;text-align:center;font-weight:700}
+
+#liveBadge{display:inline-flex;align-items:center;gap:7px;background:rgba(46,175,95,.16);border:1px solid var(--green);color:var(--ink);border-radius:20px;padding:4px 13px;font-size:13px;font-weight:800;vertical-align:middle;margin-inline-start:10px}
+#strip button{transition:transform .16s ease,background .16s ease,color .16s ease}#strip button:hover{transform:translateY(-2px);color:var(--ink)}
+.riderchip{animation:fadeSlide .3s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(50%,18px) scale(.95)}to{opacity:1;transform:translate(50%,0) scale(1)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(46,175,95,.55)}50%{box-shadow:0 0 0 7px rgba(46,175,95,0)}}
+@keyframes pulseLate{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.0)}50%{box-shadow:0 0 0 5px rgba(229,57,53,.35)}}
+@keyframes flashNew{0%,100%{box-shadow:0 0 0 0 rgba(255,179,0,0)}50%{box-shadow:0 0 0 6px rgba(255,179,0,.55)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2268,8 +2283,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج';
 const CHANNELS={talabat_tmp:{label:'Talabat TMP',color:'#f07d18'},call_centre:{label:'Call centre',color:'#1d6fb8'},mobile_app:{label:'Mobile app',color:'#17a398'},menus:{label:'Menus',color:'#9b59d0'},instashop:{label:'InstaShop',color:'#2eaf5f'}};
 /* Intake gate (Tarek 2026-12-15) — zero tolerance:
-   Talabat only when positively TMP store 743016 (main 725719 and any
-   ambiguous Talabat row never show); Deyafa only Call centre / Mobile
+   Talabat TMP source is Talabat only, positively TMP store 743016
+   (main 725719 and any ambiguous Talabat row never show; never infer
+   TMP by matching a Deyafa order); Deyafa only Call centre / Mobile
    app / Menus / InstaShop carrying the feeder's delivery-service proof
    marker. Every other channel (Kansas App, Breadfast, Waffarha, ...)
    and pickup without delivery service are blocked. */
@@ -2296,6 +2312,10 @@ function orderAllowed(o){
   return hasDeliveryService(o)&&String(o.source_order_type||'delivery')==='delivery';
 }
 function cleanNotes(o){return String(o.notes||'').replace(/\[\[kansas-feed[^\]]*\]\]\s*/,'').trim();}
+/* Completion guard (Tarek 2026-12-15): «مكتمل» only when the order is
+   actually thrown/assigned to a rider. An unassigned order, or one only
+   offered and not yet assigned, can never be completed. */
+function canComplete(o){return !!(o&&o.assigned_rider_id);}
 const dayStart9=(t)=>{const ts=t||Date.now();const d=new Date(ts);d.setHours(9,0,0,0);if(ts<d.getTime())d.setDate(d.getDate()-1);return d.getTime();};
 const inDay=(o,start)=>(o.created_at||0)>=start&&(o.created_at||0)<start+86400e3;
 const isLate=o=>['new','offered','accepted','picked','on_the_way'].includes(o.status)&&(Date.now()-(o.created_at||Date.now()))>45*60000;
@@ -2310,7 +2330,20 @@ const STATUS_LABEL={new:'جديد',assigned:'مسنود لطيار',way:'في ا
 let page='ops',filter='active',showActiveNames=false,openAssign=null,openDetails=null,openStates=null,mapFor=null;
 let settleRider=null,reportPeriod='today',archiveDate=null,archiveFilter='all',settingsFilter='all',settingsQ='';
 let map=null;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3400);}
+let knownOrderIds=null;const flashIds=new Set();
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none';t.classList.remove('show');},3400);}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=beep._ctx||(beep._ctx=new C());if(ctx.state==='suspended')ctx.resume();[880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.14);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.15);});}catch(e){}}
+function checkNewOrders(){
+  const orders=dayOrders();const ids=new Set(orders.map(o=>o.id));
+  if(knownOrderIds===null){knownOrderIds=ids;return;}
+  const fresh=orders.filter(o=>!knownOrderIds.has(o.id));
+  knownOrderIds=ids;
+  if(!fresh.length)return;
+  fresh.forEach(o=>flashIds.add(o.id));
+  toast('🛎️ أوردر جديد وصل: '+fresh.map(o=>orderDisplayCode(o)).join('، '));beep();
+  setTimeout(()=>{fresh.forEach(o=>flashIds.delete(o.id));if(page==='ops'&&!mapFor)render();},4200);
+}
+function tickLiveClock(){const el=document.getElementById('liveClock');if(el)el.textContent=new Date().toLocaleTimeString('ar-EG');}
 function go(p){page=p;render();}
 function applyTheme(){const th=localStorage.getItem('dispatcher_theme')||'dark';document.body.classList.toggle('light',th==='light');document.getElementById('themeLbl').textContent=th==='light'?'فاتح':'غامق';}
 function toggleTheme(){const th=(localStorage.getItem('dispatcher_theme')||'dark')==='dark'?'light':'dark';localStorage.setItem('dispatcher_theme',th);applyTheme();toast(th==='light'?'الثيم الفاتح':'الثيم الغامق');}
@@ -2342,8 +2375,8 @@ function orderCard(o){
   const ch=CHANNELS[normChannel(o)];const late=isLate(o);const key=statusKey(o);
   const rid=o.assigned_rider_id||o.offered_rider_id;
   const nextBtn=key==='assigned'?`<button class="go" onclick="setState('${o.id}','on_the_way')">في الطريق</button>`
-    :key==='way'?`<button class="go" onclick="setState('${o.id}','delivered')">مكتمل بنجاح ✓</button>`:'';
-  return `<div class="card ${late?'late':''}" data-order="${o.id}" data-oid="${o.id}">
+    :(key==='way'&&canComplete(o))?`<button class="go" onclick="setState('${o.id}','delivered')">مكتمل بنجاح ✓</button>`:'';
+  return `<div class="card st-${key} ${late?'late':''} ${flashIds.has(o.id)?'is-new-order':''}" data-order="${o.id}" data-oid="${o.id}">
     <div class="top"><span class="code">${esc(orderDisplayCode(o))}</span>
       <span class="chan" style="background:${ch.color}">${ch.label}</span>
       <span class="elapsed ${late?'late':''}">${elapsed(o)}${late?' ⚠️ متأخر':''}</span></div>
@@ -2361,7 +2394,8 @@ function orderCard(o){
       ${activeRiders().length?activeRiders().map(r=>`<button onclick="throwManual('${o.id}','${r.id}')">${esc(r.name)} (${Tayyar.activeOrdersOf(r.id).length})</button>`).join(''):'<span class="note">مفيش طيارين نشطين في الشفت</span>'}
       <br><button class="primary" style="background:var(--acc);color:#191919" onclick="throwAuto('${o.id}')">🎯 توزيع أوتوماتيك بالدور</button></div>`:''}
     ${openStates===o.id?`<div class="statebox"><b>تغيير حالة يدوي:</b><br>
-      ${[['new','جديد'],['accepted','مسنود لطيار'],['on_the_way','في الطريق'],['delivered','مكتمل بنجاح'],['cancelled','ملغي']].map(([v,l])=>`<button onclick="setState('${o.id}','${v}')">${l}</button>`).join(' ')}
+      ${[['new','جديد'],['accepted','مسنود لطيار'],['on_the_way','في الطريق'],['delivered','مكتمل بنجاح'],['cancelled','ملغي']].map(([v,l])=>`<button ${(v==='delivered'&&!canComplete(o))?'disabled title="لازم الأوردر يترمي على مندوب الأول"':''} onclick="setState('${o.id}','${v}')">${l}</button>`).join(' ')}
+      ${!canComplete(o)?'<div class="note">مكتمل ما تتمش غير والأوردر مرمي على مندوب</div>':''}
       ${o.status==='delivered'?'<div class="note">تعديل المكتمل بباسورد المدير</div>':''}</div>`:''}
     ${openDetails===o.id?`<div class="details">📞 ${esc(o.customer_phone||'—')}<br>👤 ${esc(o.customer_name||'—')}<br>
       ${(o.items||[]).map(i=>`• ${esc(i.name)} × ${i.qty||1}`).join('<br>')||'—'}
@@ -2387,6 +2421,7 @@ function managerOk(){
 }
 function setState(orderId,next){
   const o=Tayyar.orderById(orderId);if(!o)return;
+  if(next==='delivered'&&o.status!=='delivered'&&!canComplete(o)){toast('مينفعش مكتمل من غير مندوب مرمي عليه الأوردر');return;}
   if(o.status==='delivered'&&next!=='delivered'&&!managerOk())return;
   o.manual_log=o.manual_log||[];o.manual_log.push({step:next,by:'dispatcher',at:Date.now(),from:o.status});
   Tayyar.state.activity=Tayyar.state.activity||[];
@@ -2431,7 +2466,7 @@ function renderOps(){
       return `<div class="col"><h3>${title} (${list.length})</h3>${list.length?list.map(orderCard).join(''):'<div class="empty">فاضي</div>'}</div>`;};
     body=`<div id="cols">${col('new','🆕 جديد')}${col('assigned','🏍️ مسنود لطيار')}${col('way','🛣️ في الطريق')}</div>`;
   }
-  return `<h1>التشغيل — اليوم</h1>
+  return `<h1>التشغيل — اليوم <span id="liveBadge"><span class="dot"></span>مباشر <span id="liveClock">${new Date().toLocaleTimeString('ar-EG')}</span></span></h1>
   <div class="sub">يوم العمل من 9 صباحًا لـ9 صباحًا · بدأ ${start.toLocaleString('ar-EG')} · بعد 9 يوم جديد يفتح واللي خلص يتأرشف تلقائيًا</div>
   <div id="activeBar"><button onclick="showActiveNames=!showActiveNames;render()"><b>الطيارين النشطين في الشفت: ${act.length}</b></button>
     ${showActiveNames?(act.length?act.map(r=>`<span class="riderchip"><span class="dot"></span>${esc(r.name)}</span>`).join(''):'<span class="note">مفيش نشطين</span>'):'<span class="note">دوس على العدد تعرف مين نشط باسمه</span>'}
@@ -2663,10 +2698,13 @@ function render(){
   document.getElementById('main').innerHTML={ops:renderOps,settle:renderSettle,reports:renderReports,archive:renderArchive,settings:renderSettings,zones:renderZones}[page]();
   if(mapFor&&page==='ops')setTimeout(()=>initTrackMap(mapFor),60);
 }
-applyTheme();render();
-Tayyar.onChange(()=>{if(!document.activeElement||!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))render();});
+applyTheme();render();knownOrderIds=new Set(dayOrders().map(o=>o.id));
+Tayyar.onChange(()=>{checkNewOrders();if(!document.activeElement||!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))render();});
 Tayyar.startEngine();
-setInterval(()=>{ensureAutoArchive();if(page==='ops')render();},60000);
+setInterval(tickLiveClock,1000);
+/* Live refresh: elapsed/late stay alive without disturbing an open
+   assign/details/state box, the tracking map, or a field being edited. */
+setInterval(()=>{ensureAutoArchive();const busy=mapFor||openAssign||openDetails||openStates||(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName));if(page==='ops'&&!busy)render();},15000);
 </script>
 <script>
 /* =====================================================================
