@@ -238,11 +238,11 @@ function seedState() {
     { id: 'r6', name: 'حسن علي',     phone: '01001234506', pin: '1234', app_version: '1.0', is_active: false, is_online: false, lat: 29.9600, lng: 31.2620, last_seen_at: t - 86400e3, last_offer_at: null },
   ];
   const orders = [
-    { id: 'o1', source: 'talabat', external_code: '743016-8811', customer_name: 'سارة محمود', customer_phone: '01112223334', address_text: 'الهضبة العليا، شارع ٩، عمارة ١٢، المقطم', zone_name: 'الهضبة العليا', items: [{ name: 'وجبة فرايد تشيكن ٣ قطع', qty: 1 }, { name: 'بطاطس كبيرة', qty: 2 }, { name: 'كولا', qty: 2 }], total: 385, is_cash: true,  cash_to_collect: 385, fee_manual: 35, status: 'delivered',  assigned_rider_id: 'r1', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 2950e3, created_at: t - 3000e3, accepted_at: t - 2900e3, picked_at: t - 2700e3, delivered_at: t - 1800e3, cust_lat: 30.0120, cust_lng: 31.3020 },
-    { id: 'o2', source: 'talabat', external_code: '743016-8817', customer_name: 'محمد الشاذلي', customer_phone: '01009988776', address_text: 'الهضبة الوسطى، بجوار نادي المقطم', zone_name: 'الهضبة الوسطى', notes: 'عمارة ٤، الدور التاني، الشقة اللي جنب الأسانسير — الجرس بايظ، خبط على الباب', items: [{ name: 'ساندويتش زنجر', qty: 2 }, { name: 'بطاطس', qty: 1 }], total: 520, is_cash: false, cash_to_collect: 0, fee_manual: 30, status: 'on_the_way', assigned_rider_id: 'r2', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 1450e3, created_at: t - 1500e3, accepted_at: t - 1400e3, picked_at: t - 1200e3, delivered_at: null, cust_lat: 30.0020, cust_lng: 31.2900 },
-    { id: 'o3', source: 'talabat', external_code: '743016-8821', customer_name: 'نورهان عادل', customer_phone: '01554433221', address_text: 'صبحي حسين، شارع الجامعة، المقطم', zone_name: 'صبحي حسين', notes: 'بجوار صيدلية العزبي — العميل هيقابل المندوب عند المدخل', items: [{ name: 'وجبة أطفال', qty: 1 }, { name: 'عصير برتقال', qty: 1 }], total: 265, is_cash: true, cash_to_collect: 265, fee_manual: null, status: 'accepted', assigned_rider_id: 'r3', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 650e3, created_at: t - 700e3, accepted_at: t - 600e3, picked_at: null, delivered_at: null, cust_lat: 29.9900, cust_lng: 31.2780 },
-    { id: 'o4', source: 'talabat', external_code: '743016-8825', customer_name: 'خالد منصور', customer_phone: '01007766554', address_text: 'السبعين فدان، المقطم', zone_name: 'السبعين فدان', urgent: true, items: [{ name: 'برجر كانساس', qty: 1 }, { name: 'بطاطس', qty: 1 }, { name: 'كولا', qty: 1 }], total: 440, is_cash: true, cash_to_collect: 440, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 120e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 30.0180, cust_lng: 31.3180 },
-    { id: 'o5', source: 'manual', external_code: '', customer_name: 'أستاذ رضوان (هوت لاين)', customer_phone: '01223344556', address_text: 'كورنيش المقطم، بجوار بنزينة مصر', zone_name: 'الكورنيش', items: [{ name: 'أرز بالفراخ', qty: 1 }], total: 310, is_cash: false, cash_to_collect: 0, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 60e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 29.9820, cust_lng: 31.2690 },
+    { id: 'o1', source: 'talabat', store_id: '743016', external_code: '743016-8811', customer_name: 'سارة محمود', customer_phone: '01112223334', address_text: 'الهضبة العليا، شارع ٩، عمارة ١٢، المقطم', zone_name: 'الهضبة العليا', items: [{ name: 'وجبة فرايد تشيكن ٣ قطع', qty: 1 }, { name: 'بطاطس كبيرة', qty: 2 }, { name: 'كولا', qty: 2 }], total: 385, is_cash: true,  cash_to_collect: 385, fee_manual: 35, status: 'delivered',  assigned_rider_id: 'r1', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 2950e3, created_at: t - 3000e3, accepted_at: t - 2900e3, picked_at: t - 2700e3, delivered_at: t - 1800e3, cust_lat: 30.0120, cust_lng: 31.3020 },
+    { id: 'o2', source: 'talabat', store_id: '743016', external_code: '743016-8817', customer_name: 'محمد الشاذلي', customer_phone: '01009988776', address_text: 'الهضبة الوسطى، بجوار نادي المقطم', zone_name: 'الهضبة الوسطى', notes: 'عمارة ٤، الدور التاني، الشقة اللي جنب الأسانسير — الجرس بايظ، خبط على الباب', items: [{ name: 'ساندويتش زنجر', qty: 2 }, { name: 'بطاطس', qty: 1 }], total: 520, is_cash: false, cash_to_collect: 0, fee_manual: 30, status: 'on_the_way', assigned_rider_id: 'r2', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 1450e3, created_at: t - 1500e3, accepted_at: t - 1400e3, picked_at: t - 1200e3, delivered_at: null, cust_lat: 30.0020, cust_lng: 31.2900 },
+    { id: 'o3', source: 'talabat', store_id: '743016', external_code: '743016-8821', customer_name: 'نورهان عادل', customer_phone: '01554433221', address_text: 'صبحي حسين، شارع الجامعة، المقطم', zone_name: 'صبحي حسين', notes: 'بجوار صيدلية العزبي — العميل هيقابل المندوب عند المدخل', items: [{ name: 'وجبة أطفال', qty: 1 }, { name: 'عصير برتقال', qty: 1 }], total: 265, is_cash: true, cash_to_collect: 265, fee_manual: null, status: 'accepted', assigned_rider_id: 'r3', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 650e3, created_at: t - 700e3, accepted_at: t - 600e3, picked_at: null, delivered_at: null, cust_lat: 29.9900, cust_lng: 31.2780 },
+    { id: 'o4', source: 'talabat', store_id: '743016', external_code: '743016-8825', customer_name: 'خالد منصور', customer_phone: '01007766554', address_text: 'السبعين فدان، المقطم', zone_name: 'السبعين فدان', urgent: true, items: [{ name: 'برجر كانساس', qty: 1 }, { name: 'بطاطس', qty: 1 }, { name: 'كولا', qty: 1 }], total: 440, is_cash: true, cash_to_collect: 440, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 120e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 30.0180, cust_lng: 31.3180 },
+    { id: 'o5', source: 'manual', source_order_type: 'delivery', external_code: '', notes: '[[kansas-feed channel=call_centre delivery_service=1]]', customer_name: 'أستاذ رضوان (هوت لاين)', customer_phone: '01223344556', address_text: 'كورنيش المقطم، بجوار بنزينة مصر', zone_name: 'الكورنيش', items: [{ name: 'أرز بالفراخ', qty: 1 }], total: 310, is_cash: false, cash_to_collect: 0, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 60e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 29.9820, cust_lng: 31.2690 },
   ];
   return { demoSeed: true, riders, orders, activity: [], archive: [], sos: null, settings: { offer_timeout_sec: OFFER_TIMEOUT_SEC, branch_fence_m: BRANCH_FENCE_M, customer_fence_m: CUSTOMER_FENCE_M, fleet_control: false, target_minutes: 45, cooling_minutes: 15, intake_paused: false, feed_ok: true, latest_version: '1.1', update_mandatory: true, update_notes: 'أقفال الموقع عند الاستلام والتسليم + إصلاحات في تتبع الرحلة والأداء' } };
 }
@@ -2267,22 +2267,35 @@ Tayyar.load();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج';
 const CHANNELS={talabat_tmp:{label:'Talabat TMP',color:'#f07d18'},call_centre:{label:'Call centre',color:'#1d6fb8'},mobile_app:{label:'Mobile app',color:'#17a398'},menus:{label:'Menus',color:'#9b59d0'},instashop:{label:'InstaShop',color:'#2eaf5f'}};
+/* Intake gate (Tarek 2026-12-15) — zero tolerance:
+   Talabat only when positively TMP store 743016 (main 725719 and any
+   ambiguous Talabat row never show); Deyafa only Call centre / Mobile
+   app / Menus / InstaShop carrying the feeder's delivery-service proof
+   marker. Every other channel (Kansas App, Breadfast, Waffarha, ...)
+   and pickup without delivery service are blocked. */
+const DEYAFA_CHANNELS=['call_centre','mobile_app','menus','instashop'];
+function feedMarker(o){
+  const m=String(o.notes||'').match(/\[\[kansas-feed\s+channel=([a-z_]+)\s+delivery_service=([01])\]\]/);
+  return m?{channel:m[1],delivery_service:m[2]==='1'}:null;
+}
 function normChannel(o){
-  const raw=String(o.channel||o.order_channel||o.source||'').toLowerCase().replace(/[\s-]+/g,'_');
-  if(raw.includes('talabat'))return 'talabat_tmp';
-  if(raw.includes('call'))return 'call_centre';
-  if(raw.includes('mobile')||raw.includes('kansas_app')||raw==='app')return 'mobile_app';
-  if(raw.includes('menu'))return 'menus';
-  if(raw.includes('insta'))return 'instashop';
-  if(raw==='manual')return 'call_centre';
+  if(o.source==='talabat')return String(o.store_id||'')==='743016'?'talabat_tmp':null;
+  const mk=feedMarker(o);
+  if(mk&&DEYAFA_CHANNELS.includes(mk.channel))return mk.channel;
+  const raw=String(o.channel||o.order_channel||'').toLowerCase().replace(/[\s-]+/g,'_');
+  if(DEYAFA_CHANNELS.includes(raw))return raw;
   return null;
 }
-function hasDeliveryService(o){return o.has_delivery_service===true||o.delivery_service===true||Number(o.delivery_fee||0)>0||Number(o.service_fee||0)>0||Number(o.delivery_service_fee||0)>0;}
+function hasDeliveryService(o){
+  const mk=feedMarker(o);
+  return !!(mk&&mk.delivery_service)||o.has_delivery_service===true||o.delivery_service===true||Number(o.delivery_fee||0)>0||Number(o.delivery_service_fee||0)>0;
+}
 function orderAllowed(o){
   const ch=normChannel(o);if(!ch)return false;
-  if(ch==='talabat_tmp'){const ext=String(o.external_code||'')+' '+String(o.store_id||'');if(ext.includes('725719'))return false;return true;}
-  return hasDeliveryService(o);
+  if(ch==='talabat_tmp')return String(o.store_id||'')==='743016';
+  return hasDeliveryService(o)&&String(o.source_order_type||'delivery')==='delivery';
 }
+function cleanNotes(o){return String(o.notes||'').replace(/\[\[kansas-feed[^\]]*\]\]\s*/,'').trim();}
 const dayStart9=(t)=>{const ts=t||Date.now();const d=new Date(ts);d.setHours(9,0,0,0);if(ts<d.getTime())d.setDate(d.getDate()-1);return d.getTime();};
 const inDay=(o,start)=>(o.created_at||0)>=start&&(o.created_at||0)<start+86400e3;
 const isLate=o=>['new','offered','accepted','picked','on_the_way'].includes(o.status)&&(Date.now()-(o.created_at||Date.now()))>45*60000;
@@ -2352,7 +2365,7 @@ function orderCard(o){
       ${o.status==='delivered'?'<div class="note">تعديل المكتمل بباسورد المدير</div>':''}</div>`:''}
     ${openDetails===o.id?`<div class="details">📞 ${esc(o.customer_phone||'—')}<br>👤 ${esc(o.customer_name||'—')}<br>
       ${(o.items||[]).map(i=>`• ${esc(i.name)} × ${i.qty||1}`).join('<br>')||'—'}
-      ${o.notes?`<br>📝 ${esc(o.notes)}`:''}</div>`:''}
+      ${cleanNotes(o)?`<br>📝 ${esc(cleanNotes(o))}`:''}</div>`:''}
     ${mapFor===o.id?`<div id="mapWrap"><div id="map"></div><div class="note">خريطة حية — دوس على الدراجة تاني تقفل</div></div>`:''}
   </div>`;
 }
