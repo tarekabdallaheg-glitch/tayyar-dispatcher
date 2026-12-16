@@ -2366,36 +2366,54 @@ function zoneKey(v){
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
 function isTestZone(v){return /^(اختبار|test)$/i.test(normalizeZoneName(v))||/عنوان تجريبي/.test(String(v||''));}
-function isMeaningfulZoneSegment(v){
+/* REAL ZONES ONLY (Tarek 2026-12-16): OCR address_text is interleaved
+   with menu items and prices («Cheesy Sauce», «EGP 220.00», «The Big 2
+   Offer», «DELIVER AT») and customer/street names, so a zone is accepted
+   ONLY when it matches a real service-area pattern. Anything else is
+   «منطقة غير مصنفة» — never guessed from the first address segment. */
+const ZONE_JUNK_RE=/\b(EGP|offer|deal|meal|sandwich|sauce|fries|bucket|box|combo|burger|chicken|pcs|spicy|original|prepaid|not paid|deliver at|delivery fee|service fee|subtotal|discount|thanks|talabat|tijan|hero|wrap|cola|rice|slaw|ketchup|mayo|cheesy|krispy|crispy|nashville|korean|bbq|tuesday|family|solo|lunch|dinner|bucket)\b|طلبات|جنيه|سعر|خصم|إجمالي|اجمالي/i;
+const ZONE_AREA_KEYWORD_RE=/(كمبوند|كومباوند|هضبة|الهضبة|مساكن|أبراج|ابراج|الشطر|ميدان|حديقة|نادي|سنترال|معهد|أكاديمية|الاكاديمية|الأكاديمية|الأسمرات|الاسمرات|المفارق|النافورة|زهراء المعادي|قطامية|قطاميه|القطامية|حي\s|الحي\s)/;
+function isRealZoneName(v){
   const z=normalizeZoneName(v);
   if(!z||z.length<2||z.length>60||isTestZone(z))return false;
-  if(/^[\d\s\-\/]+$/.test(z))return false;
-  if(/^(PREPAID|NOT PAID|EGP|Cairo|القاهرة|القاهره)$/i.test(z))return false;
-  if(/^(عمارة|عماره|الدور|شقة|شقه|قطعة|قطعه|مبنى|برج)\b/.test(z))return false;
-  if(/^(شارع|طريق|street|road|st\.?|rd\.?)\b/i.test(z))return false;
-  if(/free delivery|talabat|طلبات|tijan/i.test(z))return false;
-  if(/[\[\]{}]/.test(z))return false;
-  return /[\p{L}]{2,}/u.test(z);
+  if(ZONE_JUNK_RE.test(z))return false;
+  if(/[\[\]{}]|=>/.test(z))return false;
+  if(/^[\d\s\-\/.,]+$/.test(z))return false;
+  if(/\d+\.\d{2}/.test(z))return false; /* a price, not an area */
+  /* Talabat TMP service area: «المقطم - <area>» */
+  if(/^المقطم\s*-\s*[\u0600-\u06FF]/.test(z))return true;
+  /* Deyafa zoone values: «كانساس الشطر 13», «كانساس شارع الخمسين»... */
+  if(/^كانساس(\s|$)/.test(z)&&/[\u0600-\u06FF]/.test(z))return true;
+  if(/^(زهراء المعادي|المعادي|المقطم|القطامية|قطامية)$/.test(z))return true;
+  if(/^(zahra\s+moktam|mokattam|maadi|katameya)$/i.test(z))return true;
+  /* Arabic segment carrying a real area keyword (compound/plateau/
+     housing/shatr/square/garden/club...) — person and street names
+     («محمد أبو زيد», «شارع ...») carry none and are rejected. */
+  if(/[\u0600-\u06FF]/.test(z)&&ZONE_AREA_KEYWORD_RE.test(z))return true;
+  /* English only for named compounds/areas, never menu English. */
+  if(/\b(compound|residence|residences|gardens|heights|katameya|mokattam|maadi)\b/i.test(z)&&/[A-Za-z]{3,}/.test(z))return true;
+  return false;
 }
 function zoneOfOrder(o){
+  if(isTestZone(o&&o.zone_name)||/عنوان تجريبي/.test(String((o&&o.address_text)||'')))return UNCLASSIFIED_ZONE;
   const explicit=normalizeZoneName(o&&o.zone_name);
-  if(explicit&&!isTestZone(explicit))return explicit;
+  if(isRealZoneName(explicit))return explicit;
   const segments=String((o&&o.address_text)||'').split(/[,،;؛\n]+/).map(normalizeZoneName).filter(Boolean);
-  /* Talabat TMP receipts put the service area first, usually as
-     «المقطم - <area>». The old feeder stored zone_name=null for every
-     TMP print, so zones must also derive it from the address itself;
-     this makes old, recovered and future TMP orders count instantly. */
-  const strong=segments.find(z=>isMeaningfulZoneSegment(z)&&(/^(المقطم|زهراء المعادي|المعادي|كانساس)\b/.test(z)||(z.includes(' - ')&&/[\u0600-\u06FF]/.test(z))));
+  /* Strong source patterns first, then any real-area segment. No
+     first-segment fallback: that fallback is what turned prices and
+     items into «zones». */
+  const strong=segments.find(z=>isRealZoneName(z)&&(/^(المقطم\s*-|كانساس(\s|$))/.test(z)));
   if(strong)return strong;
-  const first=segments.find(isMeaningfulZoneSegment);
-  return first||UNCLASSIFIED_ZONE;
+  const area=segments.find(isRealZoneName);
+  return area||UNCLASSIFIED_ZONE;
 }
 function collectZones(){
   let reg=[];try{reg=JSON.parse(localStorage.getItem('dispatcher_zones_beta')||'[]');}catch(e){}
   if(!Array.isArray(reg))reg=[];
-  reg=reg.filter(z=>z&&z.name&&!isTestZone(z.name)&&normalizeZoneName(z.name)!==UNCLASSIFIED_ZONE)
+  const regBefore=reg.length;
+  reg=reg.filter(z=>z&&z.name&&isRealZoneName(z.name)&&normalizeZoneName(z.name)!==UNCLASSIFIED_ZONE)
     .map(z=>({name:normalizeZoneName(z.name),first_seen:z.first_seen||Date.now(),fee:z.fee??null}));
-  const seen=new Map(reg.map(z=>[zoneKey(z.name),z]));let changed=false;
+  const seen=new Map(reg.map(z=>[zoneKey(z.name),z]));let changed=reg.length!==regBefore;
   Tayyar.state.orders.filter(orderAllowed).forEach(o=>{
     const z=zoneOfOrder(o);if(z===UNCLASSIFIED_ZONE)return;
     const k=zoneKey(z);
@@ -2738,7 +2756,7 @@ function renderZones(){
   const tmpOrders=stats.reduce((s,z)=>s+(z.channels.talabat_tmp||0),0);
   const classified=stats.filter(z=>z.name!==UNCLASSIFIED_ZONE).length;
   return `<h1>مناطق الخدمة <span style="background:var(--orange);color:#fff;border-radius:10px;padding:2px 12px;font-size:14px">بيتا - تجميع حي</span></h1>
-  <div class="sub">بتستقبل من أي أوردر جديد فورًا: Talabat TMP وضيافة (Call centre / Mobile app / Menus / InstaShop) · المنطقة من zone_name أو من عنوان الأوردر نفسه لو المصدر ما بعتش اسم منطقة · أسعار خدمة المندوب لسه مش مفعلة</div>
+  <div class="sub">بتستقبل من أي أوردر جديد فورًا: Talabat TMP وضيافة (Call centre / Mobile app / Menus / InstaShop) · مناطق حقيقية بس — الأسعار والأصناف وأسماء الأشخاص ما تدخلش، واللي مش واضح بيبقى «منطقة غير مصنفة» · أسعار خدمة المندوب لسه مش مفعلة</div>
   <div class="kpis"><div class="kpi"><b>${classified}</b><span>منطقة متجمعة</span></div>
   <div class="kpi"><b>${totalOrders}</b><span>عمليات داخلة المناطق</span></div>
   <div class="kpi"><b>${tmpOrders}</b><span>منها Talabat TMP</span></div>
