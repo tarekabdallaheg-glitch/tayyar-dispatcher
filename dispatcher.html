@@ -2357,6 +2357,7 @@ function normalizeZoneName(v){
   /* Talabat appends a sub-area number to some Mokattam areas
      (e.g. حديقة الاندلس-1); merge it with the base area. */
   if((z.match(/-/g)||[]).length>1)z=z.replace(/\s*-\s*\d+$/,'').trim();
+  z=z.replace('الهضبة الوسطى','الهضبة الوسطي').replace('الأكاديمية','الاكاديمية');
   return z;
 }
 function zoneKey(v){
@@ -2391,13 +2392,39 @@ function isRealZoneName(v){
      («محمد أبو زيد», «شارع ...») carry none and are rejected. */
   if(/[\u0600-\u06FF]/.test(z)&&ZONE_AREA_KEYWORD_RE.test(z))return true;
   /* English only for named compounds/areas, never menu English. */
-  if(/\b(compound|residence|residences|gardens|heights|katameya|mokattam|maadi)\b/i.test(z)&&/[A-Za-z]{3,}/.test(z))return true;
+  if(/\b(compound|residence|residences|gardens|heights|katta?meya|mokattam|maadi)\b/i.test(z)&&/[A-Za-z]{3,}/.test(z))return true;
   return false;
+}
+
+/* Canonical Talabat TMP zone from address words (Tarek 2026-12-16):
+   the receipt/portal address carries the area name, often fragmented
+   («الهضبة الوسطى», «الاكاديمية الحديثة»); map it to the official
+   «المقطم - <area>» name instead of leaving it unclassified. */
+function canonicalTalabatZone(text){
+  const t=' '+String(text||'').replace(/\s+/g,' ')+' ';
+  const m=t.match(/المقطم(.{0,80}?)القاهرة/);
+  const b=m?m[1]:t;
+  const has=(...ws)=>ws.some(w=>b.includes(w));
+  if(has('الاكاديمية','الأكاديمية'))return 'المقطم - الاكاديمية الحديثة';
+  if(has('الأسمرات','الاسمرات'))return 'المقطم - الأسمرات';
+  if(has('الهضبة')&&has('الوسطي','الوسطى'))return 'المقطم - الهضبة الوسطي';
+  if(has('نادي','نادى')&&has('سبورت','سبود','رسبورث'))return 'المقطم - نادي أيزي سبورت';
+  if(has('سنترال','سنتوال'))return 'المقطم - سنترال المقطم';
+  if(has('ميدان')&&has('النافورة'))return 'المقطم - ميدان النافورة';
+  if(has('الاندلس','الأندلس'))return 'المقطم - حديقة الاندلس';
+  if(has('الجزيرة')&&has('العالي'))return 'المقطم - معهد الجزيرة العالي';
+  if(has('المفارق'))return 'المقطم - المفارق';
+  if(has('مساكن')&&has('العبد'))return 'المقطم - مساكن العبد';
+  if(has('البارون','البادون'))return 'المقطم - شارع البارون';
+  if(has('الهضبة'))return 'المقطم - الهضبة الوسطي';
+  return null;
 }
 function zoneOfOrder(o){
   if(isTestZone(o&&o.zone_name)||/عنوان تجريبي/.test(String((o&&o.address_text)||'')))return UNCLASSIFIED_ZONE;
   const explicit=normalizeZoneName(o&&o.zone_name);
-  if(isRealZoneName(explicit))return explicit;
+  if(isRealZoneName(explicit))return canonicalTalabatZone(explicit)||explicit;
+  const canon=canonicalTalabatZone(o&&o.address_text);
+  if(canon)return canon;
   const segments=String((o&&o.address_text)||'').split(/[,،;؛\n]+/).map(normalizeZoneName).filter(Boolean);
   /* Strong source patterns first, then any real-area segment. No
      first-segment fallback: that fallback is what turned prices and
@@ -2433,7 +2460,7 @@ function zoneStats(){
     if(o.status==='delivered')z.money+=Number(o.total||0);
   });
   return [...byKey.values()].filter(z=>z.n>0)
-    .sort((a,b)=>(a.name===UNCLASSIFIED_ZONE)-(b.name===UNCLASSIFIED_ZONE)||b.n-a.n||b.money-a.money||b.last_at-a.last_at);
+    .sort((a,b)=>b.n-a.n||b.money-a.money||b.last_at-a.last_at);
 }
 function ensureAutoArchive(){
   const start=dayStart9();const prev=start-86400e3;const st=Tayyar.state;st.archive=st.archive||[];
