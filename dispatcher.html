@@ -2351,12 +2351,71 @@ function motoSVG(){return `<svg viewBox="0 0 90 52" fill="none" aria-label="در
 function riderName(id){const r=Tayyar.riderById(id);return r?r.name:'مندوب محذوف';}
 function activeRiders(){return Tayyar.state.riders.filter(r=>r.is_active&&r.on_shift);}
 function dayOrders(){const s=dayStart9();return Tayyar.state.orders.filter(o=>orderAllowed(o)&&inDay(o,s));}
+const UNCLASSIFIED_ZONE='منطقة غير مصنفة';
+function normalizeZoneName(v){
+  let z=String(v||'').replace(/[\u200e\u200f]/g,'').replace(/\s+/g,' ').trim().replace(/[،,;؛.]+$/,'').trim();
+  /* Talabat appends a sub-area number to some Mokattam areas
+     (e.g. حديقة الاندلس-1); merge it with the base area. */
+  if((z.match(/-/g)||[]).length>1)z=z.replace(/\s*-\s*\d+$/,'').trim();
+  return z;
+}
+function zoneKey(v){
+  return normalizeZoneName(v).toLowerCase()
+    .replace(/[ً-ٰٟ]/g,'').replace(/ـ/g,'')
+    .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function isTestZone(v){return /^(اختبار|test)$/i.test(normalizeZoneName(v))||/عنوان تجريبي/.test(String(v||''));}
+function isMeaningfulZoneSegment(v){
+  const z=normalizeZoneName(v);
+  if(!z||z.length<2||z.length>60||isTestZone(z))return false;
+  if(/^[\d\s\-\/]+$/.test(z))return false;
+  if(/^(PREPAID|NOT PAID|EGP|Cairo|القاهرة|القاهره)$/i.test(z))return false;
+  if(/^(عمارة|عماره|الدور|شقة|شقه|قطعة|قطعه|مبنى|برج)\b/.test(z))return false;
+  if(/^(شارع|طريق|street|road|st\.?|rd\.?)\b/i.test(z))return false;
+  if(/free delivery|talabat|طلبات|tijan/i.test(z))return false;
+  if(/[\[\]{}]/.test(z))return false;
+  return /[\p{L}]{2,}/u.test(z);
+}
+function zoneOfOrder(o){
+  const explicit=normalizeZoneName(o&&o.zone_name);
+  if(explicit&&!isTestZone(explicit))return explicit;
+  const segments=String((o&&o.address_text)||'').split(/[,،;؛\n]+/).map(normalizeZoneName).filter(Boolean);
+  /* Talabat TMP receipts put the service area first, usually as
+     «المقطم - <area>». The old feeder stored zone_name=null for every
+     TMP print, so zones must also derive it from the address itself;
+     this makes old, recovered and future TMP orders count instantly. */
+  const strong=segments.find(z=>isMeaningfulZoneSegment(z)&&(/^(المقطم|زهراء المعادي|المعادي|كانساس)\b/.test(z)||(z.includes(' - ')&&/[\u0600-\u06FF]/.test(z))));
+  if(strong)return strong;
+  const first=segments.find(isMeaningfulZoneSegment);
+  return first||UNCLASSIFIED_ZONE;
+}
 function collectZones(){
   let reg=[];try{reg=JSON.parse(localStorage.getItem('dispatcher_zones_beta')||'[]');}catch(e){}
-  const seen=new Set(reg.map(z=>z.name));let changed=false;
-  Tayyar.state.orders.filter(orderAllowed).forEach(o=>{const z=(o.zone_name||'').trim();if(z&&!seen.has(z)){seen.add(z);reg.push({name:z,first_seen:Date.now(),fee:null});changed=true;}});
+  if(!Array.isArray(reg))reg=[];
+  reg=reg.filter(z=>z&&z.name&&!isTestZone(z.name)&&normalizeZoneName(z.name)!==UNCLASSIFIED_ZONE)
+    .map(z=>({name:normalizeZoneName(z.name),first_seen:z.first_seen||Date.now(),fee:z.fee??null}));
+  const seen=new Map(reg.map(z=>[zoneKey(z.name),z]));let changed=false;
+  Tayyar.state.orders.filter(orderAllowed).forEach(o=>{
+    const z=zoneOfOrder(o);if(z===UNCLASSIFIED_ZONE)return;
+    const k=zoneKey(z);
+    if(!seen.has(k)){const item={name:z,first_seen:o.created_at||Date.now(),fee:null};seen.set(k,item);reg.push(item);changed=true;}
+  });
   if(changed)localStorage.setItem('dispatcher_zones_beta',JSON.stringify(reg));
   return reg;
+}
+function zoneStats(){
+  const byKey=new Map();
+  collectZones().forEach(z=>byKey.set(zoneKey(z.name),{name:z.name,n:0,money:0,channels:{},last_at:0}));
+  Tayyar.state.orders.filter(orderAllowed).forEach(o=>{
+    const name=zoneOfOrder(o),k=zoneKey(name);
+    if(!byKey.has(k))byKey.set(k,{name,n:0,money:0,channels:{},last_at:0});
+    const z=byKey.get(k),ch=normChannel(o);
+    z.n++;z.channels[ch]=(z.channels[ch]||0)+1;z.last_at=Math.max(z.last_at,o.created_at||0);
+    if(o.status==='delivered')z.money+=Number(o.total||0);
+  });
+  return [...byKey.values()].filter(z=>z.n>0)
+    .sort((a,b)=>(a.name===UNCLASSIFIED_ZONE)-(b.name===UNCLASSIFIED_ZONE)||b.n-a.n||b.money-a.money||b.last_at-a.last_at);
 }
 function ensureAutoArchive(){
   const start=dayStart9();const prev=start-86400e3;const st=Tayyar.state;st.archive=st.archive||[];
@@ -2367,7 +2426,7 @@ function ensureAutoArchive(){
   st.archive.unshift({id:'day-'+prev,date:new Date(prev).toLocaleDateString('ar-EG'),closed_at:start,window_start:prev,window_end:start,auto:true,
     orders_total:orders.length,delivered:done.length,cancelled:orders.filter(o=>o.status==='cancelled'||o.status==='returned').length,
     revenue:done.reduce((s,o)=>s+Number(o.total||0),0),
-    orders_snapshot:orders.map(o=>({id:o.id,code:orderDisplayCode(o),created_at:o.created_at,channel:normChannel(o),address_text:o.address_text,zone_name:o.zone_name,rider:o.assigned_rider_id?riderName(o.assigned_rider_id):null,is_cash:!!o.is_cash,total:o.total,status:o.status}))});
+    orders_snapshot:orders.map(o=>({id:o.id,code:orderDisplayCode(o),created_at:o.created_at,channel:normChannel(o),address_text:o.address_text,zone_name:zoneOfOrder(o),rider:o.assigned_rider_id?riderName(o.assigned_rider_id):null,is_cash:!!o.is_cash,total:o.total,status:o.status}))});
   Tayyar.save();
 }
 function elapsed(o){const m=Math.max(0,Math.round((Date.now()-(o.created_at||Date.now()))/60000));return m<60?('من '+m+' د'):('من '+Math.floor(m/60)+' س '+(m%60)+' د');}
@@ -2381,7 +2440,7 @@ function orderCard(o){
       <span class="chan" style="background:${ch.color}">${ch.label}</span>
       <span class="elapsed ${late?'late':''}">${elapsed(o)}${late?' ⚠️ متأخر':''}</span></div>
     <div class="addr" title="${esc(o.address_text||'')}">${esc(o.address_text||'—')}</div>
-    <div class="zone">${esc(o.zone_name||'')} · ${STATUS_LABEL[key]}</div>
+    <div class="zone">📍 ${esc(zoneOfOrder(o))} · ${STATUS_LABEL[key]}</div>
     <div class="money">${money(o.total)}<span class="pay ${o.is_cash?'cash':'credit'}">${o.is_cash?'💵 كاش':'💳 كريدت'}</span></div>
     ${rid?`<div class="riderline"><button class="moto" title="تتبع ${esc(riderName(rid))}" onclick="toggleMap('${o.id}')">${motoSVG()}</button><span>${esc(riderName(rid))}</span></div>`:''}
     <div class="acts">
@@ -2673,23 +2732,22 @@ function setManagerPw(){
   toast('اتحفظ باسورد المدير');render();
 }
 function renderZones(){
-  const reg=collectZones();
-  const stats=reg.map(z=>{
-    const orders=Tayyar.state.orders.filter(o=>orderAllowed(o)&&(o.zone_name||'').trim()===z.name);
-    const done=orders.filter(o=>o.status==='delivered');
-    return {name:z.name,n:orders.length,money:done.reduce((s,o)=>s+Number(o.total||0),0)};
-  }).sort((a,b)=>b.n-a.n);
+  const stats=zoneStats();
   const maxN=Math.max(1,...stats.map(s=>s.n));
-  return `<h1>مناطق الخدمة <span style="background:var(--orange);color:#fff;border-radius:10px;padding:2px 12px;font-size:14px">بيتا - تجميع</span></h1>
-  <div class="sub">المناطق بتتجمع من التشغيل اليومي وتتسجل مرة واحدة من غير تكرار · أسعار خدمة المندوب لسه مش مفعلة، هتتحط لكل منطقة بعد فترة التجميع وتتفعل في التحديث الجاي</div>
-  <div class="kpis"><div class="kpi"><b>${stats.length}</b><span>منطقة متجمعة</span></div>
-  <div class="kpi"><b>${stats.reduce((s,z)=>s+z.n,0)}</b><span>عمليات</span></div>
-  <div class="kpi"><b>بيتا</b><span>حالة التجميع</span></div></div>
+  const totalOrders=stats.reduce((s,z)=>s+z.n,0);
+  const tmpOrders=stats.reduce((s,z)=>s+(z.channels.talabat_tmp||0),0);
+  const classified=stats.filter(z=>z.name!==UNCLASSIFIED_ZONE).length;
+  return `<h1>مناطق الخدمة <span style="background:var(--orange);color:#fff;border-radius:10px;padding:2px 12px;font-size:14px">بيتا - تجميع حي</span></h1>
+  <div class="sub">بتستقبل من أي أوردر جديد فورًا: Talabat TMP وضيافة (Call centre / Mobile app / Menus / InstaShop) · المنطقة من zone_name أو من عنوان الأوردر نفسه لو المصدر ما بعتش اسم منطقة · أسعار خدمة المندوب لسه مش مفعلة</div>
+  <div class="kpis"><div class="kpi"><b>${classified}</b><span>منطقة متجمعة</span></div>
+  <div class="kpi"><b>${totalOrders}</b><span>عمليات داخلة المناطق</span></div>
+  <div class="kpi"><b>${tmpOrders}</b><span>منها Talabat TMP</span></div>
+  <div class="kpi"><b>حي</b><span>التحديث مع كل أوردر</span></div></div>
   <div class="panel"><h2>أعلى المناطق خدمة — تنازلي بعدد العمليات</h2>
   ${stats.length?stats.map(z=>`<div class="bar-row"><b>📍 ${esc(z.name)}</b>
     <div class="bar"><i style="width:${z.n/maxN*100}%"></i></div>
-    <span>${z.n} عملية · ${money(z.money)} دخلت منها</span></div>`).join('')
-    :'<div class="empty">لسه مفيش مناطق متجمعة — هتتجمع من التشغيل اليومي</div>'}
+    <span>${z.n} عملية · ${money(z.money)} دخلت منها<br><small>${Object.entries(z.channels).map(([ch,n])=>esc(CHANNELS[ch]?CHANNELS[ch].label:ch)+' '+n).join(' · ')}${z.last_at?' · آخر أوردر '+esc(new Date(z.last_at).toLocaleString('ar-EG')):''}</small></span></div>`).join('')
+    :'<div class="empty">لسه مفيش أوردرات داخلة — أول أوردر جديد هيظهر هنا فورًا</div>'}
   <div class="note">أجر الطيار لسه ما اتحددش لحد ما نخلص تجميع المناطق ونحط أسعار خدمات المندوب ونفعلها</div></div>`;
 }
 function render(){
@@ -2704,7 +2762,7 @@ Tayyar.startEngine();
 setInterval(tickLiveClock,1000);
 /* Live refresh: elapsed/late stay alive without disturbing an open
    assign/details/state box, the tracking map, or a field being edited. */
-setInterval(()=>{ensureAutoArchive();const busy=mapFor||openAssign||openDetails||openStates||(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName));if(page==='ops'&&!busy)render();},15000);
+setInterval(()=>{ensureAutoArchive();const busy=mapFor||openAssign||openDetails||openStates||(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName));if((page==='ops'||page==='zones')&&!busy)render();},15000);
 </script>
 <script>
 /* =====================================================================
