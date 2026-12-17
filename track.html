@@ -29,7 +29,7 @@ h1{margin:0 0 6px;font-size:24px}.sub{color:#9db4c8;line-height:1.7}
     <div class="big" id="eta"></div>
     <div class="sub" id="detail"></div>
   </div>
-  <div class="card"><div id="map"></div>
+  <div class="card" id="mapCard"><div id="map"></div>
     <div class="sub" style="margin-top:8px">الصفحة بتتحدث لوحدها كل ١٥ ثانية · اللينك خاص بأوردرك وبيقف بعد التسليم بساعتين</div>
   </div>
 </div>
@@ -41,7 +41,9 @@ h1{margin:0 0 6px;font-size:24px}.sub{color:#9db4c8;line-height:1.7}
    rider position only — never customer name, phone, address or items.
    Token minted by the dispatcher lives in the order's manual_log; a
    newer link revokes this one. Expiry: delivered/cancelled/returned
-   +2h, hard cap 12h from minting. */
+   +2h, hard cap 12h from minting.
+   KNOWN LIMIT: token verification is client-side only; a server-side
+   RPC/RLS check is out of scope for this page and still needed. */
 const SUPABASE_URL = 'https://ekkjkkokvqagxiafpyjl.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVra2pra29rdnFhZ3hpYWZweWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Njk3NjAsImV4cCI6MjExMjM0NTc2MH0.ZpiSzLrde_N-0nX7C9SYxv8wHd2oe1uD_SlU9NxdbYU';
 const BRANCH = { lat: 29.9696521, lng: 31.3345406 };
@@ -49,14 +51,20 @@ const qs = new URLSearchParams(location.search);
 const ORDER_ID = qs.get('o') || '', TOKEN = qs.get('t') || '';
 const STATUS_AR = { new: 'استلمنا أوردرك', offered: 'بنجهز طيارك', accepted: 'الطيار استلم المهمة',
   picked: 'الأوردر طلع من الفرع', on_the_way: 'الطيار في الطريق إليك',
-  delivered: 'اتسلم — بالهنا والشفا 🎉', cancelled: 'الأوردر اتلغى', returned: 'الأوردر رجع الفرع' };
-const STEP_OF = { new: 0, offered: 0, accepted: 1, picked: 2, on_the_way: 2, delivered: 3 };
+  delivered: 'اتسلم — بالهنا والشفا 🎉', cancelled: 'الأوردر اتلغى', returned: 'الأوردر رجع الفرع',
+  rejected: 'بنجهز طيار تاني لأوردرك' };
+const STEP_OF = { new: 0, offered: 0, rejected: 0, accepted: 1, picked: 2, on_the_way: 2, delivered: 3 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let map = null, markers = {};
 function fail(msg) {
   document.getElementById('head').innerHTML = '<span class="err">' + esc(msg) + '</span>';
   document.getElementById('eta').textContent = '';
+  document.getElementById('steps').innerHTML = '';
   document.getElementById('detail').textContent = 'لو اللينك قديم، اطلب لينك تتبع جديد من الفرع.';
+  /* an expired/revoked link must not keep showing the last map */
+  const mc = document.getElementById('mapCard');
+  if (mc) mc.style.display = 'none';
+  if (map) { Object.values(markers).forEach(m => { try { map.removeLayer(m); } catch (e) {} }); markers = {}; }
 }
 function distM(aLat, aLng, bLat, bLng) {
   const R = 6371000, dLa = (bLat - aLat) * Math.PI / 180, dLo = (bLng - aLng) * Math.PI / 180;
@@ -101,7 +109,7 @@ function render(o, rider) {
   document.getElementById('eta').textContent = eta
     ? '⏱️ الوصول المتوقع حوالي ' + eta.toLocaleString('ar-EG') + ' دقيقة' : '';
   document.getElementById('detail').textContent =
-    (rider && rider.name && !['delivered', 'cancelled', 'returned'].includes(o.status)
+    (rider && rider.name && !['delivered', 'cancelled', 'returned', 'rejected'].includes(o.status)
       ? 'طيارك: ' + rider.name + ' 🏍️' : '') +
     (o.is_cash && o.status !== 'delivered' ? ' · الدفع كاش عند الاستلام' : '');
   if (typeof L === 'undefined') return;
@@ -115,12 +123,18 @@ function render(o, rider) {
     if (markers[key]) { markers[key].setLatLng([lat, lng]); markers[key].setIcon(icon); }
     else markers[key] = L.marker([lat, lng], { icon }).addTo(map);
   };
+  const mc = document.getElementById('mapCard');
+  if (mc) mc.style.display = '';
   mk('branch', BRANCH.lat, BRANCH.lng, 'المطعم');
   mk('cust', o.cust_lat, o.cust_lng, 'انت');
-  if (rider) mk('rider', rider.last_lat, rider.last_lng, '🏍️ الطيار');
+  /* no rider location once the trip is over (delivered/cancelled/
+     returned) — and remove a marker an earlier poll already drew */
+  const tripOver = ['delivered', 'cancelled', 'returned'].includes(o.status);
+  if (rider && !tripOver) mk('rider', rider.last_lat, rider.last_lng, '🏍️ الطيار');
+  else if (markers.rider) { try { map.removeLayer(markers.rider); } catch (e) {} delete markers.rider; }
   const pts = [[BRANCH.lat, BRANCH.lng]];
   if (o.cust_lat != null) pts.push([o.cust_lat, o.cust_lng]);
-  if (rider && rider.last_lat != null) pts.push([rider.last_lat, rider.last_lng]);
+  if (rider && !tripOver && rider.last_lat != null) pts.push([rider.last_lat, rider.last_lng]);
   if (pts.length > 1) map.fitBounds(pts, { padding: [36, 36] });
 }
 async function api(path) {
