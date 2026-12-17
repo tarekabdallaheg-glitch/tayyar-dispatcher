@@ -20,26 +20,32 @@ input,select{background:var(--panel2);color:var(--ink);border:1px solid var(--li
 #strip button .ic{font-size:21px}
 #strip button.on{background:var(--acc);color:#191919}
 #strip .sp{flex:1}
-main{flex:1;padding:16px 18px 30px;min-width:0}
+main{flex:1;padding:12px 16px 28px;min-width:0}
+.ops-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ops-head h1{margin:0}.ops-head .peak{margin-inline-start:auto}
+.ops-sub{margin:2px 0 10px}
+#toolbar{position:sticky;top:0;z-index:60;background:var(--bg);padding:8px 0 2px;margin-bottom:10px}
+#toolbar #summary{margin-bottom:8px}#toolbar #filters{margin-bottom:6px}
+.below-fold{content-visibility:auto;contain-intrinsic-size:auto 220px}
+@media(max-width:700px){main{padding:10px}#summary{grid-template-columns:repeat(3,1fr)}#strip{width:70px;flex-basis:70px}}
 h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .panel h2{margin:0 0 12px;font-size:18px}
-#activeBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+#activeBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:10px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;margin-inline-end:5px;animation:pulseDot 1.4s ease-in-out infinite}
 .riderchip{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-weight:700}
-#summary{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+#summary{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
 @media(max-width:1000px){#summary{grid-template-columns:repeat(3,1fr)}}
-.sum{border-radius:14px;padding:10px 16px;color:#fff;cursor:pointer;border:3px solid transparent;display:flex;align-items:center;gap:12px;min-height:58px;transition:transform .18s ease,box-shadow .18s ease}.sum:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.sum{border-radius:14px;padding:8px 14px;color:#fff;cursor:pointer;border:3px solid transparent;display:flex;align-items:center;gap:12px;min-height:50px}
 .sum.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
 .sum b{font-size:30px;display:inline;line-height:1}.sum span{font-size:14px;font-weight:700}
-.s-new{background:#c07f00}.s-assigned{background:#1d6fb8}.s-way{background:#7d3fb0}.s-late{background:#c62828}.s-cancelled{background:#546e7a}.s-done{background:#1e7d46}
+.s-new{background:#9a6200}.s-assigned{background:#1d6fb8}.s-way{background:#7d3fb0}.s-late{background:#c62828}.s-cancelled{background:#546e7a}.s-done{background:#1e7d46}
 #filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #filters button.on{background:var(--acc);color:#191919}
 #cols{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
 .col h3{margin:0 0 10px;font-size:17px}
 #flat{display:grid;grid-template-columns:1fr;gap:10px}
-.card{background:linear-gradient(135deg,var(--card),var(--panel2));border:1px solid var(--line);border-inline-start:7px solid var(--acc);border-radius:14px;padding:13px 18px;margin-bottom:10px;display:grid;grid-template-columns:minmax(280px,1.55fr) minmax(190px,.75fr) auto;column-gap:20px;align-items:center;position:relative;overflow:hidden;animation:cardIn .35s ease both;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.30);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-inline-start:7px solid var(--acc);border-radius:14px;padding:13px 18px;margin-bottom:10px;display:grid;grid-template-columns:minmax(280px,1.55fr) minmax(190px,.75fr) auto;column-gap:20px;align-items:center;position:relative;overflow:hidden;transition:border-color .15s ease;content-visibility:auto;contain-intrinsic-size:auto 148px}
+@media(hover:hover){.card:hover{box-shadow:0 8px 22px rgba(0,0,0,.28);border-color:var(--acc)}}
 .card.st-new{border-inline-start-color:#ffb300}.card.st-assigned{border-inline-start-color:#2f8fe8}.card.st-way{border-inline-start-color:#9b59d0}.card.st-done{border-inline-start-color:#2eaf5f}.card.st-cancelled{border-inline-start-color:#78909c;opacity:.82}
 .card.is-new-order{animation:flashNew 1s ease-in-out 4}
 .card .top{grid-column:1/-1}.card .addr{grid-column:1}.card .zone{grid-column:1}.card .money{grid-column:2;grid-row:2}.card .riderline{grid-column:2;grid-row:3}.card .acts{grid-column:3;grid-row:2/4;justify-content:flex-end}.card .assignbox,.card .details,.card .statebox,.card .nabox,.card .replaybox,.card #mapWrap{grid-column:1/-1}
@@ -52,7 +58,7 @@ h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mut);font-size:13.5px;margin-b
 .addr{margin:7px 0 2px;font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
 .zone{color:var(--mut);font-size:13px}
 .money{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:19px;font-weight:900;white-space:nowrap}
-.pay{border-radius:14px;padding:3px 12px;font-size:13px;color:#fff}.pay.cash{background:var(--green)}.pay.credit{background:var(--blue)}
+.pay{border-radius:14px;padding:3px 12px;font-size:13px;color:#fff}.pay.cash{background:#1e7d46}.pay.credit{background:#1d6fb8}
 .riderline{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}
 .moto{background:transparent;padding:2px 6px;display:inline-flex;align-items:center}
 .moto svg{width:46px;height:28px;animation:ride 1.1s ease-in-out infinite alternate}
@@ -67,7 +73,7 @@ h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mut);font-size:13.5px;margin-b
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;font-weight:700}
 .heatrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .heatchip{border-radius:16px;padding:5px 13px;font-weight:800;font-size:13px;color:#fff}
-.heat-hot{background:#c62828}.heat-warm{background:#ef6c00}.heat-mild{background:#c07f00}.heat-cold{background:#546e7a}
+.heat-hot{background:#c62828}.heat-warm{background:#c25e08}.heat-mild{background:#9a6200}.heat-cold{background:#546e7a}
 .bundlechip{border-radius:16px;padding:2px 10px;font-weight:800;font-size:12.5px;background:#6a1b9a;color:#fff;white-space:nowrap}
 .bundlepanel{border:2px solid #9b59d0}
 .bundlerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px}
@@ -126,6 +132,92 @@ input[type=range]{flex:1;accent-color:var(--acc)}
 @keyframes pulseLate{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.0)}50%{box-shadow:0 0 0 5px rgba(229,57,53,.35)}}
 @keyframes flashNew{0%,100%{box-shadow:0 0 0 0 rgba(255,179,0,0)}50%{box-shadow:0 0 0 6px rgba(255,179,0,.55)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Design 8: sun = high contrast + bigger type; night = calmer */
+body.sun{--bg:#f4f7fa;--panel:#ffffff;--panel2:#eef3f8;--card:#ffffff;--line:#8fa9bd;--ink:#000000;--mut:#26394c;font-size:17px}
+body.sun button{font-size:16px;padding:11px 16px}
+body.sun .addr{font-size:17.5px}body.sun .code{font-size:23px}body.sun .zone,body.sun .note{font-size:15px}
+body.sun .card{border-width:2px}
+body.night{--acc:#d99a16;--ink:#e8eef4;--mut:#93a9bc}
+/* Design 6: order-age ring */
+.agering{display:inline-flex;align-items:center;gap:7px;font-weight:800}
+.agering svg{transform:rotate(-90deg)}
+.agering .ringbg{stroke:var(--line)}
+/* Design 5: kanban */
+#kanban{display:grid;grid-template-columns:repeat(4,minmax(300px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:8px}
+.kcol{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:180px}
+.kcol h3{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+.kcol .kcount{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:1px 11px}
+.kcol.k-late{border:2px solid var(--red)}
+.kcol .card{display:block;padding:12px 14px}
+.kcol .card .acts{justify-content:flex-start}
+.kcol .card .money{font-size:17px}
+/* Design 4: side detail drawer */
+#drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;display:none}
+#drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(460px,94vw);background:var(--panel);color:var(--ink);border-inline-start:2px solid var(--acc);z-index:901;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:18px;box-shadow:0 0 40px rgba(0,0,0,.45)}
+html[dir=rtl] #drawer{transform:translateX(-105%)}
+#drawer.open{transform:translateX(0)}
+#drawer h2{margin:0;font-size:22px}
+#drawerMap{height:260px;border-radius:14px;z-index:0;margin:12px 0}
+.drawer-sec{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.85;font-size:15px}
+.drawer-sec h3{margin:0 0 8px;font-size:16px;color:var(--acc)}
+/* Design 10: undo bar */
+#undoBar{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);z-index:1001;background:#191919;color:#fff;border:2px solid var(--acc);border-radius:16px;padding:12px 18px;font-weight:800;display:none;align-items:center;gap:14px;max-width:94vw;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#undoBar button{background:var(--acc);color:#191919;font-size:16px}
+#undoBar .undoSecs{color:var(--acc);font-size:18px;min-width:34px;text-align:center}
+
+/* ===== Smart dispatcher pass (2026-12-17): decision first, no crowd =====
+   One command hierarchy: exceptions -> assignment decisions -> orders ->
+   analytics. Secondary tools live behind «المزيد»; every visible element
+   must help the next decision or it moves to the drawer / below fold. */
+button{min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding-top:10px}
+.ops-head{gap:8px;margin-bottom:8px}.ops-head h1{font-size:22px}
+#activeBar{padding:6px 10px;margin-bottom:8px}
+#activeBar button{min-height:40px}
+#toolbar{padding:6px 0 4px;margin-bottom:8px;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+#toolbar #summary{margin-bottom:6px}
+#summary{gap:6px}
+button.sum{width:100%;text-align:right;min-height:48px;padding:6px 12px;border-radius:12px}
+button.sum b{font-size:25px}button.sum span{font-size:13px}
+button.sum.s-done,button.sum.s-cancelled{opacity:.86}
+#filters{gap:6px;margin-bottom:2px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+#filters button{flex:0 0 auto;min-height:40px;padding:7px 12px}
+#filters .spacer{flex:1;min-width:8px}
+.card{padding:11px 16px;column-gap:16px;grid-template-columns:minmax(300px,1.6fr) minmax(190px,.72fr) 196px;contain-intrinsic-size:auto 132px}
+.card .signals{grid-column:1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px;min-height:28px}
+.card .signals:empty{display:none}
+.signal{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;line-height:1.45}
+.signal.risk{border-color:var(--red);color:#ff8a84}body.light .signal.risk,body.sun .signal.risk{color:#b71c1c}
+.signal.watch{border-color:var(--orange);color:#ffb26b}body.light .signal.watch,body.sun .signal.watch{color:#9a4a00}
+.signal.ok{border-color:var(--green)}
+.card .acts{display:grid;grid-template-columns:1fr;gap:6px;align-content:center;margin-top:0}
+.card .acts button{width:100%}
+.card .morebox{grid-column:1/-1}
+.card details.morebox>summary{cursor:pointer;list-style:none;text-align:center;font-weight:900;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.card details.morebox>summary::-webkit-details-marker{display:none}
+.more-menu{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.more-menu button{flex:1 1 150px}
+.moto{min-height:44px;min-width:58px}
+.decision-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px;margin-bottom:10px}
+.decision-strip .panel{margin-bottom:0}
+.radar-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.radar-strip .heatchip{font-size:12.5px;padding:5px 10px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblwrap table{min-width:720px}
+.panel{padding:12px 14px}
+#opsMap{height:320px}
+@media(max-width:1000px){#summary{grid-template-columns:repeat(6,minmax(104px,1fr));overflow-x:auto;padding-bottom:2px}button.sum{min-width:104px}}
+@media(max-width:900px){.card{grid-template-columns:1fr}.card .signals,.card .morebox{grid-column:1}.card .acts{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media(max-width:700px){main{padding:10px 10px 92px}#summary{grid-template-columns:repeat(6,minmax(96px,1fr))}.bar-row{grid-template-columns:1fr;gap:5px}.bar-row>span{color:var(--mut)}#kanban{grid-template-columns:repeat(4,minmax(272px,1fr))}}
+@media(max-width:640px){
+  #app{flex-direction:column}
+  #strip{position:fixed;inset-inline:0;bottom:0;top:auto;width:auto;height:74px;flex:none;flex-direction:row;z-index:950;padding:6px;gap:4px;border-inline-end:0;border-top:1px solid var(--line)}
+  #strip .logo,#strip .sp{display:none}
+  #strip button{flex:1;padding:6px 2px;font-size:10.5px;min-height:60px}
+  #strip button .ic{font-size:19px}
+  .ops-head h1{font-size:20px}.settle-hero .due{font-size:42px}
+}
 </style>
 </head>
 <body>
@@ -139,12 +231,15 @@ input[type=range]{flex:1;accent-color:var(--acc)}
     <button data-page="settings" onclick="go('settings')"><span class="ic">⚙️</span>الإعدادات</button>
     <button data-page="zones" onclick="go('zones')"><span class="ic">📍</span>مناطق الخدمة<span style="font-size:10px;background:var(--orange);color:#fff;border-radius:8px;padding:1px 7px">بيتا</span></button>
     <div class="sp"></div>
-    <button id="themeBtn" onclick="toggleTheme()"><span class="ic">🌙</span><span id="themeLbl">غامق</span></button>
+    <button id="themeBtn" onclick="toggleTheme()"><span class="ic" id="themeIc">🌗</span><span id="themeLbl">تلقائي</span></button>
   </nav>
   <main id="main"></main>
 </div>
-<div id="instantAlert"></div>
-<div id="toast"></div>
+<div id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="درج تفاصيل الأوردر"></aside>
+<div id="undoBar"></div>
+<div id="instantAlert" role="alert" aria-live="assertive"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* =====================================================================
@@ -448,6 +543,159 @@ function orderTimeline(o, events) {
   return out.filter((e, i) => i === 0 || e.at !== out[i - 1].at || e.label !== out[i - 1].label || e.detail !== out[i - 1].detail);
 }
 
+
+
+/* ===== Design features 4/5/6/8/10 (Tarek 2026-12-17) =====
+   4 side detail drawer (dispatcher UI), 5 kanban columns,
+   6 order-age ring, 8 sun/night auto theme, 10 undo (dispatcher UI).
+   Pure helpers here so dispatcher + rider share them and they are
+   unit-testable. No rider fee, no intake rule is touched. */
+function sunNightMode(atMs) {
+  const h = new Date(atMs == null ? Date.now() : atMs).getHours();
+  return (h >= 6 && h < 18) ? 'sun' : 'night';
+}
+/* Age ring: fraction of the target delivery window already burned.
+   green < 50%, amber 50-100%, red at/past target (late). Finished
+   orders get a full grey/green ring instead of a fake countdown. */
+function orderAgeRing(o, targetMins, atMs) {
+  const target = Number(targetMins) > 0 ? Number(targetMins) : 45;
+  const t = atMs == null ? Date.now() : atMs;
+  const mins = Math.max(0, Math.round((t - ((o && o.created_at) || t)) / 60000));
+  const done = o && (o.status === 'delivered');
+  const cancelled = o && (o.status === 'cancelled' || o.status === 'returned');
+  if (done || cancelled) return { mins, pct: 100, level: done ? 'done' : 'cancelled',
+    color: done ? '#2eaf5f' : '#78909c', label: done ? 'اكتمل' : 'ملغي' };
+  const pct = Math.min(100, Math.round(mins / target * 100));
+  const level = mins >= target ? 'late' : (pct >= 50 ? 'warn' : 'ok');
+  return { mins, pct, level,
+    color: level === 'late' ? '#e53935' : level === 'warn' ? '#ef6c00' : '#2eaf5f',
+    label: level === 'late' ? 'متأخر ' + (mins - target).toLocaleString('ar-EG') + 'د عن الهدف'
+      : 'باقي ' + Math.max(0, target - mins).toLocaleString('ar-EG') + 'د على الهدف' };
+}
+/* Kanban column for an order. A late active order lives ONLY in the
+   late column (never duplicated in its status column), so the board
+   reads as: what needs rescue first, then the normal flow. */
+function kanbanColumn(o, targetMins, atMs) {
+  if (!o) return null;
+  if (o.status === 'delivered' || o.status === 'cancelled' || o.status === 'returned') return null;
+  if (orderAgeRing(o, targetMins, atMs).level === 'late') return 'late';
+  if (o.status === 'new') return 'new';
+  if (o.status === 'on_the_way') return 'way';
+  return 'assigned';
+}
+function kanbanBoard(orders, targetMins, atMs) {
+  const cols = { new: [], assigned: [], way: [], late: [] };
+  (orders || []).forEach(o => { const c = kanbanColumn(o, targetMins, atMs); if (c) cols[c].push(o); });
+  Object.values(cols).forEach(list => list.sort((a, b) => (a.created_at || 0) - (b.created_at || 0)));
+  return cols;
+}
+
+/* ===== Features 1,2,3,4,5 (Tarek 2026-12-17) =====
+   1 return radar, 2 stage-time split, 3 stuck-order rescue,
+   4 workload fairness (km/time/hard trips), 5 peak forecast.
+   Pure functions over orders/riders so they are unit-testable and
+   shared by dispatcher + rider pages. No rider fee is touched. */
+function riderWorkload(riderId, orders, atMs) {
+  const t = atMs || Date.now();
+  const ds = (() => { const d = new Date(t); if (d.getHours() < 9) d.setDate(d.getDate() - 1); d.setHours(9,0,0,0); return d.getTime(); })();
+  let km = 0, mins = 0, hard = 0, trips = 0;
+  (orders || []).forEach(o => {
+    if (o.assigned_rider_id !== riderId || (o.created_at || 0) < ds) return;
+    if (!['accepted','picked','on_the_way','delivered'].includes(o.status)) return;
+    trips++;
+    const dest = orderDest(o, orders);
+    if (dest) {
+      const legKm = distM(BRANCH.lat, BRANCH.lng, dest.lat, dest.lng) * ETA_ROAD_FACTOR / 1000;
+      km += legKm * 2; /* out + return */
+      if (legKm >= 5) hard++;
+    }
+    if (o.picked_at && o.delivered_at) mins += Math.max(0, (o.delivered_at - o.picked_at) / 60000);
+    else if (dest) mins += (etaLegMin(BRANCH.lat, BRANCH.lng, dest.lat, dest.lng) || 0) * 2;
+  });
+  return { km: Math.round(km * 10) / 10, mins: Math.round(mins), hard, trips };
+}
+function returnRadar(riders, orders, atMs) {
+  const t = atMs || Date.now();
+  return (riders || []).filter(r => r.is_active && r.on_shift).map(r => {
+    const mine = (orders || []).filter(o => o.assigned_rider_id === r.id &&
+      ['accepted','picked','on_the_way'].includes(o.status));
+    const hasGps = r.lat != null && r.lng != null;
+    const distBranch = hasGps ? distM(r.lat, r.lng, BRANCH.lat, BRANCH.lng) : null;
+    if (!mine.length) {
+      const back = distBranch == null ? null : Math.max(0, Math.round(etaLegMin(r.lat, r.lng, BRANCH.lat, BRANCH.lng) || 0));
+      return { rider: r, orders: 0, back_mins: back, ready_at: back == null ? null : t + back * 60000,
+        label: back == null ? 'فاضي · مفيش GPS' : back <= 2 ? '✅ جاهز في الفرع' : 'فاضي · راجع بعد ~' + back + ' دقيقة' };
+    }
+    const plan = routePlan(mine, r, orders);
+    const last = plan.filter(x => x.seq != null).pop();
+    const lastDest = last ? orderDest(last.order, orders) : null;
+    let back = null;
+    if (last && lastDest) back = Math.round((last.cum_mins || 0) +
+      (etaLegMin(lastDest.lat, lastDest.lng, BRANCH.lat, BRANCH.lng) || 0));
+    return { rider: r, orders: mine.length, back_mins: back,
+      ready_at: back == null ? null : t + back * 60000,
+      label: back == null ? 'معاه ' + mine.length + ' · الرجوع مش معروف (مفيش موقع عميل)'
+        : 'معاه ' + mine.length + ' · جاهز في الفرع بعد ~' + back + ' دقيقة' };
+  }).sort((a, b) => (a.back_mins == null ? 1e9 : a.back_mins) - (b.back_mins == null ? 1e9 : b.back_mins));
+}
+function orderStageTimes(o, atMs) {
+  if (!o || !o.created_at) return null;
+  const t = atMs || Date.now();
+  const end = o.delivered_at || o.cancelled_at || t;
+  const assignedAt = o.accepted_at || o.offered_at || null;
+  const seg = (a, b) => (a && b && b >= a) ? Math.round((b - a) / 60000) : null;
+  /* No kitchen-ready timestamp exists, so prep+pickup-wait stay one
+     honest segment instead of an invented split. */
+  const stages = [
+    { key: 'assign', label: 'انتظار إسناد', mins: seg(o.created_at, assignedAt || end), current: !assignedAt },
+    { key: 'kitchen', label: 'تحضير وانتظار استلام', mins: assignedAt ? seg(assignedAt, o.picked_at || end) : null, current: !!assignedAt && !o.picked_at },
+    { key: 'road', label: 'طريق الطيار', mins: o.picked_at ? seg(o.picked_at, end) : null, current: !!o.picked_at && !o.delivered_at },
+  ].filter(x => x.mins != null);
+  const bottleneck = stages.slice().sort((a, b) => b.mins - a.mins)[0] || null;
+  return { stages, total_mins: Math.max(0, Math.round((end - o.created_at) / 60000)),
+    bottleneck, label: stages.map(x => x.label + ' ' + x.mins + 'د').join(' · ') };
+}
+function stuckOrders(orders, atMs, settings) {
+  const t = atMs || Date.now();
+  const newLimit = Number((settings && settings.stuck_new_minutes) || 10);
+  const pickupLimit = Number((settings && settings.stuck_pickup_minutes) || 15);
+  const out = [];
+  (orders || []).forEach(o => {
+    const age = Math.round((t - (o.created_at || t)) / 60000);
+    if (['new','offered'].includes(o.status) && !o.assigned_rider_id && age >= newLimit)
+      out.push({ order: o, kind: 'no_rider', mins: age, label: 'من غير طيار من ' + age + ' دقيقة' });
+    else if (o.status === 'accepted' && o.accepted_at && !o.picked_at) {
+      const wait = Math.round((t - o.accepted_at) / 60000);
+      if (wait >= pickupLimit)
+        out.push({ order: o, kind: 'pickup_late', mins: wait, label: 'مسنود ولسه ما استلمش من ' + wait + ' دقيقة' });
+    } else if (o.status === 'offered' && o.offer_expires_at && t > o.offer_expires_at + 60000)
+      out.push({ order: o, kind: 'offer_expired', mins: age, label: 'العرض خلص ولسه معلّق من ' + age + ' دقيقة' });
+  });
+  return out.sort((a, b) => b.mins - a.mins);
+}
+function peakForecast(orders, atMs) {
+  const t = atMs || Date.now();
+  const next = new Date(t + 3600e3); const hour = next.getHours();
+  const todayKey = new Date(t).toDateString();
+  const byDay = new Map(); const zones = new Map();
+  (orders || []).forEach(o => {
+    if (!o.created_at) return;
+    const d = new Date(o.created_at);
+    if (d.toDateString() === todayKey || d.getHours() !== hour) return;
+    if (t - o.created_at > 14 * 86400e3) return;
+    const k = d.toDateString(); byDay.set(k, (byDay.get(k) || 0) + 1);
+    if (o.zone_name) zones.set(o.zone_name, (zones.get(o.zone_name) || 0) + 1);
+  });
+  const days = byDay.size;
+  const avg = days ? Math.round([...byDay.values()].reduce((a, b) => a + b, 0) / days * 10) / 10 : null;
+  const lastHour = (orders || []).filter(o => o.created_at > t - 3600e3 && o.created_at <= t).length;
+  const topZones = [...zones.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+  return { hour, days, expected: avg, last_hour: lastHour, top_zones: topZones,
+    confidence: days >= 5 ? 'عالية' : days >= 2 ? 'متوسطة' : 'ضعيفة — بيانات أيام سابقة قليلة',
+    label: avg == null ? 'لسه مفيش بيانات أيام سابقة كفاية لتوقع الساعة الجاية'
+      : 'الساعة الجاية متوقع ~' + avg + ' أوردر (متوسط ' + days + ' يوم) · آخر ساعة دخل ' + lastHour };
+}
+
 function effectiveDistM(dist, accuracy) {
   const credit = Math.min(Math.max(Number(accuracy) || 0, 0), GPS_ACC_CREDIT_CAP_M);
   return Math.max(0, dist - credit);
@@ -550,10 +798,10 @@ function seedState() {
     { id: 'r6', name: 'حسن علي',     phone: '01001234506', pin: '1234', app_version: '1.0', is_active: false, is_online: false, lat: 29.9600, lng: 31.2620, last_seen_at: t - 86400e3, last_offer_at: null },
   ];
   const orders = [
-    { id: 'o1', source: 'talabat', store_id: '743016', external_code: '743016-8811', customer_name: 'سارة محمود', customer_phone: '01112223334', address_text: 'الهضبة العليا، شارع ٩، عمارة ١٢، المقطم', zone_name: 'الهضبة العليا', items: [{ name: 'وجبة فرايد تشيكن ٣ قطع', qty: 1 }, { name: 'بطاطس كبيرة', qty: 2 }, { name: 'كولا', qty: 2 }], total: 385, is_cash: true,  cash_to_collect: 385, fee_manual: 35, status: 'delivered',  assigned_rider_id: 'r1', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 2950e3, created_at: t - 3000e3, accepted_at: t - 2900e3, picked_at: t - 2700e3, delivered_at: t - 1800e3, cust_lat: 30.0120, cust_lng: 31.3020 },
-    { id: 'o2', source: 'talabat', store_id: '743016', external_code: '743016-8817', customer_name: 'محمد الشاذلي', customer_phone: '01009988776', address_text: 'الهضبة الوسطى، بجوار نادي المقطم', zone_name: 'الهضبة الوسطى', notes: 'عمارة ٤، الدور التاني، الشقة اللي جنب الأسانسير — الجرس بايظ، خبط على الباب', items: [{ name: 'ساندويتش زنجر', qty: 2 }, { name: 'بطاطس', qty: 1 }], total: 520, is_cash: false, cash_to_collect: 0, fee_manual: 30, status: 'on_the_way', assigned_rider_id: 'r2', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 1450e3, created_at: t - 1500e3, accepted_at: t - 1400e3, picked_at: t - 1200e3, delivered_at: null, cust_lat: 30.0020, cust_lng: 31.2900 },
-    { id: 'o3', source: 'talabat', store_id: '743016', external_code: '743016-8821', customer_name: 'نورهان عادل', customer_phone: '01554433221', address_text: 'صبحي حسين، شارع الجامعة، المقطم', zone_name: 'صبحي حسين', notes: 'بجوار صيدلية العزبي — العميل هيقابل المندوب عند المدخل', items: [{ name: 'وجبة أطفال', qty: 1 }, { name: 'عصير برتقال', qty: 1 }], total: 265, is_cash: true, cash_to_collect: 265, fee_manual: null, status: 'accepted', assigned_rider_id: 'r3', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 650e3, created_at: t - 700e3, accepted_at: t - 600e3, picked_at: null, delivered_at: null, cust_lat: 29.9900, cust_lng: 31.2780 },
-    { id: 'o4', source: 'talabat', store_id: '743016', external_code: '743016-8825', customer_name: 'خالد منصور', customer_phone: '01007766554', address_text: 'السبعين فدان، المقطم', zone_name: 'السبعين فدان', urgent: true, items: [{ name: 'برجر كانساس', qty: 1 }, { name: 'بطاطس', qty: 1 }, { name: 'كولا', qty: 1 }], total: 440, is_cash: true, cash_to_collect: 440, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 120e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 30.0180, cust_lng: 31.3180 },
+    { id: 'o1', source: 'talabat', store_id: '743016', source_order_type: 'delivery', external_code: '743016-8811', customer_name: 'سارة محمود', customer_phone: '01112223334', address_text: 'الهضبة العليا، شارع ٩، عمارة ١٢، المقطم', zone_name: 'الهضبة العليا', items: [{ name: 'وجبة فرايد تشيكن ٣ قطع', qty: 1 }, { name: 'بطاطس كبيرة', qty: 2 }, { name: 'كولا', qty: 2 }], total: 385, is_cash: true,  cash_to_collect: 385, fee_manual: 35, status: 'delivered',  assigned_rider_id: 'r1', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 2950e3, created_at: t - 3000e3, accepted_at: t - 2900e3, picked_at: t - 2700e3, delivered_at: t - 1800e3, cust_lat: 30.0120, cust_lng: 31.3020 },
+    { id: 'o2', source: 'talabat', store_id: '743016', source_order_type: 'delivery', external_code: '743016-8817', customer_name: 'محمد الشاذلي', customer_phone: '01009988776', address_text: 'الهضبة الوسطى، بجوار نادي المقطم', zone_name: 'الهضبة الوسطى', notes: 'عمارة ٤، الدور التاني، الشقة اللي جنب الأسانسير — الجرس بايظ، خبط على الباب', items: [{ name: 'ساندويتش زنجر', qty: 2 }, { name: 'بطاطس', qty: 1 }], total: 520, is_cash: false, cash_to_collect: 0, fee_manual: 30, status: 'on_the_way', assigned_rider_id: 'r2', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 1450e3, created_at: t - 1500e3, accepted_at: t - 1400e3, picked_at: t - 1200e3, delivered_at: null, cust_lat: 30.0020, cust_lng: 31.2900 },
+    { id: 'o3', source: 'talabat', store_id: '743016', source_order_type: 'delivery', external_code: '743016-8821', customer_name: 'نورهان عادل', customer_phone: '01554433221', address_text: 'صبحي حسين، شارع الجامعة، المقطم', zone_name: 'صبحي حسين', notes: 'بجوار صيدلية العزبي — العميل هيقابل المندوب عند المدخل', items: [{ name: 'وجبة أطفال', qty: 1 }, { name: 'عصير برتقال', qty: 1 }], total: 265, is_cash: true, cash_to_collect: 265, fee_manual: null, status: 'accepted', assigned_rider_id: 'r3', offered_rider_id: null, rejected_ids: [], offer_expires_at: null, offered_at: t - 650e3, created_at: t - 700e3, accepted_at: t - 600e3, picked_at: null, delivered_at: null, cust_lat: 29.9900, cust_lng: 31.2780 },
+    { id: 'o4', source: 'talabat', store_id: '743016', source_order_type: 'delivery', external_code: '743016-8825', customer_name: 'خالد منصور', customer_phone: '01007766554', address_text: 'السبعين فدان، المقطم', zone_name: 'السبعين فدان', urgent: true, items: [{ name: 'برجر كانساس', qty: 1 }, { name: 'بطاطس', qty: 1 }, { name: 'كولا', qty: 1 }], total: 440, is_cash: true, cash_to_collect: 440, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 120e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 30.0180, cust_lng: 31.3180 },
     { id: 'o5', source: 'manual', source_order_type: 'delivery', external_code: '', notes: '[[kansas-feed channel=call_centre delivery_service=1]]', customer_name: 'أستاذ رضوان (هوت لاين)', customer_phone: '01223344556', address_text: 'كورنيش المقطم، بجوار بنزينة مصر', zone_name: 'الكورنيش', items: [{ name: 'أرز بالفراخ', qty: 1 }], total: 310, is_cash: false, cash_to_collect: 0, fee_manual: null, status: 'new', assigned_rider_id: null, offered_rider_id: null, rejected_ids: [], offer_expires_at: null, created_at: t - 60e3, accepted_at: null, picked_at: null, delivered_at: null, cust_lat: 29.9820, cust_lng: 31.2690 },
   ];
   return { demoSeed: true, riders, orders, activity: [], archive: [], sos: null, settings: { offer_timeout_sec: OFFER_TIMEOUT_SEC, branch_fence_m: BRANCH_FENCE_M, customer_fence_m: CUSTOMER_FENCE_M, fleet_control: false, target_minutes: 45, cooling_minutes: 15, intake_paused: false, feed_ok: true, latest_version: '1.1', update_mandatory: true, update_notes: 'أقفال الموقع عند الاستلام والتسليم + إصلاحات في تتبع الرحلة والأداء' } };
@@ -641,8 +889,12 @@ const Tayyar = {
       const hasGps = r.lat != null && r.lng != null;
       const fresh = hasGps && r.last_seen_at && (Date.now() - r.last_seen_at) <= 10 * 60000;
       const dist = hasGps ? distM(r.lat, r.lng, BRANCH.lat, BRANCH.lng) : null;
-      const score = (dist == null ? 30000 : dist + (fresh ? 0 : 15000)) + load * 2500;
-      return { rider: r, dist_m: dist, load, fresh: !!fresh, score };
+      const work = riderWorkload(r.id, this.state.orders);
+      /* Fairness (feature 4): today's km + hard trips count too, capped
+         so a truly nearer free rider still wins. */
+      const fairness = Math.min(work.km, 60) * 40 + Math.min(work.hard, 6) * 300;
+      const score = (dist == null ? 30000 : dist + (fresh ? 0 : 15000)) + load * 2500 + fairness;
+      return { rider: r, dist_m: dist, load, fresh: !!fresh, score, work };
     }).sort((a, b) => (a.score - b.score) ||
       ((a.rider.last_offer_at || 0) - (b.rider.last_offer_at || 0)));
   },
@@ -684,6 +936,7 @@ const Tayyar = {
     if (idx >= 0) parts.push('ترتيبه #' + (idx + 1) + ' من ' + ranked.length);
     parts.push(entry.dist_m == null ? 'مفيش GPS' : fmtD(entry.dist_m) + ' من المطعم' + (entry.fresh ? ' · GPS حديث' : ' · GPS قديم'));
     parts.push(loadBefore === 0 ? 'فاضي قبل الإسناد' : 'معاه ' + loadBefore + ' أوردر جاري قبل الإسناد');
+    if (entry.work && entry.work.trips) parts.push('شغل النهاردة ' + entry.work.km + ' كم / ' + entry.work.trips + ' مشوار' + (entry.work.hard ? ' (' + entry.work.hard + ' بعيد)' : ''));
     if (opts.extra) parts.push(String(opts.extra));
     return parts.join(' · ');
   },
@@ -818,7 +1071,7 @@ const Tayyar = {
     const list = (this.state.openingDebts || []).filter(d => d.rider_id === riderId);
     if (!list.length) return 0;
     const settledAt = r ? (r.cash_settled_at || 0) : 0;
-    return list.filter(d => settledAt < (d.at || 0)).reduce((s, d) => s + Number(d.amount || 0), 0);
+    return list.filter(d => settledAt <= (d.at || 0)).reduce((s, d) => s + Number(d.amount || 0), 0);
   },
   /* Pre-close checklist (gap fix #33): what a careful dispatcher must
      see BEFORE closing — active orders still out, and riders still
@@ -948,6 +1201,9 @@ const Tayyar = {
   },
   assignManual(orderId, riderId, opts) {
     const o = this.orderById(orderId); if (!o) return null;
+    const targetRider = this.riderById(riderId);
+    if (!targetRider || !targetRider.is_active) return null;
+    if (['delivered', 'cancelled', 'returned'].includes(o.status)) return null;
     opts = opts || {};
     /* Reason first, while distance/load/rank still describe the moment
        of choice; it is stored on the order (manual_log) and returned
@@ -1002,6 +1258,9 @@ const Tayyar = {
   },
   advance(orderId, next) {
     const o = this.orderById(orderId); if (!o) return false;
+    if (!o.assigned_rider_id) return false;
+    const allowed = { accepted: ['picked', 'on_the_way'], picked: ['on_the_way'], on_the_way: ['delivered'] };
+    if (!(allowed[o.status] || []).includes(next)) return false;
     // geofence lock: pickup/delivery steps are refused outside the fence
     if ((next === 'picked' || next === 'delivered') && !this.fenceFor(o, next).ok) return false;
     o.status = next;
@@ -1017,6 +1276,7 @@ const Tayyar = {
      human act. Deduped per kind; syncs via manual_log. */
   recordArrival(orderId, kind, dist) {
     const o = this.orderById(orderId); if (!o) return false;
+    if (!['accepted', 'picked', 'on_the_way'].includes(o.status)) return false;
     if (!['branch', 'customer'].includes(kind)) return false;
     if (arrivalOf(o, kind)) return false;
     if (!Array.isArray(o.manual_log)) o.manual_log = [];
@@ -1028,7 +1288,7 @@ const Tayyar = {
   /* Dispatcher override: completes the current step despite the fence and
      LOGS { step, reason, by, at } on the order — work never deadlocks. */
   overrideAdvance(orderId, reason) {
-    const o = this.orderById(orderId); if (!o) return false;
+    const o = this.orderById(orderId); if (!o || !o.assigned_rider_id) return false;
     const next = { accepted: 'picked', picked: 'on_the_way', on_the_way: 'delivered' }[o.status];
     if (!next) return false;
     if (!Array.isArray(o.overrides)) o.overrides = [];
@@ -1065,6 +1325,7 @@ const Tayyar = {
     opts = opts || {};
     const o = this.orderById(orderId); if (!o) return false;
     const next = this.manualNext(o); if (!next) return false;
+    if (['picked', 'on_the_way', 'delivered'].includes(next) && !o.assigned_rider_id && o.status !== 'offered') return false;
     if (!Array.isArray(o.manual_log)) o.manual_log = [];
     const entry = { step: next, by: 'dispatcher-manual', at: now(), reason: String(opts.reason || 'بدون سبب') };
     if (next === 'accepted' && o.status === 'offered') {
@@ -1094,7 +1355,7 @@ const Tayyar = {
     this.save();
     return true;
   },
-  cancelOrder(orderId) { const o = this.orderById(orderId); if (o) { o.status = 'cancelled'; o.offered_rider_id = null; this.save(); } },
+  cancelOrder(orderId) { const o = this.orderById(orderId); if (!o || ['delivered', 'cancelled', 'returned'].includes(o.status)) return false; o.status = 'cancelled'; o.offered_rider_id = null; o.offer_expires_at = null; o.cancelled_at = now(); this.save(); return true; },
   /* Door flow (SCENARIOS ٥-١ — gap fix): the rider at the customer's
      door starts the wait timer («أنا عند الباب»); the dispatcher board
      shows the wait live (red after 5 minutes) and the documented call
@@ -1245,6 +1506,7 @@ const Tayyar = {
      already on the way, so wait time is evidence, not memory. */
   logCallOutcome(orderId, outcome, by, type) {
     const o = this.orderById(orderId); if (!o) return null;
+    if (['delivered', 'cancelled', 'returned'].includes(o.status)) return null;
     if (o.status === 'on_the_way' && !o.door_wait_since &&
         ['no_answer', 'busy', 'closed', 'whatsapp_no_reply'].includes(outcome))
       o.door_wait_since = now();
@@ -1286,11 +1548,24 @@ const Tayyar = {
   },
   /* Cash actually in the rider's pocket right now: today's collected cash
      minus what he already handed over at a settlement confirm. */
+  cashSettledMark(o) {
+    return (o.manual_log || []).some(e => e && e.type === 'cash_settled');
+  },
+  cashHeldOrders(riderId) {
+    const r = this.riderById(riderId); if (!r) return [];
+    /* Money ledger, not a day window: unsettled cash survives the 09:00
+       dispatcher-day rollover. Once order-level settlement marks exist
+       they are the truth (a late-syncing delivery is unmarked and still
+       due); before that, the legacy watermark covers old settlements. */
+    const mine = this.state.orders.filter(o => o.assigned_rider_id === riderId &&
+      o.status === 'delivered' && o.is_cash);
+    const marksExist = mine.some(o => this.cashSettledMark(o)) ||
+      (this.state.activity || []).some(a => a && a.type === 'settlement' && a.rider_id === riderId);
+    return mine.filter(o => !this.cashSettledMark(o) &&
+      (marksExist || (o.delivered_at || 0) > (r.cash_settled_at || 0)));
+  },
   cashHeld(riderId) {
-    const r = this.riderById(riderId); if (!r) return 0;
-    const since = Math.max(dayStartMs(), r.cash_settled_at || 0);
-    return this.state.orders.filter(o => o.assigned_rider_id === riderId && o.status === 'delivered' && o.is_cash && (o.delivered_at || 0) > since)
-      .reduce((s, o) => s + cashOf(o), 0);
+    return this.cashHeldOrders(riderId).reduce((s, o) => s + cashOf(o), 0);
   },
   /* Shift presence: «بدء الشيفت» only inside the branch geofence.
      «إنهاء الشيفت» is blocked by undelivered orders; unsettled cash forces
@@ -1311,11 +1586,13 @@ const Tayyar = {
      live layer turns into a riders_app_settlements row. */
   settleRider(riderId, received, by) {
     const r = this.riderById(riderId); if (!r) return null;
+    if (received != null && received !== '' && (!isFinite(Number(received)) || Number(received) < 0)) return null;
     const st = r.on_shift ? this.shiftSummary(riderId) : this.settlement(riderId);
     const debt = this.openingDebt(riderId);
     const expected = Math.round((this.cashHeld(riderId) + debt) * 100) / 100;
-    const got = (received == null || received === '') ? expected : Math.max(0, Number(received) || 0);
+    const got = (received == null || received === '') ? Math.max(0, expected) : Math.max(0, Number(received) || 0);
     const shortage = Math.round(Math.max(0, expected - got) * 100) / 100;
+    const balance = Math.round((expected - got) * 100) / 100; // + shortage, - credit owed to rider
     const entry = { type: 'settlement', rider_id: riderId, delivered: st.delivered, fees: st.fees,
       cash: expected, received: got, shortage: shortage, by: by || 'dispatcher', at: now() };
     if (!Array.isArray(this.state.activity)) this.state.activity = [];
@@ -1324,12 +1601,21 @@ const Tayyar = {
     /* debts recorded at or before this settlement are covered by it;
        a partial remainder re-enters below as a fresh named debt */
     this.state.openingDebts = (this.state.openingDebts || []).filter(d => !(d.rider_id === riderId && (d.at || 0) <= entry.at));
-    if (shortage > 0) this.state.openingDebts.push({ rider_id: riderId, name: r.name, amount: shortage, at: entry.at, partial: true });
+    if (balance !== 0) this.state.openingDebts.push({ rider_id: riderId, name: r.name, amount: balance, at: entry.at, partial: true });
+    /* Mark every cash order this settlement covered (incl. legacy
+       watermark-covered ones) so late-syncing deliveries stay due. */
+    this.state.orders.filter(o => o.assigned_rider_id === riderId && o.status === 'delivered' &&
+      o.is_cash && (o.delivered_at || 0) <= entry.at && !this.cashSettledMark(o))
+      .forEach(o => { if (!Array.isArray(o.manual_log)) o.manual_log = [];
+        o.manual_log.push({ type: 'cash_settled', at: entry.at, by: by || 'dispatcher' }); });
     this.save();
     return entry;
   },
   endShift(riderId, settle) {
     const r = this.riderById(riderId); if (!r) return { ok: false, reason: 'no_rider' };
+    if (settle && typeof settle === 'object' && settle.received != null && settle.received !== '' &&
+        (!isFinite(Number(settle.received)) || Number(settle.received) < 0))
+      return { ok: false, reason: 'invalid_received' };
     const active = this.activeOrdersOf(riderId);
     if (active.length) return { ok: false, reason: 'active_orders', count: active.length };
     const st = this.shiftSummary(riderId);
@@ -1384,6 +1670,8 @@ const Tayyar = {
     return o;
   },
   addRider(name, phone, pin, by) {
+    const normPhone = v => String(v || '').replace(/\D/g, '');
+    if (!name || !phone || this.state.riders.some(x => normPhone(x.phone) === normPhone(phone))) return null;
     const r = { id: uid('r'), name, phone, pin: pin || '1234', is_active: true, is_online: false,
       lat: BRANCH.lat + 0.005, lng: BRANCH.lng + 0.005, last_seen_at: now(), last_offer_at: null, gps_accuracy: 15, online_since: null, app_version: this.state.settings.latest_version || '1.0' };
     this.state.riders.push(r);
@@ -1657,7 +1945,7 @@ Tayyar.load();
   function orderToDb(o) {
     return {
       source: o.source || 'manual', external_code: o.external_code || null,
-      store_id: o.source === 'talabat' ? '743016' : (o.source === 'tryorder' ? 'tryorder' : (o.store_id || null)),
+      store_id: o.source === 'tryorder' ? 'tryorder' : (o.store_id || null), /* never relabel a row as TMP */
       source_order_type: o.source === 'tryorder' ? 'delivery' : (o.source_order_type || null),
       customer_name: o.customer_name || '', customer_phone: o.customer_phone || '',
       address_text: o.address_text || '', zone_name: o.zone_name || null,
@@ -2741,7 +3029,7 @@ Tayyar.load();
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج';
-const CHANNELS={talabat_tmp:{label:'Talabat TMP',color:'#f07d18'},call_centre:{label:'Call centre',color:'#1d6fb8'},mobile_app:{label:'Mobile app',color:'#17a398'},menus:{label:'Menus',color:'#9b59d0'},instashop:{label:'InstaShop',color:'#2eaf5f'}};
+const CHANNELS={talabat_tmp:{label:'Talabat TMP',color:'#c25e08'},call_centre:{label:'Call centre',color:'#1d6fb8'},mobile_app:{label:'Mobile app',color:'#17a398'},menus:{label:'Menus',color:'#9b59d0'},instashop:{label:'InstaShop',color:'#2eaf5f'}};
 /* Intake gate (Tarek 2026-12-15) — zero tolerance:
    Talabat TMP source is Talabat only, positively TMP store 743016
    (main 725719 and any ambiguous Talabat row never show; never infer
@@ -2768,7 +3056,7 @@ function hasDeliveryService(o){
 }
 function orderAllowed(o){
   const ch=normChannel(o);if(!ch)return false;
-  if(ch==='talabat_tmp')return String(o.store_id||'')==='743016';
+  if(ch==='talabat_tmp')return String(o.store_id||'')==='743016'&&String(o.source_order_type||'')==='delivery';
   return hasDeliveryService(o)&&String(o.source_order_type||'delivery')==='delivery';
 }
 function cleanNotes(o){return String(o.notes||'').replace(/\[\[kansas-feed[^\]]*\]\]\s*/,'').trim();}
@@ -2778,7 +3066,7 @@ function cleanNotes(o){return String(o.notes||'').replace(/\[\[kansas-feed[^\]]*
 function canComplete(o){return !!(o&&o.assigned_rider_id);}
 const dayStart9=(t)=>{const ts=t||Date.now();const d=new Date(ts);d.setHours(9,0,0,0);if(ts<d.getTime())d.setDate(d.getDate()-1);return d.getTime();};
 const inDay=(o,start)=>(o.created_at||0)>=start&&(o.created_at||0)<start+86400e3;
-const isLate=o=>['new','offered','accepted','picked','on_the_way'].includes(o.status)&&(Date.now()-(o.created_at||Date.now()))>45*60000;
+const isLate=o=>['new','offered','accepted','picked','on_the_way'].includes(o.status)&&(Date.now()-(o.created_at||Date.now()))>(((Tayyar.state.settings||{}).target_minutes)||45)*60000;
 function statusKey(o){
   if(o.status==='delivered')return 'done';
   if(o.status==='cancelled'||o.status==='returned')return 'cancelled';
@@ -2790,14 +3078,19 @@ const STATUS_LABEL={new:'جديد',assigned:'مسنود لطيار',way:'في ا
 let page='ops',filter='active',showActiveNames=false,openAssign=null,openDetails=null,openStates=null,mapFor=null,openNoAnswer=null,openReplay=null;
 let replayMap=null,replayMarker=null,replayLine=null,replayTimer=null,replayIdx=0,replayPlaying=false;
 let settleRider=null,reportPeriod='today',archiveDate=null,archiveFilter='all',settingsFilter='all',settingsQ='';
-let settleDueNow=0,settleReceivedFor=null,settleReceivedVal=null;
-let map=null,opsMap=null,showOpsMap=localStorage.getItem('dispatcher_ops_map')!=='0';
+let settleDueNow=0,settleReceivedFor=null,settleReceivedVal=null,settleBusy=false;
+let peakMode=localStorage.getItem('dispatcher_peak_mode')==='1';
+let viewMode=localStorage.getItem('dispatcher_view')==='kanban'?'kanban':'list';
+let drawerOrderId=null,drawerMap=null,drawerRenderedKey=null;
+let undoState=null,undoTimer=null;
+let map=null,opsMap=null,opsMapLayer=null,showOpsMap=localStorage.getItem('dispatcher_ops_map')==='1';
 let alertAckedFeed=false,titleFlash=null;const BASE_TITLE=document.title;
 let knownOrderIds=null;const flashIds=new Set();
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none';t.classList.remove('show');},3400);}
 function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=beep._ctx||(beep._ctx=new C());if(ctx.state==='suspended')ctx.resume();[880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.14);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.15);});}catch(e){}}
 function checkNewOrders(){
   const orders=dayOrders();const ids=new Set(orders.map(o=>o.id));
+  if((Tayyar.state.settings||{}).feed_state==='LOADING'){knownOrderIds=null;return;}
   if(knownOrderIds===null){knownOrderIds=ids;return;}
   const fresh=orders.filter(o=>!knownOrderIds.has(o.id));
   knownOrderIds=ids;
@@ -2827,10 +3120,29 @@ function checkFeedAlert(){
   }
 }
 function fmtDist(m){return m==null?'مفيش GPS':(m<1000?Math.round(m)+' م':(m/1000).toFixed(1)+' كم');}
-function tickLiveClock(){const el=document.getElementById('liveClock');if(el)el.textContent=new Date().toLocaleTimeString('ar-EG');}
+function tickLiveClock(){const el=document.getElementById('liveClock');if(el)el.textContent=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});}
 function go(p){page=p;render();}
-function applyTheme(){const th=localStorage.getItem('dispatcher_theme')||'dark';document.body.classList.toggle('light',th==='light');document.getElementById('themeLbl').textContent=th==='light'?'فاتح':'غامق';}
-function toggleTheme(){const th=(localStorage.getItem('dispatcher_theme')||'dark')==='dark'?'light':'dark';localStorage.setItem('dispatcher_theme',th);applyTheme();toast(th==='light'?'الثيم الفاتح':'الثيم الغامق');}
+/* Design 8: sun/night auto — pref auto|light(sun)|dark(night).
+   Auto follows the clock (sun 06-18, night 18-06); a saved manual
+   choice from before is respected until the user cycles back. */
+function themePref(){const v=localStorage.getItem('dispatcher_theme');return ['auto','light','dark'].includes(v)?v:'auto';}
+function applyTheme(){
+  const pref=themePref();
+  const eff=pref==='auto'?sunNightMode():(pref==='light'?'sun':'night');
+  document.body.classList.toggle('light',eff==='sun');
+  document.body.classList.toggle('sun',eff==='sun');
+  document.body.classList.toggle('night',eff==='night');
+  const ic=document.getElementById('themeIc'),lb=document.getElementById('themeLbl');
+  if(ic)ic.textContent=pref==='auto'?'🌗':eff==='sun'?'☀️':'🌙';
+  if(lb)lb.textContent=pref==='auto'?('تلقائي · '+(eff==='sun'?'شمس':'ليل')):eff==='sun'?'شمس':'ليل';
+}
+function setThemePref(v){localStorage.setItem('dispatcher_theme',v);applyTheme();}
+function toggleTheme(){
+  const order=['auto','light','dark'];
+  const nxt=order[(order.indexOf(themePref())+1)%order.length];
+  setThemePref(nxt);
+  toast(nxt==='auto'?'🌗 شمس/ليل تلقائي حسب الساعة':nxt==='light'?'☀️ وضع الشمس — تباين قوي وخط كبير':'🌙 وضع الليل — ألوان هادية');
+}
 function motoSVG(){return `<svg viewBox="0 0 90 52" fill="none" aria-label="دراجة نارية"><circle cx="18" cy="40" r="10" stroke="#ffb300" stroke-width="4"/><circle cx="72" cy="40" r="10" stroke="#ffb300" stroke-width="4"/><path d="M18 40 L36 22 L52 22 L64 34 L72 40 M36 22 L30 40 L52 40 L60 26 M52 22 L58 12 L68 12 M58 12 L72 40" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 16 L56 16 L50 24 L36 24 Z" fill="#e53935"/><circle cx="68" cy="14" r="3.5" fill="#ffe082"/></svg>`;}
 function riderName(id){const r=Tayyar.riderById(id);return r?r.name:'مندوب محذوف';}
 function activeRiders(){return Tayyar.state.riders.filter(r=>r.is_active&&r.on_shift);}
@@ -2903,7 +3215,15 @@ function canonicalTalabatZone(text){
   if(has('الهضبة'))return 'المقطم - الهضبة الوسطي';
   return null;
 }
+const _zoneCache=new Map();
 function zoneOfOrder(o){
+  const _zk=o?(o.id||'')+'|'+(o.zone_name||'')+'|'+(o.address_text||''):'';
+  if(_zk&&_zoneCache.has(_zk))return _zoneCache.get(_zk);
+  const _zv=zoneOfOrderRaw(o);
+  if(_zk){if(_zoneCache.size>3000)_zoneCache.clear();_zoneCache.set(_zk,_zv);}
+  return _zv;
+}
+function zoneOfOrderRaw(o){
   if(isTestZone(o&&o.zone_name)||/عنوان تجريبي/.test(String((o&&o.address_text)||'')))return UNCLASSIFIED_ZONE;
   const explicit=normalizeZoneName(o&&o.zone_name);
   if(isRealZoneName(explicit))return canonicalTalabatZone(explicit)||explicit;
@@ -2918,7 +3238,9 @@ function zoneOfOrder(o){
   const area=segments.find(isRealZoneName);
   return area||UNCLASSIFIED_ZONE;
 }
+let _zonesCache=null,_zonesAt=0;
 function collectZones(){
+  if(_zonesCache&&Date.now()-_zonesAt<5000)return _zonesCache;
   let reg=[];try{reg=JSON.parse(localStorage.getItem('dispatcher_zones_beta')||'[]');}catch(e){}
   if(!Array.isArray(reg))reg=[];
   const regBefore=reg.length;
@@ -2931,7 +3253,7 @@ function collectZones(){
     if(!seen.has(k)){const item={name:z,first_seen:o.created_at||Date.now(),fee:null};seen.set(k,item);reg.push(item);changed=true;}
   });
   if(changed)localStorage.setItem('dispatcher_zones_beta',JSON.stringify(reg));
-  return reg;
+  _zonesCache=reg;_zonesAt=Date.now();return reg;
 }
 function zoneStats(){
   const byKey=new Map();
@@ -2948,7 +3270,9 @@ function zoneStats(){
 }
 /* Heat zones (Tarek 2026-12-17): demand heat per zone from the last
    3 hours of allowed orders; level is relative to the hottest zone. */
+let _heatCache=null,_heatAt=0;
 function heatStats(){
+  if(_heatCache&&Date.now()-_heatAt<2000)return _heatCache;
   const since=Date.now()-3*3600e3;const byKey=new Map();
   Tayyar.state.orders.filter(o=>orderAllowed(o)&&(o.created_at||0)>=since).forEach(o=>{
     const name=zoneOfOrder(o);if(name===UNCLASSIFIED_ZONE)return;
@@ -2962,7 +3286,7 @@ function heatStats(){
   list.forEach(z=>{const r=z.n/max;
     z.level=r>=0.66?'hot':r>=0.33?'warm':'mild';
     z.label=z.level==='hot'?'🔥🔥🔥 سخن':z.level==='warm'?'🔥🔥 دافي':'🔥 هادي';});
-  return list;
+  _heatCache=list;_heatAt=Date.now();return list;
 }
 function heatOfZone(name){
   const z=heatStats().find(x=>zoneKey(x.name)===zoneKey(name));
@@ -3018,7 +3342,7 @@ function delayBadge(o){
 const delayAlerted=new Set();
 function checkDelayAlerts(){
   dayOrders().forEach(o=>{
-    if(['delivered','cancelled','returned'].includes(o.status))return;
+    if(['delivered','cancelled','returned'].includes(o.status)){delayAlerted.delete(o.id);return;}
     const rid=o.assigned_rider_id||o.offered_rider_id;
     const d=delayRisk(o,rid?Tayyar.riderById(rid):null,Tayyar.state.orders,Tayyar.state.settings);
     if(d&&d.level==='high'&&!delayAlerted.has(o.id)){
@@ -3145,7 +3469,9 @@ function initReplayMap(orderId){
   const o=Tayyar.orderById(orderId);const el=document.getElementById('replayMap');
   if(!o||!el||typeof L==='undefined')return;
   const pts=replayPoints(o);if(!pts.length)return;
+  if(replayMap&&replayMap.getContainer&&replayMap.getContainer()===el&&el.dataset.oid===orderId){replaySeek(orderId,replayIdx);return;}
   if(replayMap){replayMap.remove();replayMap=null;}
+  el.dataset.oid=orderId;
   replayMap=L.map('replayMap').setView([pts[0].lat,pts[0].lng],13);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(replayMap);
   const mk=(lat,lng,label,color)=>L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="maplabel" style="border-color:${color}">${esc(label)}</div>`,iconSize:null})}).addTo(replayMap);
@@ -3203,7 +3529,7 @@ function sameDirection(a,b){
   return {ok:false,dist_m:null};
 }
 function bundleEligible(o){
-  return ['new','offered'].includes(o.status)&&!o.assigned_rider_id&&!o.picked_at;
+  return o.status==='new'&&!o.assigned_rider_id&&!o.offered_rider_id&&!o.picked_at;
 }
 function bundleGroups(orders){
   const pool=orders.filter(bundleEligible)
@@ -3215,7 +3541,7 @@ function bundleGroups(orders){
     pool.forEach(o=>{
       if(group.length>=BUNDLE_MAX||o.id===seed.id||used.has(o.id))return;
       const rel=sameDirection(seed,o);
-      if(rel.ok){group.push(o);if(!reason)reason=rel.reason;}
+      if(rel.ok&&group.every(g=>sameDirection(g,o).ok)){group.push(o);if(!reason)reason=rel.reason;}
     });
     if(group.length>1){group.forEach(o=>used.add(o.id));groups.push({orders:group,reason});}
   });
@@ -3261,55 +3587,230 @@ function assignBundle(key){
   const rel=orders.length>1?sameDirection(orders[0],orders[1]):null;
   const extra=[rel&&rel.reason,sug.already?'رايح نفس الاتجاه أصلًا':null].filter(Boolean).join(' · ');
   let reason='';
+  const before=snapshotOrders(orders.map(o=>o.id));
   orders.forEach(o=>{reason=Tayyar.assignManual(o.id,sug.rider.id,{mode:'bundle',ranked,extra})||reason;});
+  if(!reason){toast('تجميع الإسناد ما تمش — حدّثت الشاشة');render();return;}
   openAssign=null;
   toast('🧭 اتجمع '+orders.length+' أوردر نفس الاتجاه على '+sug.rider.name+' · 📌 '+reason);
+  armUndo('تجميع '+orders.length.toLocaleString('ar-EG')+' أوردر على '+sug.rider.name,before);
   render();
 }
 function ensureAutoArchive(){
-  const start=dayStart9();const prev=start-86400e3;const st=Tayyar.state;st.archive=st.archive||[];
-  if(st.archive.some(a=>a.window_start===prev))return;
-  const orders=st.orders.filter(o=>orderAllowed(o)&&inDay(o,prev));
-  if(!orders.length)return;
+  const start=dayStart9();const st=Tayyar.state;st.archive=st.archive||[];
+  for(let back=1;back<=14;back++){const prev=start-back*86400e3;
+    if(st.archive.some(a=>a.window_start===prev))continue;
+    const orders=st.orders.filter(o=>orderAllowed(o)&&inDay(o,prev));
+    if(!orders.length)continue;
   const done=orders.filter(o=>o.status==='delivered');
   st.archive.unshift({id:'day-'+prev,date:new Date(prev).toLocaleDateString('ar-EG'),closed_at:start,window_start:prev,window_end:start,auto:true,
     orders_total:orders.length,delivered:done.length,cancelled:orders.filter(o=>o.status==='cancelled'||o.status==='returned').length,
     revenue:done.reduce((s,o)=>s+Number(o.total||0),0),
     orders_snapshot:orders.map(o=>({id:o.id,code:orderDisplayCode(o),created_at:o.created_at,channel:normChannel(o),address_text:o.address_text,zone_name:zoneOfOrder(o),rider:o.assigned_rider_id?riderName(o.assigned_rider_id):null,assignment_reason:(assignmentReasonOf(o)||{}).reason||null,is_cash:!!o.is_cash,total:o.total,status:o.status}))});
+  }
   Tayyar.save();
 }
 function elapsed(o){const m=Math.max(0,Math.round((Date.now()-(o.created_at||Date.now()))/60000));return m<60?('من '+m+' د'):('من '+Math.floor(m/60)+' س '+(m%60)+' د');}
+
+/* Design 6: order-age ring around the elapsed minutes */
+function ageRingHTML(o){
+  const r=orderAgeRing(o,(Tayyar.state.settings||{}).target_minutes);
+  const C=2*Math.PI*15,dash=(r.pct/100*C).toFixed(1);
+  return `<span class="agering" title="عمر الأوردر ${r.mins.toLocaleString('ar-EG')} دقيقة · ${esc(r.label)}">
+    <svg width="38" height="38" viewBox="0 0 38 38"><circle class="ringbg" cx="19" cy="19" r="15" fill="none" stroke-width="5"/>
+    <circle cx="19" cy="19" r="15" fill="none" stroke="${r.color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${dash} ${C.toFixed(1)}"/></svg>
+    <span style="color:${r.color}">${r.mins.toLocaleString('ar-EG')}د</span></span>`;
+}
+/* Design 10: undo last assign/state action for 10 seconds.
+   Snapshot BEFORE, arm AFTER with the expected post-state; undo
+   restores the exact prior order (status, rider, stamps, cash,
+   manual_log) only if nothing else changed the order meanwhile —
+   a rider step in between makes undo refuse instead of clobbering. */
+function snapshotOrders(ids){
+  const snap={};
+  ids.forEach(id=>{const o=Tayyar.orderById(id);if(o)snap[id]=JSON.parse(JSON.stringify(o));});
+  return snap;
+}
+function armUndo(label,before){
+  const ids=Object.keys(before);if(!ids.length)return;
+  const post={};
+  ids.forEach(id=>{const o=Tayyar.orderById(id);if(o)post[id]={status:o.status,assigned:o.assigned_rider_id||null,offered:o.offered_rider_id||null};});
+  undoState={label,before,post,expires:Date.now()+10000};
+  clearInterval(undoTimer);renderUndoBar();
+  undoTimer=setInterval(()=>{if(!undoState||Date.now()>=undoState.expires){dismissUndo();}else renderUndoBar();},250);
+}
+function renderUndoBar(){
+  const el=document.getElementById('undoBar');if(!el)return;
+  if(!undoState){el.style.display='none';el.innerHTML='';return;}
+  const secs=Math.max(0,Math.ceil((undoState.expires-Date.now())/1000));
+  el.style.display='flex';
+  el.innerHTML=`<span>↩️ ${esc(undoState.label)}</span><button onclick="doUndo()">تراجع</button><span class="undoSecs">${secs.toLocaleString('ar-EG')}</span><button onclick="dismissUndo()" title="إغلاق">✕</button>`;
+}
+function dismissUndo(){undoState=null;clearInterval(undoTimer);renderUndoBar();}
+function doUndo(){
+  if(!undoState)return;
+  const {label,before,post}=undoState;
+  const touchesDelivered=Object.keys(before).some(id=>before[id].status==='delivered'||post[id].status==='delivered');
+  if(touchesDelivered&&!managerOk())return;
+  for(const id of Object.keys(before)){
+    const o=Tayyar.orderById(id);
+    if(!o||o.status!==post[id].status||(o.assigned_rider_id||null)!==post[id].assigned||(o.offered_rider_id||null)!==post[id].offered){
+      dismissUndo();toast('ما ينفعش التراجع — الأوردر اتغيّر بعد الإجراء');render();return;
+    }
+  }
+  Object.keys(before).forEach(id=>{
+    const o=Tayyar.orderById(id),snap=before[id];
+    Object.keys(o).forEach(k=>{if(!(k in snap))delete o[k];});
+    Object.assign(o,JSON.parse(JSON.stringify(snap)));
+  });
+  dismissUndo();Tayyar.save();toast('↩️ اتراجع: '+label);render();
+}
+/* Design 4: side detail drawer — map, address, items, timeline,
+   without leaving the operating screen. */
+let _drawerReturnFocus=null;
+function openDrawer(orderId){_drawerReturnFocus=document.activeElement;drawerOrderId=orderId;renderDrawer();setTimeout(()=>{const b=document.querySelector('#drawer button');if(b)b.focus();},40);}
+function closeDrawer(){
+  drawerOrderId=null;drawerRenderedKey=null;
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerBackdrop').style.display='none';
+  if(drawerMap){drawerMap.remove();drawerMap=null;}
+  if(_drawerReturnFocus&&_drawerReturnFocus.focus)_drawerReturnFocus.focus();
+}
+function drawerAction(fn,orderId){closeDrawer();fn(orderId);render();
+  setTimeout(()=>{const c=document.querySelector('[data-oid="'+orderId+'"]');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});},80);}
+function renderDrawer(){
+  const el=document.getElementById('drawer'),bd=document.getElementById('drawerBackdrop');
+  if(!drawerOrderId){el.classList.remove('open');bd.style.display='none';return;}
+  const o=Tayyar.orderById(drawerOrderId);
+  if(!o){closeDrawer();return;}
+  const _dr=o.assigned_rider_id?Tayyar.riderById(o.assigned_rider_id):null;const rkey=[o.id,o.status,o.assigned_rider_id||'',o.offered_rider_id||'',(o.calls||[]).length,(o.manual_log||[]).length,Math.floor(Date.now()/60000),_dr?_dr.lat:'',_dr?_dr.lng:''].join('|');
+  if(rkey===drawerRenderedKey&&el.classList.contains('open'))return;
+  drawerRenderedKey=rkey;
+  const ch=CHANNELS[normChannel(o)]||{label:'قناة غير مصنفة',color:'#607d8b'},key=statusKey(o),rid=o.assigned_rider_id||o.offered_rider_id;
+  const tl=orderTimeline(o,Tayyar.state.orderEvents||[]);
+  el.innerHTML=`
+    <div class="row" style="justify-content:space-between">
+      <h2>🗂️ ${esc(orderDisplayCode(o))}</h2>
+      <button onclick="closeDrawer()">✕ إغلاق</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="chan" style="background:${ch.color}">${ch.label}</span>
+      <b>${STATUS_LABEL[key]}</b>${ageRingHTML(o)}
+      <span class="money" style="font-size:17px">${money(o.total)}<span class="pay ${o.is_cash?'cash':'credit'}">${o.is_cash?'💵 كاش':'💳 كريدت'}</span></span>
+    </div>
+    <div id="drawerMap"></div>
+    <div class="drawer-sec"><h3>📍 العنوان والمنطقة</h3>
+      ${esc(o.address_text||'—')}<br>المنطقة: <b>${esc(zoneOfOrder(o))}</b> ${heatBadge(zoneOfOrder(o))}
+      ${o.cust_lat&&o.cust_lng?'':'<br><span class="note">مفيش إحداثيات عميل — الخريطة على الفرع والطيار بس</span>'}
+    </div>
+    <div class="drawer-sec"><h3>👤 العميل والأصناف</h3>
+      ${esc(o.customer_name||'—')} · 📞 ${esc(o.customer_phone||'—')}<br>
+      ${(o.items||[]).map(i=>`• ${esc(i.name)} × ${(i.qty||1).toLocaleString('ar-EG')}`).join('<br>')||'—'}
+      ${cleanNotes(o)?`<br>📝 ${esc(cleanNotes(o))}`:''}
+    </div>
+    <div class="drawer-sec"><h3>🏍️ الطيار والوصول</h3>
+      ${rid?esc(riderName(rid)):'لسه ما اتسندش'}${assignmentReasonBadge(o)}
+      ${orderEtaBadge(o)}${stageBadge(o)}${delayBadge(o)}${routeBadge(o)}${arrivalBadge(o)}${noAnswerBadge(o)}
+    </div>
+    <div class="drawer-sec"><h3>🕐 الخط الزمني</h3>
+      <div class="timeline">${tl.length?tl.map(e=>`<div><b>${new Date(e.at).toLocaleTimeString('ar-EG')}</b> · ${esc(e.label)}${e.detail?' — '+esc(e.detail):''}</div>`).join(''):'لسه مفيش أحداث'}</div>
+    </div>
+    <div class="acts">
+      <button class="primary" onclick="drawerAction(id=>{openAssign=id;},'${o.id}')">اسند لطيار</button>
+      <button onclick="copyTrackingLink('${o.id}')">🔗 لينك تتبع</button>
+      <button onclick="drawerAction(id=>{openNoAnswer=id;},'${o.id}')">📵 مبيردش</button>
+      <button onclick="drawerAction(id=>{openReplay=id;replayIdx=0;},'${o.id}')">▶️ إعادة الرحلة</button>
+    </div>`;
+  bd.style.display='block';el.classList.add('open');
+  setTimeout(()=>initDrawerMap(o.id),60);
+}
+function initDrawerMap(orderId){
+  const o=Tayyar.orderById(orderId),el=document.getElementById('drawerMap');
+  if(!o||!el||typeof L==='undefined')return;
+  if(drawerMap){drawerMap.remove();drawerMap=null;}
+  drawerMap=L.map('drawerMap').setView([BRANCH.lat,BRANCH.lng],13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(drawerMap);
+  const pts=[[BRANCH.lat,BRANCH.lng]];
+  const mk=(lat,lng,label)=>{L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="maplabel">${esc(label)}</div>`,iconSize:null})}).addTo(drawerMap);pts.push([lat,lng]);};
+  mk(BRANCH.lat,BRANCH.lng,'المطعم');
+  if(o.cust_lat&&o.cust_lng)mk(o.cust_lat,o.cust_lng,'العميل');
+  const rid=o.assigned_rider_id||o.offered_rider_id,r=rid?Tayyar.riderById(rid):null;
+  if(r&&r.lat&&r.lng)mk(r.lat,r.lng,'🏍️ '+r.name);
+  if(pts.length>1){L.polyline(pts,{color:'#ffb300',weight:4}).addTo(drawerMap);drawerMap.fitBounds(pts,{padding:[36,36]});}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOrderId)closeDrawer();});
+
+/* Smart order priority: risk first, then oldest waiting. Finished work
+   reads newest-first in archive/done views; live work must never bury
+   the oldest dangerous order under fresh arrivals. */
+function orderPriority(o){
+  const key=statusKey(o);
+  if(key==='done'||key==='cancelled')return [9,-(o.created_at||0)];
+  const ageMin=Math.max(0,(Date.now()-(o.created_at||Date.now()))/60000);
+  const risk=isLate(o)?0:(o.urgent?1:(ageMin>=30?2:3));
+  const stage=key==='new'?0:key==='assigned'?1:2;
+  return [risk,stage,o.created_at||0];
+}
+function sortOrdersSmart(list){
+  return list.slice().sort((a,b)=>{
+    const pa=orderPriority(a),pb=orderPriority(b);
+    for(let i=0;i<Math.max(pa.length,pb.length);i++){
+      const d=(pa[i]||0)-(pb[i]||0);if(d)return d;
+    }
+    return 0;
+  });
+}
+function canAssignOrder(o){return !!o&&!['delivered','cancelled','returned'].includes(o.status);}
+function cardSignals(o){
+  if(['delivered','cancelled','returned'].includes(o.status))return '';
+  const chips=[];
+  const rid=o.assigned_rider_id||o.offered_rider_id;
+  const d=delayRisk(o,rid?Tayyar.riderById(rid):null,Tayyar.state.orders,Tayyar.state.settings);
+  if(d&&['late','high'].includes(d.level))chips.push(`<span class="signal risk">${esc(d.label)}</span>`);
+  else if(d&&d.level==='watch')chips.push(`<span class="signal watch">${esc(d.label)}</span>`);
+  const pr=noAnswerProtocol(o);
+  if(pr&&pr.no_answer)chips.push(`<span class="signal ${pr.ready_return?'risk':'watch'}">📵 مبيردش ${pr.no_answer.toLocaleString('ar-EG')}/${pr.target_calls.toLocaleString('ar-EG')} · انتظار ${pr.wait_min.toLocaleString('ar-EG')}د</span>`);
+  const eta=orderEta(o,rid?Tayyar.riderById(rid):null,Tayyar.state.orders);
+  if(eta&&chips.length<2)chips.push(`<span class="signal">⏱️ وصول ~${eta.mins.toLocaleString('ar-EG')}د · ${esc(eta.basis)}${eta.approx?' · تقدير منطقة':''}</span>`);
+  if(!rid&&chips.length<2)chips.push('<span class="signal watch">لسه من غير طيار</span>');
+  return chips.length?`<div class="signals">${chips.slice(0,2).join('')}</div>`:'';
+}
 function orderCard(o){
-  const ch=CHANNELS[normChannel(o)];const late=isLate(o);const key=statusKey(o);
+  const ch=CHANNELS[normChannel(o)]||{label:'قناة غير مصنفة',color:'#607d8b'};const late=isLate(o);const key=statusKey(o);
   const rid=o.assigned_rider_id||o.offered_rider_id;
   const rankedAssign=openAssign===o.id?Tayyar.rankRiders(o,activeRiders()):[];
   const nextBtn=key==='assigned'?`<button class="go" onclick="setState('${o.id}','on_the_way')">في الطريق</button>`
     :(key==='way'&&canComplete(o))?`<button class="go" onclick="setState('${o.id}','delivered')">مكتمل بنجاح ✓</button>`:'';
+  const terminal=['delivered','cancelled','returned'].includes(o.status);
   return `<div class="card st-${key} ${late?'late':''} ${flashIds.has(o.id)?'is-new-order':''}" data-order="${o.id}" data-oid="${o.id}">
-    <div class="top"><span class="code">${esc(orderDisplayCode(o))}</span>
+    <div class="top"><button class="code" style="background:transparent;padding:4px 2px;min-height:40px" title="افتح درج التفاصيل" onclick="openDrawer('${o.id}')">${esc(orderDisplayCode(o))}</button>
       <span class="chan" style="background:${ch.color}">${ch.label}</span>
-      <span class="elapsed ${late?'late':''}">${elapsed(o)}${late?' ⚠️ متأخر':''}</span></div>
+      <span class="elapsed ${late?'late':''}">${ageRingHTML(o)}${late?' ⚠️ متأخر':''}</span></div>
     <div class="addr" title="${esc(o.address_text||'')}">${esc(o.address_text||'—')}</div>
-    <div class="zone">📍 ${esc(zoneOfOrder(o))} · ${STATUS_LABEL[key]} ${heatBadge(zoneOfOrder(o))}${bundleByOrder.has(o.id)?` <span class="bundlechip">🧭 نفس اتجاه ${esc(bundleByOrder.get(o.id).join(' + '))}</span>`:''}</div>
-    ${orderEtaBadge(o)}${delayBadge(o)}${routeBadge(o)}${arrivalBadge(o)}${noAnswerBadge(o)}
+    <div class="zone">📍 ${esc(zoneOfOrder(o))} · ${STATUS_LABEL[key]}${bundleByOrder.has(o.id)?` <span class="bundlechip">🧭 نفس اتجاه ${esc(bundleByOrder.get(o.id).join(' + '))}</span>`:''}</div>
+    ${cardSignals(o)}
     <div class="money">${money(o.total)}<span class="pay ${o.is_cash?'cash':'credit'}">${o.is_cash?'💵 كاش':'💳 كريدت'}</span></div>
-    ${rid?`<div class="riderline"><button class="moto" title="تتبع ${esc(riderName(rid))}" onclick="toggleMap('${o.id}')">${motoSVG()}</button><span>${esc(riderName(rid))}</span></div>${assignmentReasonBadge(o)}`:''}
+    ${rid?`<div class="riderline"><button class="moto" title="تتبع ${esc(riderName(rid))}" aria-label="تتبع ${esc(riderName(rid))} على الخريطة" onclick="toggleMap('${o.id}')">${motoSVG()}</button><span>${esc(riderName(rid))}</span></div>${assignmentReasonBadge(o)}`:'<div class="riderline"><span class="note">لسه ما اتسندش لطيار</span></div>'}
     <div class="acts">
-      <button class="primary" onclick="toggleAssign('${o.id}')">اسند لطيار</button>
+      ${canAssignOrder(o)?`<button class="primary" onclick="toggleAssign('${o.id}')">${rid?'غيّر الطيار':'اسند لطيار'}</button>`:''}
       ${nextBtn}
-      <button onclick="toggleStates('${o.id}')">تغيير حالة</button>
-      <button onclick="toggleDetails('${o.id}')">التفاصيل</button>
-      <button onclick="openNoAnswer=openNoAnswer==='${o.id}'?null:'${o.id}';render()">📵 مبيردش</button>
-      <button onclick="copyTrackingLink('${o.id}')">🔗 لينك تتبع</button>
-      <button onclick="shareTrackingWhatsApp('${o.id}')">💬 ابعت التتبع واتساب</button>
-      ${trackingLinkOf(o)?`<button onclick="copyTrackingLink('${o.id}',true)">♻️ لينك جديد (يلغي القديم)</button>`:''}
-      <button onclick="openReplay=openReplay==='${o.id}'?null:'${o.id}';replayIdx=0;replayPlaying=false;clearInterval(replayTimer);render()">▶️ إعادة الرحلة</button>
+      <button onclick="openDrawer('${o.id}')">🗂️ التفاصيل</button>
     </div>
+    <details class="morebox"><summary>المزيد · حالة / مبيردش / تتبع / إعادة رحلة</summary>
+      <div class="more-menu">
+        <button onclick="toggleStates('${o.id}')">تغيير حالة</button>
+        <button onclick="toggleDetails('${o.id}')">العميل والأصناف</button>
+        ${terminal?'':`<button onclick="openNoAnswer=openNoAnswer==='${o.id}'?null:'${o.id}';render()">📵 مبيردش</button>`}
+        <button onclick="copyTrackingLink('${o.id}')">🔗 نسخ لينك التتبع</button>
+        <button onclick="shareTrackingWhatsApp('${o.id}')">💬 إرسال التتبع واتساب</button>
+        ${trackingLinkOf(o)?`<button onclick="copyTrackingLink('${o.id}',true)">♻️ لينك جديد (يلغي القديم)</button>`:''}
+        <button onclick="openReplay=openReplay==='${o.id}'?null:'${o.id}';replayIdx=0;replayPlaying=false;clearInterval(replayTimer);render()">▶️ إعادة الرحلة</button>
+      </div>
+    </details>
     ${openAssign===o.id?`<div class="assignbox"><b>الطيارين مرتبين بالأقرب للمطعم + الحمل — وسبب اختيار كل واحد مكتوب جنبه:</b><br>
-      ${rankedAssign.length?rankedAssign.map((x,i)=>`<div class="pickrow"><button onclick="throwManual('${o.id}','${x.rider.id}')">${i===0?'🏆 ':''}${esc(x.rider.name)} · ${fmtDist(x.dist_m)}${x.dist_m!=null&&!x.fresh?' (GPS قديم)':''} · معاه ${x.load}</button><span class="pickwhy">📌 ${esc(Tayyar.assignmentReason(o,x.rider.id,{mode:'manual',ranked:rankedAssign}))}</span></div>`).join(''):'<span class="note">مفيش طيارين نشطين في الشفت</span>'}
+      ${rankedAssign.length?rankedAssign.map((x,i)=>`<div class="pickrow"><button onclick="throwManual('${o.id}','${x.rider.id}')">${i===0?'🏆 ':''}${esc(x.rider.name)} · ${fmtDist(x.dist_m)}${x.dist_m!=null&&!x.fresh?' (GPS قديم)':''} · معاه ${x.load}${x.work&&x.work.trips?' · شغل النهاردة '+x.work.km+' كم':''}</button><span class="pickwhy">📌 ${esc(Tayyar.assignmentReason(o,x.rider.id,{mode:'manual',ranked:rankedAssign}))}</span></div>`).join(''):'<span class="note">مفيش طيارين نشطين في الشفت</span>'}
       <br><button class="primary" style="background:var(--acc);color:#191919" onclick="throwAuto('${o.id}')">🎯 وزّع على أقرب طيار</button></div>`:''}
     ${openStates===o.id?`<div class="statebox"><b>تغيير حالة يدوي:</b><br>
-      ${[['new','جديد'],['accepted','مسنود لطيار'],['on_the_way','في الطريق'],['delivered','مكتمل بنجاح'],['cancelled','ملغي']].map(([v,l])=>`<button ${(v==='delivered'&&!canComplete(o))?'disabled title="لازم الأوردر يترمي على مندوب الأول"':''} onclick="setState('${o.id}','${v}')">${l}</button>`).join(' ')}
+      ${[['new','جديد'],['accepted','مسنود لطيار'],['on_the_way','في الطريق'],['delivered','مكتمل بنجاح'],['cancelled','ملغي']].map(([v,l])=>{const bad=(['accepted','on_the_way','delivered'].includes(v)&&!canComplete(o))||o.status===v;return `<button ${bad?'disabled title="لازم الأوردر يترمي على مندوب الأول"':''} onclick="setState('${o.id}','${v}')">${l}</button>`;}).join(' ')}
       ${!canComplete(o)?'<div class="note">مكتمل ما تتمش غير والأوردر مرمي على مندوب</div>':''}
       ${o.status==='delivered'?'<div class="note">تعديل المكتمل بباسورد المدير</div>':''}</div>`:''}
     ${openDetails===o.id?`<div class="details">📞 ${esc(o.customer_phone||'—')}<br>👤 ${esc(o.customer_name||'—')}<br>
@@ -3324,18 +3825,28 @@ function toggleAssign(id){openAssign=openAssign===id?null:id;render();}
 function toggleDetails(id){openDetails=openDetails===id?null:id;render();}
 function toggleStates(id){openStates=openStates===id?null:id;render();}
 function throwManual(orderId,riderId){
-  const o=Tayyar.orderById(orderId);
+  const o=Tayyar.orderById(orderId);const _r=Tayyar.riderById(riderId);
+  if(!o||!canAssignOrder(o)){toast('الأوردر ده ما ينفعش يتسند دلوقتي');render();return;}
+  if(!_r||!_r.is_active||!_r.on_shift){toast('الطيار ده مش نشط في الشفت');render();return;}
+  const before=snapshotOrders([orderId]);
   const ranked=o?Tayyar.rankRiders(o,activeRiders()):[];
   const reason=Tayyar.assignManual(orderId,riderId,{mode:'manual',ranked});
-  openAssign=null;toast('اترمي الأوردر على '+riderName(riderId)+(reason?' · 📌 '+reason:''));render();
+  if(!reason){toast('الإسناد ما تمش — حدّثت الشاشة');render();return;}
+  openAssign=null;toast('اترمي الأوردر على '+riderName(riderId)+(reason?' · 📌 '+reason:''));
+  armUndo('إسناد '+(o?orderDisplayCode(o):'')+' لـ'+riderName(riderId),before);render();
 }
 function throwAuto(orderId){
   const o=Tayyar.orderById(orderId);
+  if(!o||!canAssignOrder(o)){toast('الأوردر ده ما ينفعش يتسند دلوقتي');render();return;}
   const ranked=Tayyar.rankRiders(o,activeRiders());
   if(!ranked.length){toast('مفيش طيار نشط متاح دلوقتي');return;}
   const x=ranked[0];
-  const reason=Tayyar.assignManual(orderId,x.rider.id,{mode:'auto_nearest',ranked});openAssign=null;
-  toast('🎯 اتوزع على أقرب طيار: '+x.rider.name+(reason?' · 📌 '+reason:''));render();
+  const before=snapshotOrders([orderId]);
+  const reason=Tayyar.assignManual(orderId,x.rider.id,{mode:'auto_nearest',ranked});
+  if(!reason){toast('التوزيع ما تمش — حدّثت الشاشة');render();return;}
+  openAssign=null;
+  toast('🎯 اتوزع على أقرب طيار: '+x.rider.name+(reason?' · 📌 '+reason:''));
+  armUndo('توزيع '+(o?orderDisplayCode(o):'')+' على '+x.rider.name,before);render();
 }
 function managerOk(){
   const saved=localStorage.getItem('dispatcher_manager_pw');
@@ -3346,41 +3857,57 @@ function managerOk(){
 }
 function setState(orderId,next){
   const o=Tayyar.orderById(orderId);if(!o)return;
-  if(next==='delivered'&&o.status!=='delivered'&&!canComplete(o)){toast('مينفعش مكتمل من غير مندوب مرمي عليه الأوردر');return;}
-  if(o.status==='delivered'&&next!=='delivered'&&!managerOk())return;
+  if(o.status===next){toast('الأوردر أصلًا في الحالة دي');return;}
+  if(['accepted','on_the_way','delivered'].includes(next)&&!canComplete(o)){toast('لازم الأوردر يترمي على مندوب الأول');return;}
+  const TRANSITIONS={new:['cancelled'],offered:['cancelled','new'],accepted:['on_the_way','cancelled','new'],
+    picked:['on_the_way','accepted','cancelled','new'],on_the_way:['delivered','accepted','cancelled','new'],
+    delivered:['on_the_way','cancelled','new'],cancelled:['new'],returned:['new']};
+  if(!(TRANSITIONS[o.status]||[]).includes(next)){toast('التحويل ده مش مسموح من الحالة الحالية');return;}
+  if(['delivered','cancelled','returned'].includes(o.status)&&!managerOk())return;
+  const before=snapshotOrders([orderId]);
   o.manual_log=o.manual_log||[];o.manual_log.push({step:next,by:'dispatcher',at:Date.now(),from:o.status});
   Tayyar.state.activity=Tayyar.state.activity||[];
   Tayyar.state.activity.unshift({type:'manual_state',order_id:orderId,from:o.status,to:next,by:'dispatcher',at:Date.now()});
   o.status=next;
+  if(next==='accepted'){if(!o.accepted_at)o.accepted_at=Date.now();o.picked_at=null;o.delivered_at=null;o.cash_collected=null;}
   if(next==='delivered'){o.delivered_at=Date.now();if(o.is_cash&&o.cash_collected==null)o.cash_collected=Number(o.cash_to_collect||o.total||0);}
-  if(next==='on_the_way'&&!o.picked_at)o.picked_at=Date.now();
-  if(next==='cancelled')o.offered_rider_id=null;
-  if(next==='new'){o.assigned_rider_id=null;o.offered_rider_id=null;}
-  openStates=null;Tayyar.save();toast('بقت الحالة: '+STATUS_LABEL[statusKey(o)]);render();
+  if(next==='on_the_way'){if(!o.picked_at)o.picked_at=Date.now();o.delivered_at=null;o.cash_collected=null;}
+  if(next==='cancelled'){o.offered_rider_id=null;o.offer_expires_at=null;o.delivered_at=null;o.cash_collected=null;o.cancelled_at=Date.now();}
+  if(next==='new'){o.assigned_rider_id=null;o.offered_rider_id=null;o.offer_expires_at=null;o.accepted_at=null;o.picked_at=null;o.delivered_at=null;o.cash_collected=null;o.cancelled_at=null;}
+  openStates=null;Tayyar.save();toast('بقت الحالة: '+STATUS_LABEL[statusKey(o)]);
+  armUndo('حالة '+orderDisplayCode(o)+' بقت '+STATUS_LABEL[statusKey(o)],before);render();
 }
 function toggleMap(orderId){mapFor=mapFor===orderId?null:orderId;render();if(mapFor)setTimeout(()=>initTrackMap(orderId),60);}
+let mapLayer=null;
 function initTrackMap(orderId){
-  const o=Tayyar.orderById(orderId);if(!o||typeof L==='undefined')return;
+  const o=Tayyar.orderById(orderId),el=document.getElementById('map');if(!o||!el||typeof L==='undefined')return;
   const rid=o.assigned_rider_id||o.offered_rider_id;const r=rid?Tayyar.riderById(rid):null;
-  if(map){map.remove();map=null;}
-  map=L.map('map').setView([BRANCH.lat,BRANCH.lng],13);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-  const mk=(lat,lng,label)=>L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="maplabel">${esc(label)}</div>`,iconSize:null})}).addTo(map);
+  const sameMap=map&&map.getContainer&&map.getContainer()===el;
+  if(map&&!sameMap){map.remove();map=null;mapLayer=null;}
+  if(!map){map=L.map(el).setView([BRANCH.lat,BRANCH.lng],13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+    mapLayer=L.layerGroup().addTo(map);}
+  else if(mapLayer)mapLayer.clearLayers();
+  el.dataset.oid=orderId;
+  const mk=(lat,lng,label)=>L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="maplabel">${esc(label)}</div>`,iconSize:null})}).addTo(mapLayer);
   mk(BRANCH.lat,BRANCH.lng,'المطعم');
   if(o.cust_lat&&o.cust_lng)mk(o.cust_lat,o.cust_lng,'العميل');
   if(r&&r.lat&&r.lng){mk(r.lat,r.lng,'🏍️ '+r.name);
     const pts=[[BRANCH.lat,BRANCH.lng],[r.lat,r.lng]];if(o.cust_lat)pts.push([o.cust_lat,o.cust_lng]);
-    L.polyline(pts,{color:'#ffb300',weight:4}).addTo(map);map.fitBounds(pts,{padding:[40,40]});}
+    L.polyline(pts,{color:'#ffb300',weight:4}).addTo(mapLayer);if(!sameMap)map.fitBounds(pts,{padding:[40,40]});else map.invalidateSize();}
 }
 
 function toggleOpsMap(){showOpsMap=!showOpsMap;localStorage.setItem('dispatcher_ops_map',showOpsMap?'1':'0');render();}
 function initOpsMap(){
   const el=document.getElementById('opsMap');if(!el||typeof L==='undefined')return;
-  if(opsMap){opsMap.remove();opsMap=null;}
-  opsMap=L.map('opsMap').setView([BRANCH.lat,BRANCH.lng],13);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(opsMap);
+  const sameMap=opsMap&&opsMap.getContainer&&opsMap.getContainer()===el;
+  if(opsMap&&!sameMap){opsMap.remove();opsMap=null;opsMapLayer=null;}
+  if(!opsMap){opsMap=L.map(el).setView([BRANCH.lat,BRANCH.lng],13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(opsMap);
+    opsMapLayer=L.layerGroup().addTo(opsMap);}
+  else if(opsMapLayer)opsMapLayer.clearLayers();
   const pts=[[BRANCH.lat,BRANCH.lng]];
-  const mk=(lat,lng,label,color)=>{L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="maplabel" style="border-color:${color}">${esc(label)}</div>`,iconSize:null})}).addTo(opsMap);pts.push([lat,lng]);};
+  const mk=(lat,lng,label,color)=>{L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="maplabel" style="border-color:${color}">${esc(label)}</div>`,iconSize:null})}).addTo(opsMapLayer);pts.push([lat,lng]);};
   mk(BRANCH.lat,BRANCH.lng,'🍗 المطعم','#ffb300');
   activeRiders().forEach(r=>{if(r.lat!=null&&r.lng!=null){
     const fresh=r.last_seen_at&&(Date.now()-r.last_seen_at)<=5*60000;
@@ -3390,8 +3917,8 @@ function initOpsMap(){
   heatStats().forEach(z=>{const c=zoneCentroid(Tayyar.state.orders,z.name);if(!c)return;
     const col=z.level==='hot'?'#e53935':z.level==='warm'?'#ef6c00':'#ffb300';
     L.circle([c.lat,c.lng],{radius:500+z.n*120,color:col,weight:2,fillColor:col,fillOpacity:0.22})
-      .addTo(opsMap).bindTooltip(z.label+' '+z.name+' · '+z.n+' أوردر آخر ٣ ساعات');});
-  if(pts.length>1)opsMap.fitBounds(pts,{padding:[36,36]});
+      .addTo(opsMapLayer).bindTooltip(z.label+' '+z.name+' · '+z.n+' أوردر آخر ٣ ساعات');});
+  if(pts.length>1&&!sameMap)opsMap.fitBounds(pts,{padding:[36,36]});else if(sameMap)opsMap.invalidateSize();
 }
 function opsMapPanel(orders){
   const act=activeRiders();
@@ -3401,11 +3928,40 @@ function opsMapPanel(orders){
   return `<div class="panel"><div class="opsmap-head"><h2 style="margin:0">🗺️ خريطة التشغيل الحية</h2>
     <button onclick="toggleOpsMap()">${showOpsMap?'اخفي الخريطة':'اظهر الخريطة'}</button>
     ${window.Notification&&Notification.permission==='default'?'<button onclick="enableAlerts()">🔔 فعّل الإشعارات الفورية</button>':''}
-    <span class="legend"><span>🍗 المطعم</span><span>🏍️ طيار نشط (معاه كام أوردر)</span><span>📦 أوردر جاري</span><span>⚠️ متأخر</span>
-    <span>GPS الطيارين: ${ridersGps}/${act.length}</span><span>مواقع الأوردرات: ${ordersGps}/${active.length}</span></span></div>
-    ${showOpsMap?'<div id="opsMap"></div><div class="note">اللي مش ظاهر على الخريطة معندوش إحداثيات GPS/عميل لسه — كرته تحت زي ما هو. الدواير الملونة = حرارة المناطق آخر ٣ ساعات.</div>':''}
-    <div class="heatrow">${heatStats().slice(0,8).map(z=>`<span class="heatchip heat-${z.level}">${z.label} ${esc(z.name)} · ${z.n} أوردر${z.active?' · '+z.active+' جاري':''}</span>`).join('')||'<span class="note">لسه مفيش حرارة مناطق — أول أوردرات هتبان هنا</span>'}</div></div>`;
+    <span class="legend"><span>GPS الطيارين: ${ridersGps}/${act.length}</span><span>مواقع الأوردرات: ${ordersGps}/${active.length}</span>${showOpsMap?'<span>🍗 المطعم</span><span>🏍️ طيار نشط</span><span>📦 أوردر جاري</span><span>⚠️ متأخر</span>':''}</span></div>
+    ${showOpsMap?`<div id="opsMap"></div><div class="note">اللي مش ظاهر معندوش إحداثيات لسه — كرته في التشغيل زي ما هو. الدواير = حرارة المناطق آخر ٣ ساعات.</div>
+    <div class="heatrow">${heatStats().slice(0,8).map(z=>`<span class="heatchip heat-${z.level}">${z.label} ${esc(z.name)} · ${z.n} أوردر${z.active?' · '+z.active+' جاري':''}</span>`).join('')||'<span class="note">لسه مفيش حرارة مناطق</span>'}</div>`:''}</div>`;
 }
+
+/* Features 1,2,3,5,8 (Tarek 2026-12-17) */
+function stageBadge(o){const st=orderStageTimes(o);if(!st||!st.stages.length)return '';
+  return `<div class="etabadge">🧩 ${esc(st.label)} · الإجمالي ${st.total_mins.toLocaleString('ar-EG')}د${st.bottleneck&&st.bottleneck.mins>=10?' · أطول مرحلة: '+esc(st.bottleneck.label):''}</div>`;}
+function radarPanel(compact){
+  const list=returnRadar(activeRiders(),Tayyar.state.orders);
+  if(!list.length)return '';
+  const shown=compact?list.slice(0,6):list;
+  return `<div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📡 مين هيبقى جاهز إمتى</h2><span class="note">رادار الرجوع للفرع</span></div>
+  <div class="radar-strip" style="margin-top:8px">${shown.map(x=>`<span class="heatchip ${x.back_mins!=null&&x.back_mins<=5?'heat-mild':x.back_mins!=null&&x.back_mins<=15?'heat-warm':'heat-cold'}">🏍️ ${esc(x.rider.name)} · ${esc(x.label)}</span>`).join('')}${compact&&list.length>shown.length?`<span class="note">+${list.length-shown.length} طيار</span>`:''}</div></div>`;
+}
+function rescuePanel(){
+  const stuck=stuckOrders(dayOrders(),Date.now(),Tayyar.state.settings);
+  if(!stuck.length)return '';
+  return `<div class="panel" style="border:2px solid #e53935"><h2 style="margin:0 0 8px">🆘 إنقاذ الأوردر العالق (${stuck.length})</h2>
+  ${stuck.map(x=>{const o=x.order;const cur=o.assigned_rider_id||o.offered_rider_id;
+    const sug=Tayyar.rankRiders(o,activeRiders()).find(y=>y.rider.id!==cur);
+    return `<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0">
+    <span><b>${esc(orderDisplayCode(o))}</b> · ${esc(zoneOfOrder(o))} · 🔴 ${esc(x.label)}${cur?' · الحالي: '+esc(riderName(cur)):''}</span>
+    ${sug?`<button class="primary" onclick="throwManual('${o.id}','${sug.rider.id}')">🆘 انقل لـ${esc(sug.rider.name)} (الأقرب والأخف شغلًا)</button>`:'<span class="note">مفيش طيار بديل نشط</span>'}
+    </div>`;}).join('')}</div>`;
+}
+function forecastPanel(){
+  const f=peakForecast(Tayyar.state.orders);
+  if(f.expected==null&&f.last_hour<4)return ''; /* no signal = no panel, no wasted space */
+  return `<div class="panel"><h2 style="margin:0 0 6px">📈 توقع الذروة — الساعة الجاية</h2>
+  <div>${esc(f.label)} · ثقة التوقع: ${esc(f.confidence)}${f.top_zones.length?' · مناطق متوقعة: '+esc(f.top_zones.join('، ')):''}</div>
+  ${f.expected!=null&&f.expected>=8?'<div class="etabadge" style="color:#e53935;font-weight:800">⚠️ ذروة جاية — جهّز طيارين زيادة</div>':''}</div>`;
+}
+function togglePeakMode(){peakMode=!peakMode;localStorage.setItem('dispatcher_peak_mode',peakMode?'1':'0');render();}
 function renderOps(){
   const orders=dayOrders();const act=activeRiders();
   const counts={new:0,assigned:0,way:0,late:0,cancelled:0,done:0};
@@ -3417,31 +3973,55 @@ function renderOps(){
     if(filter==='all')return true;
     if(filter==='late')return isLate(o);
     return statusKey(o)===filter;
-  }).sort((a,b)=>(b.created_at||0)-(a.created_at||0));
+  });
+  const visibleSorted=sortOrdersSmart(visible);
   let body;
-  if(['all','done','cancelled','late'].includes(filter)){
-    body=`<div id="flat">${visible.length?visible.map(orderCard).join(''):'<div class="empty">مفيش أوردرات هنا</div>'}</div>`;
+  if(viewMode==='kanban'){
+    /* Design 5: kanban — late orders live only in the late column */
+    const cols=kanbanBoard(orders,(Tayyar.state.settings||{}).target_minutes);
+    const kcol=(key,title,cls)=>`<div class="kcol ${cls||''}"><h3>${title} <span class="kcount">${cols[key].length}</span></h3>${cols[key].length?cols[key].map(orderCard).join(''):'<div class="empty">فاضي</div>'}</div>`;
+    body=`<div id="kanban">${kcol('new','🆕 جديد')}${kcol('assigned','🏍️ مسنود لطيار')}${kcol('way','🛣️ في الطريق')}${kcol('late','⚠️ متأخر','k-late')}</div>
+    <div class="note">المتأخر بيظهر في عمود المتأخر بس، مش مكرر في عمود حالته · الأقدم فوق في كل عمود</div>`;
+  }else if(['all','done','cancelled','late'].includes(filter)){
+    body=`<div id="flat">${visibleSorted.length?visibleSorted.map(orderCard).join(''):'<div class="empty">مفيش أوردرات هنا</div>'}</div>`;
   }else{
-    const col=(key,title)=>{const list=visible.filter(o=>statusKey(o)===key);
-      return `<div class="col"><h3>${title} (${list.length})</h3>${list.length?list.map(orderCard).join(''):'<div class="empty">فاضي</div>'}</div>`;};
-    body=`<div id="cols">${col('new','🆕 جديد')}${col('assigned','🏍️ مسنود لطيار')}${col('way','🛣️ في الطريق')}</div>`;
+    const col=(key,title)=>{const list=visibleSorted.filter(o=>statusKey(o)===key);
+      return list.length?`<div class="col"><h3>${title} (${list.length}) · الأقدم والأخطر فوق</h3>${list.map(orderCard).join('')}</div>`:'';};
+    const colsHtml=col('new','🆕 جديد')+col('assigned','🏍️ مسنود لطيار')+col('way','🛣️ في الطريق');
+    body=`<div id="cols">${colsHtml||'<div class="empty">مفيش أوردرات جارية 🎉</div>'}</div>`;
   }
-  return `<h1>التشغيل — اليوم <span id="liveBadge"><span class="dot"></span>مباشر <span id="liveClock">${new Date().toLocaleTimeString('ar-EG')}</span></span></h1>
-  <div class="sub">يوم العمل من 9 صباحًا لـ9 صباحًا · بدأ ${start.toLocaleString('ar-EG')} · بعد 9 يوم جديد يفتح واللي خلص يتأرشف تلقائيًا</div>
-  <div id="activeBar"><button onclick="showActiveNames=!showActiveNames;render()"><b>الطيارين النشطين في الشفت: ${act.length}</b></button>
-    ${showActiveNames?(act.length?act.map(r=>{const h=riderHealth(r);return `<span class="riderchip" title="${esc(h.label)}"><span class="dot"></span>${esc(r.name)} · ${esc(h.label)}</span>`;}).join(''):'<span class="note">مفيش نشطين</span>'):'<span class="note">دوس على العدد تعرف مين نشط باسمه</span>'}
-    <span style="margin-inline-start:auto" class="note">أجر الطيار لسه ما اتحددش لحد تحديد أجر المناطق</span></div>
-  ${opsMapPanel(orders)}
-  ${bundlesHtml}
-  <div id="summary">
+  const peakBtn=`<button class="${peakMode?'primary':''}" onclick="togglePeakMode()">${peakMode?'🌋 وضع الذروة شغال — اقفله':'🌋 وضع الذروة'}</button>`;
+  if(peakMode){
+    const urgent=sortOrdersSmart(orders.filter(o=>!['done','cancelled'].includes(statusKey(o))));
+    const free=returnRadar(act,Tayyar.state.orders).filter(x=>x.orders===0);
+    return `<h1>🌋 وضع الذروة ${peakBtn}</h1>
+    <div class="sub">العاجل والمتأخر والجديد بس — الخريطة والتقارير والزحمة مخفية لحد ما تقفل الوضع</div>
+    <div id="activeBar"><b>طيارين فاضيين دلوقتي: ${free.length}</b>${free.map(x=>`<span class="riderchip">🏍️ ${esc(x.rider.name)} · ${esc(x.label)}</span>`).join('')||'<span class="note">مفيش فاضي — شوف رادار الرجوع</span>'}</div>
+    ${rescuePanel()}${radarPanel(true)}
+    <div id="flat">${urgent.length?urgent.map(orderCard).join(''):'<div class="empty">مفيش أوردرات جارية 🎉</div>'}</div>`;
+  }
+  const _fs=Tayyar.state.settings||{};const feedBad=_fs.feed_ok===false&&_fs.feed_state&&_fs.feed_state!=='LOADING';
+  const decisionHtml=(bundlesHtml||act.length)?`<div class="decision-strip">${bundlesHtml}${radarPanel(true)}</div>`:'';
+  return `<div class="ops-head"><h1 title="يوم العمل من 9 صباحًا لـ9 صباحًا · بدأ ${start.toLocaleString('ar-EG')}">التشغيل <span id="liveBadge"><span class="dot"></span>${feedBad?'⚠️ التغذية واقفة':'مباشر'} <span id="liveClock" aria-hidden="true">${new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}</span></span></h1><span class="peak">${peakBtn}</span></div>
+  <div id="activeBar"><button aria-expanded="${showActiveNames}" onclick="showActiveNames=!showActiveNames;render()"><b>🏍️ النشطين في الشفت: ${act.length}</b></button>
+    ${showActiveNames?(act.length?act.map(r=>{const h=riderHealth(r);return `<span class="riderchip" title="${esc(h.label)}"><span class="dot"></span>${esc(r.name)} · ${esc(h.label)}</span>`;}).join(''):'<span class="note">مفيش نشطين</span>'):'<span class="note">دوس تعرف الأسماء وصحة موبايل كل طيار</span>'}
+  </div>
+  ${rescuePanel()}
+  <div id="toolbar"><div id="summary" role="group" aria-label="فلترة الحالات">
     ${[['new','جديد','s-new'],['assigned','مسنود لطيار','s-assigned'],['way','في الطريق','s-way'],['late','متأخر','s-late'],['cancelled','ملغي','s-cancelled'],['done','مكتمل بنجاح','s-done']]
-      .map(([k,l,c])=>`<div class="sum ${c} ${filter===k?'on':''}" onclick="filter='${k}';render()"><b>${counts[k]}</b><span>${l}</span></div>`).join('')}
+      .map(([k,l,c])=>`<button class="sum ${c} ${filter===k&&viewMode==='list'?'on':''}" aria-pressed="${filter===k&&viewMode==='list'}" onclick="filter='${k}';viewMode='list';localStorage.setItem('dispatcher_view','list');render()"><b>${counts[k]}</b><span>${l}</span></button>`).join('')}
   </div>
   <div id="filters">
-    <button class="${filter==='active'?'on':''}" onclick="filter='active';render()">التشغيل (من غير مكتمل وملغي)</button>
-    <button class="${filter==='all'?'on':''}" onclick="filter='all';render()">الكل</button>
-    ${Object.entries(STATUS_LABEL).map(([k,l])=>`<button class="${filter===k?'on':''}" onclick="filter='${k}';render()">${l}</button>`).join('')}
-  </div>${body}`;
+    <button class="${filter==='active'?'on':''}" aria-pressed="${filter==='active'}" onclick="filter='active';render()">التشغيل الجاري</button>
+    <button class="${filter==='all'?'on':''}" aria-pressed="${filter==='all'}" onclick="filter='all';render()">الكل</button>
+    <span class="spacer"></span>
+    <button class="${viewMode==='list'?'on':''}" aria-pressed="${viewMode==='list'}" onclick="viewMode='list';localStorage.setItem('dispatcher_view','list');render()">📋 قائمة</button>
+    <button class="${viewMode==='kanban'?'on':''}" aria-pressed="${viewMode==='kanban'}" onclick="viewMode='kanban';localStorage.setItem('dispatcher_view','kanban');render()">🗂️ كانبان</button>
+  </div></div>
+  ${decisionHtml}
+  ${body}
+  <div class="below-fold">${forecastPanel()}</div>
+  <div class="below-fold">${opsMapPanel(orders)}</div>`;
 }
 /* Clearer settlement (Tarek approved the concept 2026-12-17):
    «المطلوب تسليمه الآن» big on top with its exact equation, credit
@@ -3464,7 +4044,7 @@ function updateSettleDiff(){
   if(el)el.innerHTML=settleDiffHTML(settleReceivedVal,settleDueNow);
 }
 function renderSettle(){
-  const riders=Tayyar.state.riders.filter(r=>r.is_active);
+  const riders=Tayyar.state.riders.filter(r=>r.is_active||r.on_shift||Tayyar.cashHeld(r.id)+Tayyar.openingDebt(r.id)!==0);
   if(!settleRider&&riders.length)settleRider=(activeRiders()[0]||riders[0]).id;
   const rider=Tayyar.riderById(settleRider);
   const orders=dayOrders().filter(o=>o.assigned_rider_id===settleRider);
@@ -3482,7 +4062,7 @@ function renderSettle(){
   const cashState=o=>{
     if(o.status!=='delivered')return '<span class="note">لسه ما اكتملش</span>';
     if(!o.is_cash)return '<span class="cashstate credit">💳 كريدت — مش كاش</span>';
-    if((o.delivered_at||0)>Math.max(dayStart9(),settledAt))return '<span class="cashstate held">💵 مع الطيار</span>';
+    if(!(o.manual_log||[]).some(e=>e&&e.type==='cash_settled')&&(o.delivered_at||0)>settledAt)return '<span class="cashstate held">💵 مع الطيار</span>';
     return '<span class="cashstate settled">✅ اتسوّى قبل كده</span>';
   };
   return `<h1>التسوية</h1><div class="sub">تسوية شفت المندوب باختيار اسمه · المكتمل بس هو اللي يدخل التسوية · الكريدت مش بيتحسب كاش · اللي في الطريق بره التسوية</div>
@@ -3493,7 +4073,7 @@ function renderSettle(){
   <div class="settle-hero">
     <div class="lbl">💵 المطلوب تسليمه الآن${rider?' — '+esc(rider.name):''}</div>
     <div class="due">${money(due)}</div>
-    <div class="eq">كاش لسه مع الطيار ${money(held)}${debt>0?' + متبقي من تسوية سابقة '+money(debt):''} = المطلوب الآن ${money(due)}</div>
+    <div class="eq">كاش لسه مع الطيار ${money(held)}${debt>0?' + متبقي من تسوية سابقة '+money(debt):debt<0?' − رصيد زيادة للطيار '+money(-debt):''} = المطلوب الآن ${money(due)}</div>
     ${settledAt?`<div style="margin-top:8px;font-weight:700">آخر تسوية: ${money(rider.cash_settled_amount||0)} · ${new Date(settledAt).toLocaleString('ar-EG')}</div>`:''}
   </div>
   <div class="kpis">
@@ -3514,34 +4094,38 @@ function renderSettle(){
       <button style="background:var(--green);color:#fff" ${active.length?'disabled title="لسه معاه أوردرات شغالة"':''} onclick="doSettle()">تسوية وقفل الشفت</button>
       ${active.length?`<span class="note">🔒 إغلاق الشفت مقفول لحد ما اللي في الطريق يرجع — لسه معاه ${active.length} أوردر شغال</span>`:''}
     </div></div>
-  <div class="panel"><h2>تفصيل أوردرات المندوب النهاردة</h2><table><tr><th>الأوردر</th><th>القناة</th><th>العنوان</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th><th>حالة الكاش</th></tr>
-    ${orders.length?orders.map(o=>`<tr><td>${esc(orderDisplayCode(o))}</td><td>${CHANNELS[normChannel(o)].label}</td><td>${esc(o.address_text||'')}</td>
+  <div class="panel"><h2>تفصيل أوردرات المندوب النهاردة</h2><div class="tblwrap"><table><tr><th>الأوردر</th><th>القناة</th><th>العنوان</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th><th>حالة الكاش</th></tr>
+    ${orders.length?orders.map(o=>`<tr><td>${esc(orderDisplayCode(o))}</td><td>${(CHANNELS[normChannel(o)]||{label:'—'}).label}</td><td>${esc(o.address_text||'')}</td>
       <td>${o.is_cash?'💵 كاش':'💳 كريدت'}</td><td>${money(o.total)}</td><td>${STATUS_LABEL[statusKey(o)]}</td><td>${cashState(o)}</td></tr>`).join('')
       :'<tr><td colspan="7" class="empty">مفيش أوردرات للمندوب ده النهارده</td></tr>'}
     ${orders.filter(o=>statusKey(o)==='cancelled').map(o=>`<tr><td colspan="7">ملغي: ${esc(orderDisplayCode(o))} · ${money(o.total)} · كان مع ${esc(riderName(o.assigned_rider_id))}</td></tr>`).join('')}
-  </table></div>`;
+  </table></div></div>`;
 }
 function confirmReceipt(){
-  const r=Tayyar.riderById(settleRider);if(!r)return;
-  const received=Number((document.getElementById('received')||{}).value||0);
-  if(settleDueNow<=0&&received<=0){toast('مفيش كاش مطلوب من '+r.name+' دلوقتي');return;}
+  const r=Tayyar.riderById(settleRider);if(!r||settleBusy)return;
+  const raw=(document.getElementById('received')||{}).value;const received=Number(raw);
+  if(raw===''||!isFinite(received)||received<0){toast('اكتب المستلم فعليًا برقم صحيح');return;}
+  settleBusy=true;
+  if(settleDueNow<=0&&received<=0){settleBusy=false;toast('مفيش كاش مطلوب من '+r.name+' دلوقتي');return;}
   const entry=Tayyar.settleRider(settleRider,received,'dispatcher');
   settleReceivedFor=null;settleReceivedVal=null;
   if(entry&&entry.shortage>0)toast('اتسجل استلام '+money(received)+' من '+r.name+' — الناقص '+money(entry.shortage)+' متبقي باسمه');
   else if(entry&&received>entry.cash)toast('اتسجل استلام '+money(received)+' من '+r.name+' — فيه زيادة '+money(received-entry.cash)+' عن المطلوب');
   else toast('اتأكد استلام '+money(received)+' من '+r.name+' ✅');
-  render();
+  settleBusy=false;render();
 }
 function doSettle(){
-  const r=Tayyar.riderById(settleRider);if(!r)return;
+  const r=Tayyar.riderById(settleRider);if(!r||settleBusy)return;
   const active=Tayyar.activeOrdersOf(settleRider);
   if(active.length){toast('لسه معاه '+active.length+' أوردر شغال — ما ينفعش نقفل الشفت');return;}
-  const received=Number((document.getElementById('received')||{}).value||0);
+  const raw=(document.getElementById('received')||{}).value;const received=Number(raw);
+  if(raw===''||!isFinite(received)||received<0){toast('اكتب المستلم فعليًا برقم صحيح');return;}
+  settleBusy=true;
   const res=Tayyar.endShift(settleRider,{received});
   settleReceivedFor=null;settleReceivedVal=null;
   if(res&&res.ok)toast('اتسوى شفت '+r.name+' وخرج من النشطين وتسويته اتسجلت');
   else toast('ما اتقفلش الشفت: '+((res&&res.reason)||''));
-  render();
+  settleBusy=false;render();
 }
 function periodOrders(){
   const now=Date.now();let from=dayStart9();let to=now;
@@ -3553,7 +4137,7 @@ function periodOrders(){
 function renderReports(){
   const orders=periodOrders();const done=orders.filter(o=>o.status==='delivered');
   const revenue=done.reduce((s,o)=>s+Number(o.total||0),0);
-  const avgMin=done.length?Math.round(done.reduce((s,o)=>s+(((o.delivered_at||o.created_at)-o.created_at)/60000),0)/done.length):0;
+  const _timed=done.filter(o=>o.delivered_at&&o.created_at&&o.delivered_at>=o.created_at);const avgMin=_timed.length?Math.round(_timed.reduce((s,o)=>s+((o.delivered_at-o.created_at)/60000),0)/_timed.length):0;
   const perRider=Tayyar.state.riders.map(r=>{
     const mine=done.filter(o=>o.assigned_rider_id===r.id);
     return {r,n:mine.length,cash:mine.filter(o=>o.is_cash).reduce((s,o)=>s+Number(o.total||0),0),
@@ -3594,7 +4178,7 @@ function renderReports(){
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 function csvOf(orders){return '\ufeff'+[['الكود','القناة','العنوان','المندوب','سبب الإسناد','الدفع','الإجمالي','الحالة']]
   .concat(orders.map(o=>[orderDisplayCode(o),CHANNELS[normChannel(o)].label,o.address_text||'',o.assigned_rider_id?riderName(o.assigned_rider_id):'',(assignmentReasonOf(o)||{}).reason||'',o.is_cash?'كاش':'كريدت',o.total,STATUS_LABEL[statusKey(o)]]))
-  .map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');}
+  .map(r=>r.map(x=>{const v=String(x);return '"'+(/^[=+\-@\t\r]/.test(v)?"'"+v:v).replace(/"/g,'""')+'"';}).join(',')).join('\n');}
 function exportReport(){download('dispatcher-report.csv',csvOf(periodOrders()));toast('نزل التقرير');}
 function renderArchive(){
   const todayStart=dayStart9();
@@ -3621,25 +4205,33 @@ function renderArchive(){
     <div class="kpi"><b>${money(done.filter(o=>o.is_cash).reduce((s,o)=>s+Number(o.total||0),0))} / ${money(done.filter(o=>!o.is_cash).reduce((s,o)=>s+Number(o.total||0),0))}</b><span>كاش / كريدت</span></div>
   </div>
   <div class="row" style="margin-bottom:12px">${[['all','الكل'],['done','مكتمل'],['cancelled','ملغي']].map(([k,l])=>`<button style="${archiveFilter===k?'background:var(--acc);color:#191919':''}" onclick="archiveFilter='${k}';render()">${l}</button>`).join('')}</div>
-  <div class="panel"><table><tr><th>الأوردر</th><th>الوقت</th><th>القناة</th><th>العنوان الكامل</th><th>المندوب</th><th>سبب الإسناد</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th></tr>
+  <div class="panel"><div class="tblwrap"><table><tr><th>الأوردر</th><th>الوقت</th><th>القناة</th><th>العنوان الكامل</th><th>المندوب</th><th>سبب الإسناد</th><th>الدفع</th><th>الإجمالي</th><th>الحالة</th></tr>
   ${shown.length?shown.map(o=>`<tr><td>${esc(o.code)}</td><td>${new Date(o.created_at).toLocaleTimeString('ar-EG')}</td><td>${CHANNELS[o.channel]?CHANNELS[o.channel].label:o.channel}</td>
     <td>${esc(o.address_text||'')}</td><td>${esc(o.rider||'—')}</td><td>${esc(o.assignment_reason||'—')}</td><td>${o.is_cash?'💵 كاش':'💳 كريدت'}</td><td>${money(o.total)}</td>
     <td>${o.status==='delivered'?'مكتمل بنجاح':(o.status==='cancelled'||o.status==='returned')?'ملغي':STATUS_LABEL[statusKey(o)]||o.status}</td></tr>`).join('')
     :'<tr><td colspan="9" class="empty">مفيش أوردرات في اليوم ده</td></tr>'}
-  </table>
+  </table></div>
   ${orders.filter(o=>o.status==='cancelled'||o.status==='returned').map(o=>`<p>ملغي: ${esc(o.code)} · ${money(o.total)} · كان مع ${esc(o.rider||'—')}</p>`).join('')}
   </div>`;
 }
 function exportArchive(){
+  if(!archiveDate||isNaN(new Date(archiveDate+'T12:00:00').getTime())){toast('اختار يوم صحيح الأول');return;}
   const selStart=dayStart9(new Date(archiveDate+'T12:00:00').getTime());
-  download('archive-'+archiveDate+'.csv',csvOf(Tayyar.state.orders.filter(o=>orderAllowed(o)&&inDay(o,selStart))));
+  const arch=(Tayyar.state.archive||[]).find(a=>a.window_start===selStart);
+  if(arch&&arch.orders_snapshot){
+    const rows=[['الكود','القناة','العنوان','المندوب','سبب الإسناد','الدفع','الإجمالي','الحالة']]
+      .concat(arch.orders_snapshot.map(o=>[o.code,CHANNELS[o.channel]?CHANNELS[o.channel].label:o.channel,o.address_text||'',o.rider||'',o.assignment_reason||'',o.is_cash?'كاش':'كريدت',o.total,o.status]));
+    download('archive-'+archiveDate+'.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'));
+  }else{
+    download('archive-'+archiveDate+'.csv',csvOf(Tayyar.state.orders.filter(o=>orderAllowed(o)&&inDay(o,selStart))));
+  }
   toast('نزل أرشيف اليوم');
 }
 function renderSettings(){
   const riders=Tayyar.state.riders.filter(r=>
     (settingsFilter==='all'||(settingsFilter==='active'&&r.is_active)||(settingsFilter==='frozen'&&!r.is_active))&&
     (!settingsQ||r.name.includes(settingsQ)));
-  const th=localStorage.getItem('dispatcher_theme')||'dark';
+  const th=themePref();
   return `<h1>الإعدادات</h1><div class="sub">تسجيل مندوب وتجميد وحذف حسابه وثيم البرنامج وكنترول البرنامج</div>
   <div class="kpis"><div class="kpi"><b>${Tayyar.state.riders.length}</b><span>المناديب المسجلين</span></div>
   <div class="kpi"><b>${activeRiders().length}</b><span>النشطين في الشفت</span></div></div>
@@ -3649,18 +4241,19 @@ function renderSettings(){
   <div class="panel"><h2>حسابات المناديب</h2>
     <div class="row" style="margin-bottom:12px">
       ${[['all','الكل'],['active','نشط'],['frozen','مجمد']].map(([k,l])=>`<button style="${settingsFilter===k?'background:var(--acc);color:#191919':''}" onclick="settingsFilter='${k}';render()">${l}</button>`).join('')}
-      <input placeholder="بحث باسم المندوب" value="${esc(settingsQ)}" oninput="settingsQ=this.value;render()"></div>
-    <table><tr><th>الاسم</th><th>التليفون</th><th>الحالة</th><th>الشفت</th><th></th></tr>
+      <input id="settingsSearch" placeholder="بحث باسم المندوب" value="${esc(settingsQ)}" oninput="settingsQ=this.value;render()"></div>
+    <div class="tblwrap"><table><tr><th>الاسم</th><th>التليفون</th><th>الحالة</th><th>الشفت</th><th></th></tr>
     ${riders.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.phone||'')}</td><td>${r.is_active?'نشط':'مجمد'}</td><td>${r.on_shift?'في الشفت':'بره الشفت'}</td>
       <td><button onclick="freezeRider('${r.id}',${r.is_active?'false':'true'})">${r.is_active?'تجميد':'فك التجميد'}</button>
       <button style="background:var(--red);color:#fff" onclick="deleteRiderUI('${r.id}')">حذف</button></td></tr>`).join('')}
-    </table>
+    </table></div>
     <div class="note">الحذف ما يتمش لو المندوب عليه أوردر شغال أو تسوية مفتوحة · التجميد يوقف الإسناد من غير مسح التاريخ</div></div>
   <div class="grid2">
-    <div class="panel"><h2>ثيم البرنامج</h2><div class="row">
-      <button style="${th==='dark'?'background:var(--acc);color:#191919':''}" onclick="localStorage.setItem('dispatcher_theme','dark');applyTheme();render()">🌙 غامق</button>
-      <button style="${th==='light'?'background:var(--acc);color:#191919':''}" onclick="localStorage.setItem('dispatcher_theme','light');applyTheme();render()">☀️ فاتح</button></div>
-      <div class="note">التبديل من الإعدادات ويتطبق على كل الصفحات</div></div>
+    <div class="panel"><h2>ثيم البرنامج — شمس / ليل</h2><div class="row">
+      <button style="${th==='auto'?'background:var(--acc);color:#191919':''}" onclick="setThemePref('auto');render()">🌗 تلقائي حسب الساعة</button>
+      <button style="${th==='light'?'background:var(--acc);color:#191919':''}" onclick="setThemePref('light');render()">☀️ شمس — تباين قوي وخط كبير</button>
+      <button style="${th==='dark'?'background:var(--acc);color:#191919':''}" onclick="setThemePref('dark');render()">🌙 ليل — ألوان هادية</button></div>
+      <div class="note">التلقائي: شمس من 6 الصبح لـ6 المغرب، وليل بعد كده · بيتطبق على كل الصفحات</div></div>
     <div class="panel"><h2>كنترول البرنامج</h2>
       <p>يوم العمل 9 لـ9 · أرشفة تلقائية · تعديل المكتمل بباسورد المدير · أجر الطيار لسه ما اتحددش لحد تحديد أجر المناطق</p>
       <div class="row"><input id="mgr_pw" type="password" placeholder="باسورد المدير">
@@ -3671,14 +4264,31 @@ function renderSettings(){
 function addRiderUI(){
   const name=document.getElementById('nr_name').value.trim(),phone=document.getElementById('nr_phone').value.trim(),pin=document.getElementById('nr_pin').value.trim();
   if(!name||!phone){toast('اكتب اسم المندوب ورقم تليفونه');return;}
-  Tayyar.addRider(name,phone,pin||'1234','dispatcher');toast('اتسجل المندوب '+name);render();
+  if(!/^[0-9+\s-]{7,18}$/.test(phone)){toast('رقم التليفون شكله مش صحيح');return;}
+  if(pin&&!/^\d{4,8}$/.test(pin)){toast('كود الدخول من 4 لـ8 أرقام');return;}
+  if(Tayyar.state.riders.some(r=>String(r.phone||'').replace(/\D/g,'')===phone.replace(/\D/g,''))){toast('رقم التليفون ده مسجل لمندوب تاني');return;}
+  const created=Tayyar.addRider(name,phone,pin||'1234','dispatcher');
+  if(!created){toast('التسجيل ما تمش — الرقم مكرر غالبًا');return;}
+  toast('اتسجل المندوب '+name);render();
 }
-function freezeRider(id,active){Tayyar.setRiderActive(id,active,'dispatcher');toast(active?'اتفك تجميد المندوب':'اتجمد المندوب');render();}
+function freezeRider(id,active){
+  const r=Tayyar.riderById(id);if(!r)return;
+  const holding=Tayyar.activeOrdersOf(id).length;
+  if(!active&&holding&&!confirm('المندوب معاه '+holding+' أوردر شغال. التجميد هيرجعهم للتجميعة ويعيد عرضهم. متأكد؟'))return;
+  Tayyar.setRiderActive(id,active,'dispatcher');toast(active?'اتفك تجميد المندوب':'اتجمد المندوب');render();
+}
 function deleteRiderUI(id){
   const r=Tayyar.riderById(id);if(!r)return;
   if(Tayyar.activeOrdersOf(id).length){toast('ما ينفعش حذف: عليه أوردر شغال');return;}
   if(Tayyar.cashHeld(id)+Tayyar.openingDebt(id)>0){toast('ما ينفعش حذف: عليه كاش ما اتسلمش / تسوية مفتوحة');return;}
   if(!confirm('حذف حساب '+r.name+' نهائي؟'))return;
+  if(window.TAYYAR_LIVE&&window.TayyarLive&&TayyarLive.hardDeleteRider){
+    toast('بيتحذف حساب '+r.name+'…');
+    TayyarLive.hardDeleteRider(id,null,'dispatcher')
+      .then(()=>{toast('اتحذف حساب '+r.name+' نهائي ✅');render();})
+      .catch(()=>{toast('الحذف ما تمش من السيرفر — الحساب لسه موجود');render();});
+    return;
+  }
   Tayyar.state.riders=Tayyar.state.riders.filter(x=>x.id!==id);
   Tayyar.state.activity.unshift({type:'rider_delete',rider_id:id,name:r.name,by:'dispatcher',at:Date.now()});
   Tayyar.save();toast('اتحذف حساب '+r.name);render();
@@ -3708,22 +4318,61 @@ function renderZones(){
     :'<div class="empty">لسه مفيش أوردرات داخلة — أول أوردر جديد هيظهر هنا فورًا</div>'}
   <div class="note">أجر الطيار لسه ما اتحددش لحد ما نخلص تجميع المناطق ونحط أسعار خدمات المندوب ونفعلها</div></div>`;
 }
-function render(){
+let _renderQueued=false,_renderDirty=false;
+function render(){_pendingSync=false;
+  /* Coalesce sync bursts into one paint; never repaint a hidden tab
+     (the 15s live refresh + realtime sync used to rebuild the whole
+     page, map included, even when nobody was looking). */
+  if(document.hidden){_renderDirty=true;return;}
+  if(_renderQueued)return;_renderQueued=true;
+  requestAnimationFrame(()=>{_renderQueued=false;renderNow();});
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&_renderDirty){_renderDirty=false;render();}});
+/* Hash-guarded sync render (same pattern as manager/rider): a sync
+   poll that changed nothing must not rebuild the page + map. Direct
+   render() calls (taps, 15s live refresh) always paint. */
+let __lastRenderHash='';
+function stateRenderHash(st){try{return JSON.stringify(st);}catch(e){return '';}}
+let _pendingSync=false;
+function renderGuarded(st){
+  const h=stateRenderHash(st);
+  if(h&&h===__lastRenderHash)return;
+  /* Never move cards under the dispatcher's finger while an assign/state/
+     no-answer decision box is open; apply the sync when it closes. */
+  if(page==='ops'&&(openAssign||openStates||openNoAnswer)){
+    if(!_pendingSync)toast('وصل تحديث جديد — هيظهر أول ما تقفل القائمة دي');
+    _pendingSync=true;return;
+  }
+  _pendingSync=false;__lastRenderHash=h;render();
+}
+function renderNow(){
+  __lastRenderHash=stateRenderHash(Tayyar.state);
   ensureAutoArchive();collectZones();
-  document.querySelectorAll('#strip button[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===page));
+  const ae=document.activeElement;
+  const focusId=ae&&ae.id&&['INPUT','SELECT','TEXTAREA'].includes(ae.tagName)?ae.id:null;
+  const selStart=focusId&&ae.selectionStart!=null?ae.selectionStart:null;
+  const scrollY=window.scrollY||0;
+  document.querySelectorAll('#strip button[data-page]').forEach(b=>{const on=b.dataset.page===page;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  const savedMaps={};
+  ['opsMap','map','replayMap'].forEach(id=>{const n=document.getElementById(id);if(n){savedMaps[id]=n;n.remove();}});
   document.getElementById('main').innerHTML={ops:renderOps,settle:renderSettle,reports:renderReports,archive:renderArchive,settings:renderSettings,zones:renderZones}[page]();
+  Object.entries(savedMaps).forEach(([id,n])=>{const ph=document.getElementById(id);if(ph)ph.replaceWith(n);});
+  if(focusId){const n=document.getElementById(focusId);if(n){n.focus();if(selStart!=null&&n.setSelectionRange)try{n.setSelectionRange(selStart,selStart);}catch(e){}}}
+  if(Math.abs((window.scrollY||0)-scrollY)>2)window.scrollTo(0,scrollY);
+  if(drawerOrderId)renderDrawer();
   if(page==='ops'&&showOpsMap)setTimeout(initOpsMap,60);
   if(mapFor&&page==='ops')setTimeout(()=>initTrackMap(mapFor),60);
   if(openReplay&&page==='ops')setTimeout(()=>initReplayMap(openReplay),60);
 }
-applyTheme();render();knownOrderIds=new Set(dayOrders().map(o=>o.id));
-Tayyar.onChange(()=>{checkNewOrders();checkFeedAlert();checkDelayAlerts();if(!document.activeElement||!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))render();});
+applyTheme();render();/* knownOrderIds baselines on first checkNewOrders after hydration */
+Tayyar.onChange(()=>{checkNewOrders();checkFeedAlert();checkDelayAlerts();renderGuarded(Tayyar.state);});
 Tayyar.startEngine();
-setInterval(tickLiveClock,1000);
+setInterval(tickLiveClock,30000);
+setInterval(applyTheme,60000); /* sun/night auto switch on the hour */
 setInterval(recordTrails,30000);recordTrails();
 /* Live refresh: elapsed/late stay alive without disturbing an open
    assign/details/state box, the tracking map, or a field being edited. */
-setInterval(()=>{ensureAutoArchive();const busy=mapFor||openAssign||openDetails||openStates||openNoAnswer||openReplay||(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName));if((page==='ops'||page==='zones')&&!busy)render();},15000);
+setInterval(()=>{ensureAutoArchive();const busy=drawerOrderId||mapFor||openAssign||openDetails||openStates||openNoAnswer||openReplay||(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName));if((page==='ops'||page==='zones')&&!busy)render();},15000);
 </script>
 <script>
 /* =====================================================================
@@ -4403,9 +5052,20 @@ setInterval(()=>{ensureAutoArchive();const busy=mapFor||openAssign||openDetails|
       } catch (e) { /* liveness is decoration — never break the board */ }
     }
 
+
+    /* Same intake gate as the dispatcher: alerts must stay silent for
+       main-branch / pickup / blocked-channel orders. */
+    function allowedOrder(o) {
+      if (!o) return false;
+      if (o.source === 'talabat')
+        return String(o.store_id || '') === '743016' && String(o.source_order_type || '') === 'delivery';
+      var m = String(o.notes || '').match(/\[\[kansas-feed\s+channel=([a-z_]+)\s+delivery_service=([01])\]\]/);
+      if (m) return ['call_centre', 'mobile_app', 'menus', 'instashop'].includes(m[1]) && m[2] === '1';
+      return false;
+    }
     function watch(state) {
       if (!state || !state.settings) return;
-      var st = state;
+      var st = Object.assign({}, state, { orders: (state.orders || []).filter(allowedOrder) });
       var m = mode(st);
       var settled = st.settings.feed_state !== 'LOADING';
 
