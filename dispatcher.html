@@ -218,6 +218,44 @@ button.sum.s-done,button.sum.s-cancelled{opacity:.86}
   #strip button .ic{font-size:19px}
   .ops-head h1{font-size:20px}.settle-hero .due{font-size:42px}
 }
+
+/* ===== Calm controlled pass (2026-12-17, Tarek: «ملعبك مش سلس ولا محكوم») =====
+   Root causes fixed here: (1) six saturated summary blocks + coloured
+   channel chips + infinite moto/dot/late animations competed on every
+   card; (2) secondary panels (radar/forecast/map) sat in the decision
+   path. Now: neutral surfaces, colour only where it means state/money,
+   no infinite motion except a real alarm, analytics folded below. */
+button{transition:filter .12s ease,background .12s ease}
+button:hover{filter:brightness(1.12);transform:none}
+button:active{transform:none}
+.dot{animation:none}
+.moto svg{animation:none}
+.card{content-visibility:visible;contain-intrinsic-size:none}
+@media(hover:hover){.card:hover{box-shadow:none;border-color:var(--line)}}
+.card.late{animation:none;border-color:var(--red)}
+.riderchip{animation:none}
+#summary{gap:6px}
+button.sum{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--line);min-height:46px}
+button.sum.s-new{border-top-color:#ffb300}button.sum.s-assigned{border-top-color:#2f8fe8}
+button.sum.s-way{border-top-color:#9b59d0}button.sum.s-late{border-top-color:#e53935}
+button.sum.s-cancelled{border-top-color:#78909c}button.sum.s-done{border-top-color:#2eaf5f}
+button.sum.on{border-color:var(--acc);border-top-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button.sum b{font-size:24px}
+.chan{background:var(--panel2)!important;color:var(--mut);border:1px solid var(--line)}
+.chan i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px}
+.card .acts .ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.card details.morebox>summary{background:transparent;border:0;color:var(--mut);text-align:end;padding:6px 4px;min-height:36px;font-size:13px}
+.card .morebox{margin-top:2px}
+.col h3{font-size:14px;color:var(--mut);font-weight:800}
+#activeBar{padding:5px 10px}
+#toast{bottom:92px}
+details.fold{margin-bottom:10px}
+details.fold>summary{cursor:pointer;list-style:none;font-weight:900;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;display:flex;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold[open]>summary{border-radius:14px 14px 0 0;border-bottom:0}
+details.fold .foldbody{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:10px;background:var(--panel)}
+details.fold .foldbody .panel{border:0;padding:4px 2px;margin-bottom:8px}
+.pendingchip{color:var(--orange);font-weight:800;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -3082,6 +3120,8 @@ let settleDueNow=0,settleReceivedFor=null,settleReceivedVal=null,settleBusy=fals
 let peakMode=localStorage.getItem('dispatcher_peak_mode')==='1';
 let viewMode=localStorage.getItem('dispatcher_view')==='kanban'?'kanban':'list';
 let drawerOrderId=null,drawerMap=null,drawerRenderedKey=null;
+let openMore=new Set(),foldOpen=false;
+function toggleMore(id,open){open?openMore.add(id):openMore.delete(id);}
 let undoState=null,undoTimer=null;
 let map=null,opsMap=null,opsMapLayer=null,showOpsMap=localStorage.getItem('dispatcher_ops_map')==='1';
 let alertAckedFeed=false,titleFlash=null;const BASE_TITLE=document.title;
@@ -3693,7 +3733,7 @@ function renderDrawer(){
       <button onclick="closeDrawer()">✕ إغلاق</button>
     </div>
     <div class="row" style="margin-top:8px">
-      <span class="chan" style="background:${ch.color}">${ch.label}</span>
+      <span class="chan"><i style="background:${ch.color}"></i>${ch.label}</span>
       <b>${STATUS_LABEL[key]}</b>${ageRingHTML(o)}
       <span class="money" style="font-size:17px">${money(o.total)}<span class="pay ${o.is_cash?'cash':'credit'}">${o.is_cash?'💵 كاش':'💳 كريدت'}</span></span>
     </div>
@@ -3746,7 +3786,7 @@ function orderPriority(o){
   const key=statusKey(o);
   if(key==='done'||key==='cancelled')return [9,-(o.created_at||0)];
   const ageMin=Math.max(0,(Date.now()-(o.created_at||Date.now()))/60000);
-  const risk=isLate(o)?0:(o.urgent?1:(ageMin>=30?2:3));
+  const risk=isLate(o)?0:(o.urgent?1:2); /* no age tier: crossing 30د must not reshuffle */
   const stage=key==='new'?0:key==='assigned'?1:2;
   return [risk,stage,o.created_at||0];
 }
@@ -3770,9 +3810,8 @@ function cardSignals(o){
   const pr=noAnswerProtocol(o);
   if(pr&&pr.no_answer)chips.push(`<span class="signal ${pr.ready_return?'risk':'watch'}">📵 مبيردش ${pr.no_answer.toLocaleString('ar-EG')}/${pr.target_calls.toLocaleString('ar-EG')} · انتظار ${pr.wait_min.toLocaleString('ar-EG')}د</span>`);
   const eta=orderEta(o,rid?Tayyar.riderById(rid):null,Tayyar.state.orders);
-  if(eta&&chips.length<2)chips.push(`<span class="signal">⏱️ وصول ~${eta.mins.toLocaleString('ar-EG')}د · ${esc(eta.basis)}${eta.approx?' · تقدير منطقة':''}</span>`);
-  if(!rid&&chips.length<2)chips.push('<span class="signal watch">لسه من غير طيار</span>');
-  return chips.length?`<div class="signals">${chips.slice(0,2).join('')}</div>`:'';
+  if(eta&&!chips.length)chips.push(`<span class="signal">⏱️ وصول ~${eta.mins.toLocaleString('ar-EG')}د${eta.approx?' · تقدير منطقة':''}</span>`);
+  return chips.length?`<div class="signals">${chips.slice(0,1).join('')}</div>`:'';
 }
 function orderCard(o){
   const ch=CHANNELS[normChannel(o)]||{label:'قناة غير مصنفة',color:'#607d8b'};const late=isLate(o);const key=statusKey(o);
@@ -3783,19 +3822,19 @@ function orderCard(o){
   const terminal=['delivered','cancelled','returned'].includes(o.status);
   return `<div class="card st-${key} ${late?'late':''} ${flashIds.has(o.id)?'is-new-order':''}" data-order="${o.id}" data-oid="${o.id}">
     <div class="top"><button class="code" style="background:transparent;padding:4px 2px;min-height:40px" title="افتح درج التفاصيل" onclick="openDrawer('${o.id}')">${esc(orderDisplayCode(o))}</button>
-      <span class="chan" style="background:${ch.color}">${ch.label}</span>
-      <span class="elapsed ${late?'late':''}">${ageRingHTML(o)}${late?' ⚠️ متأخر':''}</span></div>
+      <span class="chan"><i style="background:${ch.color}"></i>${ch.label}</span>
+      <span class="elapsed ${late?'late':''}" data-elapsed="${o.id}">${ageRingHTML(o)}${late?' ⚠️ متأخر':''}</span></div>
     <div class="addr" title="${esc(o.address_text||'')}">${esc(o.address_text||'—')}</div>
-    <div class="zone">📍 ${esc(zoneOfOrder(o))} · ${STATUS_LABEL[key]}${bundleByOrder.has(o.id)?` <span class="bundlechip">🧭 نفس اتجاه ${esc(bundleByOrder.get(o.id).join(' + '))}</span>`:''}</div>
+    <div class="zone">📍 ${esc(zoneOfOrder(o))}</div>
     ${cardSignals(o)}
     <div class="money">${money(o.total)}<span class="pay ${o.is_cash?'cash':'credit'}">${o.is_cash?'💵 كاش':'💳 كريدت'}</span></div>
-    ${rid?`<div class="riderline"><button class="moto" title="تتبع ${esc(riderName(rid))}" aria-label="تتبع ${esc(riderName(rid))} على الخريطة" onclick="toggleMap('${o.id}')">${motoSVG()}</button><span>${esc(riderName(rid))}</span></div>${assignmentReasonBadge(o)}`:'<div class="riderline"><span class="note">لسه ما اتسندش لطيار</span></div>'}
+    ${rid?`<div class="riderline"><button class="moto" title="تتبع ${esc(riderName(rid))}" aria-label="تتبع ${esc(riderName(rid))} على الخريطة" onclick="toggleMap('${o.id}')">${motoSVG()}</button><span>${esc(riderName(rid))}</span></div>`:'<div class="riderline"><span class="note">لسه ما اتسندش لطيار</span></div>'}
     <div class="acts">
       ${canAssignOrder(o)?`<button class="primary" onclick="toggleAssign('${o.id}')">${rid?'غيّر الطيار':'اسند لطيار'}</button>`:''}
       ${nextBtn}
-      <button onclick="openDrawer('${o.id}')">🗂️ التفاصيل</button>
+      <button class="ghost" onclick="openDrawer('${o.id}')">التفاصيل</button>
     </div>
-    <details class="morebox"><summary>المزيد · حالة / مبيردش / تتبع / إعادة رحلة</summary>
+    <details class="morebox" ${openMore.has(o.id)?'open':''} ontoggle="toggleMore('${o.id}',this.open)"><summary>المزيد ▾</summary>
       <div class="more-menu">
         <button onclick="toggleStates('${o.id}')">تغيير حالة</button>
         <button onclick="toggleDetails('${o.id}')">العميل والأصناف</button>
@@ -3990,7 +4029,7 @@ function renderOps(){
     const colsHtml=col('new','🆕 جديد')+col('assigned','🏍️ مسنود لطيار')+col('way','🛣️ في الطريق');
     body=`<div id="cols">${colsHtml||'<div class="empty">مفيش أوردرات جارية 🎉</div>'}</div>`;
   }
-  const peakBtn=`<button class="${peakMode?'primary':''}" onclick="togglePeakMode()">${peakMode?'🌋 وضع الذروة شغال — اقفله':'🌋 وضع الذروة'}</button>`;
+  const peakBtn=`<button class="${peakMode?'primary':''}" onclick="togglePeakMode()">${peakMode?'وضع الذروة شغال — اقفله':'وضع الذروة'}</button>`;
   if(peakMode){
     const urgent=sortOrdersSmart(orders.filter(o=>!['done','cancelled'].includes(statusKey(o))));
     const free=returnRadar(act,Tayyar.state.orders).filter(x=>x.orders===0);
@@ -4001,10 +4040,10 @@ function renderOps(){
     <div id="flat">${urgent.length?urgent.map(orderCard).join(''):'<div class="empty">مفيش أوردرات جارية 🎉</div>'}</div>`;
   }
   const _fs=Tayyar.state.settings||{};const feedBad=_fs.feed_ok===false&&_fs.feed_state&&_fs.feed_state!=='LOADING';
-  const decisionHtml=(bundlesHtml||act.length)?`<div class="decision-strip">${bundlesHtml}${radarPanel(true)}</div>`:'';
+  const decisionHtml=bundlesHtml?`<div class="decision-strip">${bundlesHtml}</div>`:'';
   return `<div class="ops-head"><h1 title="يوم العمل من 9 صباحًا لـ9 صباحًا · بدأ ${start.toLocaleString('ar-EG')}">التشغيل <span id="liveBadge"><span class="dot"></span>${feedBad?'⚠️ التغذية واقفة':'مباشر'} <span id="liveClock" aria-hidden="true">${new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}</span></span></h1><span class="peak">${peakBtn}</span></div>
   <div id="activeBar"><button aria-expanded="${showActiveNames}" onclick="showActiveNames=!showActiveNames;render()"><b>🏍️ النشطين في الشفت: ${act.length}</b></button>
-    ${showActiveNames?(act.length?act.map(r=>{const h=riderHealth(r);return `<span class="riderchip" title="${esc(h.label)}"><span class="dot"></span>${esc(r.name)} · ${esc(h.label)}</span>`;}).join(''):'<span class="note">مفيش نشطين</span>'):'<span class="note">دوس تعرف الأسماء وصحة موبايل كل طيار</span>'}
+    ${showActiveNames?(act.length?act.map(r=>{const h=riderHealth(r);return `<span class="riderchip" title="${esc(h.label)}"><span class="dot"></span>${esc(r.name)} · ${esc(h.label)}</span>`;}).join(''):'<span class="note">مفيش نشطين</span>'):''}<span class="pendingchip" id="pendingChip" style="display:none">في تحديث مستني قفل القائمة</span>
   </div>
   ${rescuePanel()}
   <div id="toolbar"><div id="summary" role="group" aria-label="فلترة الحالات">
@@ -4015,13 +4054,15 @@ function renderOps(){
     <button class="${filter==='active'?'on':''}" aria-pressed="${filter==='active'}" onclick="filter='active';render()">التشغيل الجاري</button>
     <button class="${filter==='all'?'on':''}" aria-pressed="${filter==='all'}" onclick="filter='all';render()">الكل</button>
     <span class="spacer"></span>
-    <button class="${viewMode==='list'?'on':''}" aria-pressed="${viewMode==='list'}" onclick="viewMode='list';localStorage.setItem('dispatcher_view','list');render()">📋 قائمة</button>
-    <button class="${viewMode==='kanban'?'on':''}" aria-pressed="${viewMode==='kanban'}" onclick="viewMode='kanban';localStorage.setItem('dispatcher_view','kanban');render()">🗂️ كانبان</button>
+    <button class="${viewMode==='list'?'on':''}" aria-pressed="${viewMode==='list'}" onclick="viewMode='list';localStorage.setItem('dispatcher_view','list');render()">قائمة</button>
+    <button class="${viewMode==='kanban'?'on':''}" aria-pressed="${viewMode==='kanban'}" onclick="viewMode='kanban';localStorage.setItem('dispatcher_view','kanban');render()">كانبان</button>
   </div></div>
   ${decisionHtml}
   ${body}
-  <div class="below-fold">${forecastPanel()}</div>
-  <div class="below-fold">${opsMapPanel(orders)}</div>`;
+  <details class="fold" ${foldOpen?'open':''} ontoggle="foldOpen=this.open;if(this.open&&showOpsMap)setTimeout(initOpsMap,60)">
+    <summary>نظرة سريعة — رادار الرجوع · توقع الذروة · خريطة التشغيل ▾</summary>
+    <div class="foldbody">${radarPanel(false)}${forecastPanel()}${opsMapPanel(orders)}</div>
+  </details>`;
 }
 /* Clearer settlement (Tarek approved the concept 2026-12-17):
    «المطلوب تسليمه الآن» big on top with its exact equation, credit
@@ -4332,19 +4373,56 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&_renderDi
    poll that changed nothing must not rebuild the page + map. Direct
    render() calls (taps, 15s live refresh) always paint. */
 let __lastRenderHash='';
-function stateRenderHash(st){try{return JSON.stringify(st);}catch(e){return '';}}
+/* Calm controlled pass: the old hash was JSON.stringify(whole state), so
+   every rider GPS heartbeat / battery tick / trail point (every ~30s)
+   rebuilt the entire page — cards jumped, «المزيد» closed itself, hover
+   and scroll flickered. That was the «ملعبك» feeling. The projection
+   below hashes only what the ops screen actually shows; volatile GPS is
+   included only while a map that displays it is open. */
+function stateRenderHash(st){
+  try{
+    const mapOpen=showOpsMap&&foldOpen||mapFor||drawerOrderId;
+    const orders=(st.orders||[]).map(o=>{
+      const c={...o};
+      if(Array.isArray(c.manual_log))c.manual_log=c.manual_log.filter(e=>e&&e.type!=='trail');
+      return c;
+    });
+    const riders=(st.riders||[]).map(r=>{
+      if(mapOpen||showActiveNames)return r;
+      const {lat,lng,last_seen_at,battery_pct,battery_charging,gps_accuracy,...rest}=r;
+      return rest;
+    });
+    const settings={...(st.settings||{})};
+    delete settings.feed_checked_at;delete settings.feed_heartbeat_at;
+    return JSON.stringify({orders,riders,settings,shifts:st.shifts,settlements:st.settlements,archive:st.archive});
+  }catch(e){return '';}
+}
 let _pendingSync=false;
+function interactionBusy(){
+  const ae=document.activeElement;
+  /* openDetails/openReplay/openMore survive a rebuild (state vars +
+     openMore set), so they no longer block sync — only true decision
+     surfaces do, otherwise a forgotten «المزيد» would freeze the board. */
+  return !!(openAssign||openStates||openNoAnswer||mapFor||drawerOrderId||
+    (ae&&['INPUT','SELECT','TEXTAREA'].includes(ae.tagName)));
+}
 function renderGuarded(st){
   const h=stateRenderHash(st);
   if(h&&h===__lastRenderHash)return;
-  /* Never move cards under the dispatcher's finger while an assign/state/
-     no-answer decision box is open; apply the sync when it closes. */
-  if(page==='ops'&&(openAssign||openStates||openNoAnswer)){
-    if(!_pendingSync)toast('وصل تحديث جديد — هيظهر أول ما تقفل القائمة دي');
-    _pendingSync=true;return;
+  /* Never move cards under the dispatcher's finger while any decision
+     box / drawer / map / «المزيد» is open; apply the sync when it closes
+     (flushed by the 1s checker below, shown by a quiet chip, no toast). */
+  if(page==='ops'&&interactionBusy()){
+    _pendingSync=true;
+    const chip=document.getElementById('pendingChip');if(chip)chip.style.display='';
+    return;
   }
   _pendingSync=false;__lastRenderHash=h;render();
 }
+setInterval(()=>{
+  if(!_pendingSync||page!=='ops'||interactionBusy()||document.hidden)return;
+  _pendingSync=false;render();
+},1000);
 function renderNow(){
   __lastRenderHash=stateRenderHash(Tayyar.state);
   ensureAutoArchive();collectZones();
@@ -4352,6 +4430,7 @@ function renderNow(){
   const focusId=ae&&ae.id&&['INPUT','SELECT','TEXTAREA'].includes(ae.tagName)?ae.id:null;
   const selStart=focusId&&ae.selectionStart!=null?ae.selectionStart:null;
   const scrollY=window.scrollY||0;
+  const hScroll={};['kanban','summary','filters'].forEach(id=>{const n=document.getElementById(id);if(n)hScroll[id]=n.scrollLeft;});
   document.querySelectorAll('#strip button[data-page]').forEach(b=>{const on=b.dataset.page===page;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const savedMaps={};
   ['opsMap','map','replayMap'].forEach(id=>{const n=document.getElementById(id);if(n){savedMaps[id]=n;n.remove();}});
@@ -4359,8 +4438,9 @@ function renderNow(){
   Object.entries(savedMaps).forEach(([id,n])=>{const ph=document.getElementById(id);if(ph)ph.replaceWith(n);});
   if(focusId){const n=document.getElementById(focusId);if(n){n.focus();if(selStart!=null&&n.setSelectionRange)try{n.setSelectionRange(selStart,selStart);}catch(e){}}}
   if(Math.abs((window.scrollY||0)-scrollY)>2)window.scrollTo(0,scrollY);
+  Object.entries(hScroll).forEach(([id,v])=>{const n=document.getElementById(id);if(n&&v)n.scrollLeft=v;});
   if(drawerOrderId)renderDrawer();
-  if(page==='ops'&&showOpsMap)setTimeout(initOpsMap,60);
+  if(page==='ops'&&showOpsMap&&foldOpen)setTimeout(initOpsMap,60);
   if(mapFor&&page==='ops')setTimeout(()=>initTrackMap(mapFor),60);
   if(openReplay&&page==='ops')setTimeout(()=>initReplayMap(openReplay),60);
 }
@@ -4372,7 +4452,28 @@ setInterval(applyTheme,60000); /* sun/night auto switch on the hour */
 setInterval(recordTrails,30000);recordTrails();
 /* Live refresh: elapsed/late stay alive without disturbing an open
    assign/details/state box, the tracking map, or a field being edited. */
-setInterval(()=>{ensureAutoArchive();const busy=drawerOrderId||mapFor||openAssign||openDetails||openStates||openNoAnswer||openReplay||(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName));if((page==='ops'||page==='zones')&&!busy)render();},15000);
+/* Age tick in place: elapsed/late stay alive by touching only the age
+   span of each visible card. A full rebuild every 15s was the other half
+   of the jumping. Full render only if the late set itself changed
+   (counts/order must move) or on the zones page. */
+let _lateSetKey='';
+function tickAges(){
+  ensureAutoArchive();
+  if(page==='zones'){if(!interactionBusy())render();return;}
+  if(page!=='ops'||document.hidden)return;
+  const orders=dayOrders();
+  const lateKey=orders.filter(isLate).map(o=>o.id).sort().join(',');
+  if(_lateSetKey&&lateKey!==_lateSetKey&&!interactionBusy()){_lateSetKey=lateKey;render();return;}
+  _lateSetKey=lateKey;
+  orders.forEach(o=>{
+    const el=document.querySelector('[data-elapsed="'+o.id+'"]');
+    if(!el)return;
+    const late=isLate(o);
+    el.classList.toggle('late',late);
+    el.innerHTML=ageRingHTML(o)+(late?' ⚠️ متأخر':'');
+  });
+}
+setInterval(tickAges,15000);
 </script>
 <script>
 /* =====================================================================
