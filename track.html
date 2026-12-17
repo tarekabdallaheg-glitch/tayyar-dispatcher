@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تتبع أوردرك — كانساس</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0e1620;color:#f2f6fa}
+.wrap{max-width:640px;margin:0 auto;padding:18px}
+.card{background:#16222f;border:1px solid #2c4258;border-radius:18px;padding:18px;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:24px}.sub{color:#9db4c8;line-height:1.7}
+.big{font-size:30px;font-weight:900;color:#ffb300}
+#map{height:340px;border-radius:14px;z-index:0}
+.steps{display:flex;gap:6px;margin:14px 0}
+.step{flex:1;text-align:center;padding:9px 2px;border-radius:10px;background:#1b2a3b;color:#9db4c8;font-weight:800;font-size:13px}
+.step.on{background:#ffb300;color:#191919}
+.step.done{background:#2eaf5f;color:#fff}
+.maplabel{background:#16222f;color:#fff;border-radius:12px;padding:4px 12px;font-weight:800;white-space:nowrap;border:2px solid #ffb300}
+.err{color:#ff6b66;font-weight:800;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🍗 كانساس — تتبع الأوردر</h1>
+    <div class="sub" id="head">جاري تحميل أوردرك…</div>
+    <div class="steps" id="steps"></div>
+    <div class="big" id="eta"></div>
+    <div class="sub" id="detail"></div>
+  </div>
+  <div class="card"><div id="map"></div>
+    <div class="sub" style="margin-top:8px">الصفحة بتتحدث لوحدها كل ١٥ ثانية · اللينك خاص بأوردرك وبيقف بعد التسليم بساعتين</div>
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+'use strict';
+/* Public per-order tracking (Tarek 2026-12-17): link for ANY order on
+   the dispatcher, not only WhatsApp customers. Shows status / ETA /
+   rider position only — never customer name, phone, address or items.
+   Token minted by the dispatcher lives in the order's manual_log; a
+   newer link revokes this one. Expiry: delivered/cancelled/returned
+   +2h, hard cap 12h from minting. */
+const SUPABASE_URL = 'https://ekkjkkokvqagxiafpyjl.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVra2pra29rdnFhZ3hpYWZweWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Njk3NjAsImV4cCI6MjExMjM0NTc2MH0.ZpiSzLrde_N-0nX7C9SYxv8wHd2oe1uD_SlU9NxdbYU';
+const BRANCH = { lat: 29.9696521, lng: 31.3345406 };
+const qs = new URLSearchParams(location.search);
+const ORDER_ID = qs.get('o') || '', TOKEN = qs.get('t') || '';
+const STATUS_AR = { new: 'استلمنا أوردرك', offered: 'بنجهز طيارك', accepted: 'الطيار استلم المهمة',
+  picked: 'الأوردر طلع من الفرع', on_the_way: 'الطيار في الطريق إليك',
+  delivered: 'اتسلم — بالهنا والشفا 🎉', cancelled: 'الأوردر اتلغى', returned: 'الأوردر رجع الفرع' };
+const STEP_OF = { new: 0, offered: 0, accepted: 1, picked: 2, on_the_way: 2, delivered: 3 };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let map = null, markers = {};
+function fail(msg) {
+  document.getElementById('head').innerHTML = '<span class="err">' + esc(msg) + '</span>';
+  document.getElementById('eta').textContent = '';
+  document.getElementById('detail').textContent = 'لو اللينك قديم، اطلب لينك تتبع جديد من الفرع.';
+}
+function distM(aLat, aLng, bLat, bLng) {
+  const R = 6371000, dLa = (bLat - aLat) * Math.PI / 180, dLo = (bLng - aLng) * Math.PI / 180;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function etaMins(o, rider) {
+  if (['delivered', 'cancelled', 'returned'].includes(o.status)) return null;
+  if (o.cust_lat == null || o.cust_lng == null) return null;
+  const from = (rider && rider.last_lat != null && ['picked', 'on_the_way'].includes(o.status))
+    ? [rider.last_lat, rider.last_lng] : [BRANCH.lat, BRANCH.lng];
+  const m = distM(from[0], from[1], o.cust_lat, o.cust_lng);
+  return Math.max(1, Math.round(m * 1.35 / (22 * 1000 / 60))) + 3;
+}
+function shortCode(o) {
+  const m = String(o.notes || '').match(/#\s*(\d{1,7})\b/);
+  return m ? '#' + m[1] : '';
+}
+function checkLink(o) {
+  const log = Array.isArray(o.manual_log) ? o.manual_log : [];
+  let link = null;
+  for (let i = log.length - 1; i >= 0; i--)
+    if (log[i] && log[i].type === 'tracking_link' && log[i].token) { link = log[i]; break; }
+  if (!link || !TOKEN || link.token !== TOKEN) return 'اللينك ده مش ساري — يمكن اتعمل لينك أحدث منه.';
+  const now = Date.now();
+  if (now - link.at > 12 * 3600e3) return 'اللينك انتهى.';
+  const endAt = o.delivered_at || o.returned_at || null;
+  if (endAt && now - new Date(endAt).getTime() > 2 * 3600e3) return 'الأوردر خلص واللينك انتهى.';
+  if (o.status === 'cancelled' && now - link.at > 2 * 3600e3) return 'الأوردر اتلغى واللينك انتهى.';
+  return null;
+}
+function render(o, rider) {
+  const code = shortCode(o);
+  document.getElementById('head').innerHTML =
+    'أوردر <b>' + esc(code) + '</b>' + (o.zone_name ? ' · ' + esc(o.zone_name) : '') +
+    '<br><b style="color:#f2f6fa;font-size:19px">' + esc(STATUS_AR[o.status] || o.status) + '</b>';
+  const cur = STEP_OF[o.status];
+  document.getElementById('steps').innerHTML =
+    ['استلمنا', 'الطيار جاهز', 'في الطريق', 'اتسلم'].map((l, i) =>
+      '<div class="step ' + (cur == null ? '' : i < cur ? 'done' : i === cur ? 'on' : '') + '">' + l + '</div>').join('');
+  const eta = etaMins(o, rider);
+  document.getElementById('eta').textContent = eta
+    ? '⏱️ الوصول المتوقع حوالي ' + eta.toLocaleString('ar-EG') + ' دقيقة' : '';
+  document.getElementById('detail').textContent =
+    (rider && rider.name && !['delivered', 'cancelled', 'returned'].includes(o.status)
+      ? 'طيارك: ' + rider.name + ' 🏍️' : '') +
+    (o.is_cash && o.status !== 'delivered' ? ' · الدفع كاش عند الاستلام' : '');
+  if (typeof L === 'undefined') return;
+  if (!map) {
+    map = L.map('map').setView([BRANCH.lat, BRANCH.lng], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
+  }
+  const mk = (key, lat, lng, label) => {
+    if (lat == null || lng == null) return;
+    const icon = L.divIcon({ className: '', html: '<div class="maplabel">' + esc(label) + '</div>', iconSize: null });
+    if (markers[key]) { markers[key].setLatLng([lat, lng]); markers[key].setIcon(icon); }
+    else markers[key] = L.marker([lat, lng], { icon }).addTo(map);
+  };
+  mk('branch', BRANCH.lat, BRANCH.lng, 'المطعم');
+  mk('cust', o.cust_lat, o.cust_lng, 'انت');
+  if (rider) mk('rider', rider.last_lat, rider.last_lng, '🏍️ الطيار');
+  const pts = [[BRANCH.lat, BRANCH.lng]];
+  if (o.cust_lat != null) pts.push([o.cust_lat, o.cust_lng]);
+  if (rider && rider.last_lat != null) pts.push([rider.last_lat, rider.last_lng]);
+  if (pts.length > 1) map.fitBounds(pts, { padding: [36, 36] });
+}
+async function api(path) {
+  const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+    headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON }
+  });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function load() {
+  if (!ORDER_ID || !TOKEN) { fail('اللينك ناقص.'); return; }
+  try {
+    let o = null, rider = null;
+    if (/^[0-9a-f-]{36}$/i.test(ORDER_ID)) {
+      const cols = 'id,notes,zone_name,status,is_cash,assigned_rider_id,delivered_at,returned_at,cust_lat,cust_lng,manual_log';
+      const rows = await api('riders_app_orders?select=' + cols + '&id=eq.' + encodeURIComponent(ORDER_ID) + '&limit=1');
+      o = rows && rows[0];
+      if (o && o.assigned_rider_id) {
+        const rr = await api('riders_app_riders?select=name,last_lat,last_lng,last_seen_at&id=eq.' +
+          encodeURIComponent(o.assigned_rider_id) + '&limit=1');
+        rider = rr && rr[0];
+      }
+    } else {
+      /* local/demo order on the same origin */
+      const st = JSON.parse(localStorage.getItem('tayyar_demo_v1') || 'null');
+      o = st && (st.orders || []).find(x => x.id === ORDER_ID);
+      if (o) {
+        o = { ...o, delivered_at: o.delivered_at ? new Date(o.delivered_at).toISOString() : null,
+              returned_at: o.returned_at ? new Date(o.returned_at).toISOString() : null };
+        const r = (st.riders || []).find(x => x.id === o.assigned_rider_id);
+        if (r) rider = { name: r.name, last_lat: r.lat, last_lng: r.lng };
+      }
+    }
+    if (!o) { fail('مش لاقيين الأوردر ده.'); return; }
+    const bad = checkLink(o);
+    if (bad) { fail(bad); return; }
+    render(o, rider);
+  } catch (e) {
+    fail('حصلت مشكلة في التحميل — جرّب تاني كمان شوية.');
+  }
+}
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>
